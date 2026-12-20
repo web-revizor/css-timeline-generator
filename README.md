@@ -8,7 +8,8 @@ Build a responsive timeline or roadmap in the browser and copy the code: **https
 - No JavaScript in the generated roadmap, even with the scroll animation.
 - Separate settings for desktop, tablet and phone; the layout follows the width of its container.
 - The same markup for every step, so any loop can print the list.
-- Free, no sign-up. Your work stays in your browser; a share link holds the whole roadmap.
+- Free, no sign-up. Your work stays in your browser; a share link or a file holds the whole roadmap.
+- Save your own styles and use them again.
 
 The code you generate is yours, commercial projects included, with no credit needed.
 
