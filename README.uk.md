@@ -11,7 +11,7 @@
 [![Відкрити генератор](https://img.shields.io/badge/%D0%92%D1%96%D0%B4%D0%BA%D1%80%D0%B8%D1%82%D0%B8%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-bd0078?style=for-the-badge)](https://web-revizor.github.io/css-timeline-generator/uk/)
 
 ![No JavaScript](https://img.shields.io/badge/%D0%BA%D0%BE%D0%B4-%D0%B1%D0%B5%D0%B7%20JavaScript-a8006a)
-![HTML, React, PHP](https://img.shields.io/badge/%D0%BA%D0%BE%D0%B4-HTML%20%7C%20React%20%7C%20PHP-353438)
+![HTML, SCSS, React, PHP](https://img.shields.io/badge/%D0%BA%D0%BE%D0%B4-HTML%20%7C%20SCSS%20%7C%20React%20%7C%20PHP-353438)
 ![PNG, SVG, PDF](https://img.shields.io/badge/%D0%BA%D0%B0%D1%80%D1%82%D0%B8%D0%BD%D0%BA%D0%B8-PNG%20%7C%20SVG%20%7C%20PDF-353438)
 
 </div>
@@ -20,7 +20,7 @@
 
 ## Що він уміє
 
-- Копіює HTML + CSS, React, PHP або лише CSS і зберігає картинки PNG, SVG та PDF.
+- Копіює HTML + CSS, React, PHP, лише CSS або SCSS з налаштуваннями у змінних і зберігає картинки PNG, SVG та PDF.
 - Має окремі налаштування для комп'ютера, планшета й телефона. Розкладка зважає на ширину свого блока, тож працює і у вузькій колонці.
 - Пропонує п'ять розкладок карток і три способи їх з'єднати. Лінія, заокруглення, іконки, крапки й кольори налаштовуються.
 - Скасовує і повертає кожну зміну.

@@ -11,7 +11,7 @@
 [![Open the generator](https://img.shields.io/badge/Open%20the%20generator-bd0078?style=for-the-badge)](https://web-revizor.github.io/css-timeline-generator/)
 
 ![No JavaScript](https://img.shields.io/badge/output-no%20JavaScript-a8006a)
-![HTML, React, PHP](https://img.shields.io/badge/code-HTML%20%7C%20React%20%7C%20PHP-353438)
+![HTML, SCSS, React, PHP](https://img.shields.io/badge/code-HTML%20%7C%20SCSS%20%7C%20React%20%7C%20PHP-353438)
 ![PNG, SVG, PDF](https://img.shields.io/badge/pictures-PNG%20%7C%20SVG%20%7C%20PDF-353438)
 
 </div>
@@ -20,7 +20,7 @@
 
 ## What it does
 
-- Copies HTML + CSS, React, PHP or CSS only, and saves PNG, SVG or PDF pictures.
+- Copies HTML + CSS, React, PHP, CSS only or SCSS with the settings as variables, and saves PNG, SVG or PDF pictures.
 - Has separate settings for desktop, tablet and phone. The layout follows the width of its own block, so it also works in a narrow column.
 - Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots and colors.
 - Undoes and redoes every change.
