@@ -22,7 +22,7 @@
 
 - Copies HTML + CSS, React, PHP, CSS only or SCSS with the settings as variables, and saves PNG, SVG or PDF pictures.
 - Has separate settings for desktop, tablet and phone. The layout follows the width of its own block, so it also works in a narrow column.
-- Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots and colors.
+- Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots and colors. Icons sit by the title or in the middle of a card of any height.
 - Undoes and redoes every change.
 - Keeps your work in your browser. A link or a file moves a roadmap to another device or person.
 - Free, no sign-up, in English and Ukrainian.
