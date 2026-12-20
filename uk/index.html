@@ -23,10 +23,27 @@
 <style id="roadmap-css"></style>
 <style>
 body { margin: 0; }
+
+/* Scrollbars. Their place is always kept, so nothing moves when one appears (Safari ignores scrollbar-gutter here). */
+.app :is(.pane, .stage, .code textarea) { overflow: auto scroll; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { min-height: 2.5rem; border: 3px solid transparent; border-radius: 5px; background: rgb(140 140 150 / .5) padding-box; }
+::-webkit-scrollbar-thumb:hover { border-width: 2px; background-color: rgb(160 160 170 / .8); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: rgb(140 140 150 / .6) transparent; }
+}
+/* The kept place counts as a part of the side padding. */
+@supports selector(::-webkit-scrollbar) {
+  @media (min-width: 48.01rem) and (pointer: fine) {
+    .app .pane { padding-inline-end: calc(.9rem - 10px); }
+    .app .stage { padding-inline-end: calc(1.25rem - 10px); }
+  }
+}
 .app {
   --bg: light-dark(#fff, #18181b); --sunken: light-dark(#f1f1f3, #0e0e10); --control: light-dark(#ececef, #27272a);
   --edge: light-dark(#dcdce0, #2f2f34); --ink: light-dark(#18181b, #f4f4f5); --dim: light-dark(#5b5b63, #a1a1aa);
-  position: relative; display: grid; grid-template: auto minmax(0, 1fr) / 21rem minmax(0, 1fr); height: 100dvh; overflow: hidden; color-scheme: dark;
+  position: relative; display: grid; grid-template: auto minmax(0, 1fr) / 25rem minmax(0, 1fr); height: 100dvh; overflow: hidden; color-scheme: dark;
   background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, sans-serif;
 }
 .app :is(button, input, select, textarea) { font: inherit; color: inherit; }
@@ -53,7 +70,7 @@ body { margin: 0; }
 
 #form { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--edge); }
 .tabs { margin: .75rem .9rem 0; }
-.pane { flex: 1; min-height: 0; overflow: auto; padding: .75rem .9rem 1.25rem; scrollbar-width: thin; }
+.pane { flex: 1; min-height: 0; padding: .75rem .9rem 1.25rem; }
 .app #form:has([name="tab"][value="steps"]:checked) #pane-look,
 .app #form:has([name="tab"][value="look"]:checked) #pane-steps { display: none; }
 .pane h2 { margin: 1.5rem 0 .6rem; padding-top: 1.1rem; border-top: 1px solid var(--edge); font-size: .9375rem; }
@@ -100,9 +117,15 @@ body { margin: 0; }
 #steps details { border: 1px solid var(--edge); border-radius: 9px; interpolate-size: allow-keywords; }
 #steps details::details-content { height: 0; overflow: clip; transition: height .22s ease, content-visibility .22s allow-discrete; }
 #steps details[open]::details-content { height: auto; }
-#steps summary { display: flex; align-items: center; gap: .6rem; padding: .5rem .65rem; border-radius: 9px; cursor: pointer; list-style: none; }
+#steps li { position: relative; }
+/* Beside the summary, not in it: a button inside another control is lost for screen readers. */
+.quick { position: absolute; inset: 1px .35rem auto auto; height: 3.25rem; display: flex; align-items: center; }
+.app .quick button { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; background: none; color: var(--dim); }
+.app .quick button:hover { background: var(--edge); color: var(--ink); }
+.quick svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#steps summary { display: flex; align-items: center; gap: .6rem; box-sizing: border-box; height: 3.25rem; padding: .5rem 4.8rem .5rem .65rem; border-radius: 9px; cursor: pointer; list-style: none; }
 #steps summary:hover { background: var(--control); }
-#steps li.dragging { position: relative; z-index: 1; }
+#steps li.dragging { z-index: 1; }
 #steps li.dragging details { background: var(--bg); border-color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / .45); }
 .grip { align-self: stretch; display: grid; place-items: center; width: 1.5rem; margin: -.5rem -.35rem -.5rem -.4rem; color: var(--dim); cursor: grab; touch-action: none; }
 .grip:hover, .dragging .grip { color: var(--ink); }
@@ -110,23 +133,36 @@ body { margin: 0; }
 .grip svg { width: .7rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .thumb { display: grid; place-items: center; flex: 0 0 1.9rem; height: 1.9rem; border-radius: 7px; background: var(--control); }
 .thumb svg, .icon-grid svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sum-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sum-text { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.sum-title, .sum-date { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-title { font-weight: 600; }
+.sum-date:empty { display: none; }
 .sum-date, .sum-state { color: var(--dim); font-size: .8125rem; }
 .sum-state:empty { display: none; }
-.sum-state { padding: .05rem .45rem; border-radius: 1rem; background: var(--control); color: var(--ink); }
+.sum-state { flex: none; padding: .05rem .45rem; border-radius: 1rem; background: var(--control); color: var(--ink); }
 .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; padding: .35rem .65rem .75rem; }
 .fields label, .field { display: grid; gap: .25rem; color: var(--dim); }
 .fields :is(input, textarea, select) { width: 100%; color: var(--ink); }
 .fields textarea { resize: vertical; }
-.icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .35rem; }
+.icon-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
 .app .icon-grid :is(button, input) { display: grid; place-items: center; height: 2.2rem; padding: 0; text-align: center; color: var(--ink); }
 .app .icon-grid :is([aria-pressed="true"], .on) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .row-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
-.row-actions [data-action="remove"] { margin-inline-start: auto; }
 #add { width: 100%; border-style: dashed; background: none; }
 
-.stage { min-width: 0; min-height: 0; overflow: auto; padding: 1.25rem; background: var(--sunken); }
+.stage { min-width: 0; min-height: 0; padding: 1.25rem; background: var(--sunken); }
 #preview { box-sizing: border-box; margin: 0 auto; padding: 1.5rem; border-radius: 10px; background: light-dark(#fafafa, #111); font-size: 16px; box-shadow: 0 0 0 1px var(--edge); }
+
+#preview.playing .roadmap article,
+#preview.playing .roadmap :is(.roadmap-icon, .roadmap-dot),
+#preview.playing .roadmap li::before,
+#preview.playing .roadmap li::after {
+  animation-timeline: auto; animation-range: normal; animation-duration: .5s; animation-timing-function: ease-out;
+  animation-delay: calc(var(--step, 0) * .35s + var(--later, 0s));
+}
+#preview.playing .roadmap :is(.roadmap-icon, .roadmap-dot) { --later: .15s; }
+#preview.playing .roadmap li::before { --later: .3s; }
+#preview.playing .roadmap li::after { --later: .4s; }
 
 .code { position: absolute; z-index: 3; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .6rem; padding: .75rem .9rem .9rem; border: 1px solid var(--edge); background: var(--bg); box-shadow: 0 -8px 30px rgb(0 0 0 / .3); visibility: hidden; transition: translate .28s ease, visibility .28s; }
 .more-button, .preview-tab { display: none; }
@@ -192,6 +228,8 @@ body { margin: 0; }
   /* Safari on iPhone zooms the page when a field has smaller text. */
   .app :is(.fields input, .fields textarea, .fields select) { font-size: 16px; }
   .app :where(button) { padding-block: .6rem; }
+  .app .quick button { width: 2.4rem; height: 2.75rem; }
+  #steps summary { padding-inline-end: 5.4rem; }
   .code { box-sizing: border-box; height: 100%; border: 0; }
   .code textarea { white-space: pre; }
   #formats { flex-basis: 100%; }
@@ -200,6 +238,7 @@ body { margin: 0; }
   .pictures button { flex: 1; }
   .toast { bottom: 4.75rem; width: max-content; }
 }
+@media (max-width: 22rem) { .sum-state { display: none; } }
 /* The next section shows at the bottom edge, so it is clear that the page goes on. */
 @media (min-width: 48.01rem) { .app { height: calc(100dvh - 3.5rem); } }
 body { background: #0e0e10; }
@@ -330,6 +369,10 @@ body { background: #0e0e10; }
 
       <h2>Рух</h2>
       <label class="switch">Анімація при прокручуванні<input type="checkbox" role="switch" name="animate"></label>
+      <div class="unfold" id="motion"><div>
+        <p class="note" id="motion-note"></p>
+        <button type="button" id="play">▶ Показати</button>
+      </div></div>
     </section>
   </form>
 
@@ -361,7 +404,7 @@ body { background: #0e0e10; }
 <template id="row">
   <li>
     <details name="step">
-      <summary><span class="grip" aria-hidden="true" title="Перетягніть, щоб змінити порядок"><svg viewBox="0 0 10 16"><path d="M2.500 3h.01M7.500 3h.01M2.500 8h.01M7.500 8h.01M2.500 13h.01M7.500 13h.01"/></svg></span><span class="thumb"></span><span class="sum-title"></span><span class="sum-date"></span><span class="sum-state"></span></summary>
+      <summary><span class="grip" aria-hidden="true" title="Перетягніть, щоб змінити порядок"><svg viewBox="0 0 10 16"><path d="M2.500 3h.01M7.500 3h.01M2.500 8h.01M7.500 8h.01M2.500 13h.01M7.500 13h.01"/></svg></span><span class="thumb"></span><span class="sum-text"><span class="sum-title"></span><span class="sum-date"></span></span><span class="sum-state"></span></summary>
       <div class="fields">
         <label>Назва<input name="title" maxlength="200"></label>
         <label>Дата<input name="date" maxlength="60"></label>
@@ -374,13 +417,15 @@ body { background: #0e0e10; }
           <option value="">Заплановано</option><option value="now">Зараз</option><option value="done">Готово</option>
         </select></label>
         <div class="row-actions">
-          <button type="button" data-action="up" aria-label="Вище" title="Вище">↑</button>
-          <button type="button" data-action="down" aria-label="Нижче" title="Нижче">↓</button>
-          <button type="button" data-action="duplicate">Дублювати</button>
-          <button type="button" data-action="remove">Видалити</button>
+          <button type="button" data-action="up">↑ Вище</button>
+          <button type="button" data-action="down">↓ Нижче</button>
         </div>
       </div>
     </details>
+    <div class="quick">
+      <button type="button" data-action="duplicate" aria-label="Дублювати" title="Дублювати"><svg viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
+      <button type="button" data-action="remove" aria-label="Видалити" title="Видалити"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+    </div>
   </li>
 </template>
 <article class="about">
@@ -422,7 +467,7 @@ body { background: #0e0e10; }
 </article>
 
 <script>
-const T = {"previewWidth":"Ширина перегляду","desktop":"Комп’ютер","tablet":"Планшет","phone":"Телефон","width":"Ширина","steps":"Кроки","look":"Вигляд","addStep":"+ Додати крок","resetOwn":"↺ Скинути все окреме","layout":"Розкладка","cards":"Картки","tight":"Шаховий","sides":"По боках","left":"Лінія ліворуч","right":"Лінія праворуч","stacked":"Одна під одною","phoneNote":"«Шаховий» і «По боках» не вміщуються на телефоні.","line":"Лінія","connection":"Сполучення","flow":"Знизу","side":"Збоку","spine":"Пряма вісь","flowNote":"«Знизу» працює лише з іконками.","branch":"Від іконки до картки","stroke":"Штрих","solid":"Суцільний","dashed":"Штрихи","dotted":"Крапки","thickness":"Товщина","radius":"Радіус","iconsAndDots":"Іконки та крапки","icons":"Іконки","iconShape":"Форма іконок","square":"Квадрат","circle":"Коло","dots":"Крапки на лінії","dotSize":"Розмір крапки","shared":"Спільне для всіх пристроїв","color":"Колір","theme":"Тема roadmap","dark":"Темна","light":"Світла","inherit":"Як на сайті","accent":"Акцент","ownColor":"Свій колір","accentWhere":"Де акцент","allIcons":"Усі іконки","byState":"За станом кроку","motion":"Рух","animate":"Анімація при прокручуванні","code":"Код","codeFormat":"Формат коду","copy":"Скопіювати","close":"Закрити","drag":"Перетягніть, щоб змінити порядок","title":"Назва","date":"Дата","text":"Опис","icon":"Іконка","ownSymbol":"Свій символ","ownSymbolHint":"Свій символ або емодзі","state":"Стан","planned":"Заплановано","now":"Зараз","done":"Готово","up":"Вище","down":"Нижче","remove":"Видалити","name":"Генератор roadmap і таймлайнів","startOver":"Почати заново","share":"Поділитися","styles":"Готові стилі","undo":"Скасувати","linkOpened":"Ви відкрили roadmap за посиланням.","linkKeep":"Зберегти собі","linkReplace":"Зберегти замість мого","linkLeave":"Відкрити мій","linkBroken":"Посилання пошкоджене, тому відкрито ваш roadmap.","linkCopied":"Посилання скопійовано. У ньому всі тексти roadmap.","copyFailed":"Не вдалося скопіювати. Виділіть код і натисніть Ctrl+C.","linkFailed":"Не вдалося скопіювати посилання.","copied":"Скопійовано","styleApplied":"Стиль застосовано","resetDone":"Roadmap повернуто до початкового","stepRemoved":"Крок видалено","untitled":"Без назви","noIcon":"Без іконки","ownSettings":"Є окремі налаштування","desktopText":"Основні налаштування: планшет і телефон беруть їх, доки ви не зміните там щось окремо.","tabletText":"Бере налаштування комп’ютера. Змінене тут діє на планшеті й телефоні.","phoneText":"Бере налаштування планшета. Змінене тут діє лише на телефоні.","asDesktop":"Як на комп’ютері","asTablet":"Як на планшеті","yellow":"Жовтий","pink":"Рожевий","blue":"Блакитний","green":"Зелений","purple":"Фіолетовий","icon_box":"Коробка","icon_key":"Ключ","icon_phone":"Телефон","icon_play":"Відео","icon_chart":"Графік","icon_search":"Пошук","icon_edit":"Олівець","icon_flag":"Прапор","icon_link":"Посилання","icon_bolt":"Блискавка","icon_check":"Галочка","preset_indigo":"Індиго","preset_minimal":"Мінімальний","preset_night":"Ніч","preset_forest":"Ліс","preset_coral":"Корал","preset_violet":"Фіалка","metaTitle":"Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP","metaDescription":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","aboutLead":"Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою. Безкоштовно й без реєстрації.","howTitle":"Як користуватися","how1":"Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.","how2":"Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.","how3":"Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.","how4":"Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG чи PDF.","getTitle":"Що ви отримаєте","get1":"Чистий HTML і CSS без JavaScript, навіть з анімацією при прокручуванні.","get2":"Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.","get3":"Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.","get4":"Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.","faqTitle":"Питання","faq1q":"Чи можна використовувати код у комерційних проєктах?","faq1a":"Так. Згенерований код ваш, без обмежень і без посилання на цей сайт.","faq2q":"Які браузери підтримуються?","faq2a":"Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.","faq3q":"Чи буде анімація всюди?","faq3a":"Ні. Де браузер не підтримує анімацію за прокручуванням або користувач вимкнув рух, таймлайн просто видно одразу.","faq4q":"Чи зберігається моя робота?","faq4a":"Так, у цьому браузері. Тексти нікуди не надсилаються. Кнопка «Поділитися» створює посилання, у якому записано весь roadmap.","faq5q":"Чим таймлайн відрізняється від roadmap?","faq5a":"Таймлайн показує, що вже сталося, а roadmap — що заплановано. Вигляд той самий, а стани «Готово» і «Зараз» показують, де ви зараз.","feedback":"Повідомити про проблему або запропонувати ідею","madeBy":"Автор: Web Revizor, у парі з Claude.","export":"Експорт","picture":"Картинка","pictureFailed":"Не вдалося створити картинку.","get5":"Картинку PNG, SVG або PDF для презентації чи документа. Її ширина така, як у перегляді.","duplicate":"Дублювати","more":"Ще","preview":"Перегляд"};
+const T = {"previewWidth":"Ширина перегляду","desktop":"Комп’ютер","tablet":"Планшет","phone":"Телефон","width":"Ширина","steps":"Кроки","look":"Вигляд","addStep":"+ Додати крок","resetOwn":"↺ Скинути все окреме","layout":"Розкладка","cards":"Картки","tight":"Шаховий","sides":"По боках","left":"Лінія ліворуч","right":"Лінія праворуч","stacked":"Одна під одною","phoneNote":"«Шаховий» і «По боках» не вміщуються на телефоні.","line":"Лінія","connection":"Сполучення","flow":"Знизу","side":"Збоку","spine":"Пряма вісь","flowNote":"«Знизу» працює лише з іконками.","branch":"Від іконки до картки","stroke":"Штрих","solid":"Суцільний","dashed":"Штрихи","dotted":"Крапки","thickness":"Товщина","radius":"Радіус","iconsAndDots":"Іконки та крапки","icons":"Іконки","iconShape":"Форма іконок","square":"Квадрат","circle":"Коло","dots":"Крапки на лінії","dotSize":"Розмір крапки","shared":"Спільне для всіх пристроїв","color":"Колір","theme":"Тема roadmap","dark":"Темна","light":"Світла","inherit":"Як на сайті","accent":"Акцент","ownColor":"Свій колір","accentWhere":"Де акцент","allIcons":"Усі іконки","byState":"За станом кроку","motion":"Рух","animate":"Анімація при прокручуванні","code":"Код","codeFormat":"Формат коду","copy":"Скопіювати","close":"Закрити","drag":"Перетягніть, щоб змінити порядок","title":"Назва","date":"Дата","text":"Опис","icon":"Іконка","ownSymbol":"Свій символ","ownSymbolHint":"Свій символ або емодзі","state":"Стан","planned":"Заплановано","now":"Зараз","done":"Готово","up":"Вище","down":"Нижче","remove":"Видалити","name":"Генератор roadmap і таймлайнів","startOver":"Почати заново","share":"Поділитися","styles":"Готові стилі","undo":"Скасувати","linkOpened":"Ви відкрили roadmap за посиланням.","linkKeep":"Зберегти собі","linkReplace":"Зберегти замість мого","linkLeave":"Відкрити мій","linkBroken":"Посилання пошкоджене, тому відкрито ваш roadmap.","linkCopied":"Посилання скопійовано. У ньому всі тексти roadmap.","copyFailed":"Не вдалося скопіювати. Виділіть код і натисніть Ctrl+C.","linkFailed":"Не вдалося скопіювати посилання.","copied":"Скопійовано","styleApplied":"Стиль застосовано","resetDone":"Roadmap повернуто до початкового","stepRemoved":"Крок видалено","untitled":"Без назви","noIcon":"Без іконки","ownSettings":"Є окремі налаштування","desktopText":"Основні налаштування: планшет і телефон беруть їх, доки ви не зміните там щось окремо.","tabletText":"Бере налаштування комп’ютера. Змінене тут діє на планшеті й телефоні.","phoneText":"Бере налаштування планшета. Змінене тут діє лише на телефоні.","asDesktop":"Як на комп’ютері","asTablet":"Як на планшеті","yellow":"Жовтий","pink":"Рожевий","blue":"Блакитний","green":"Зелений","purple":"Фіолетовий","icon_box":"Коробка","icon_key":"Ключ","icon_phone":"Телефон","icon_play":"Відео","icon_chart":"Графік","icon_search":"Пошук","icon_edit":"Олівець","icon_flag":"Прапор","icon_link":"Посилання","icon_bolt":"Блискавка","icon_check":"Галочка","preset_indigo":"Індиго","preset_minimal":"Мінімальний","preset_night":"Ніч","preset_forest":"Ліс","preset_coral":"Корал","preset_violet":"Фіалка","metaTitle":"Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP","metaDescription":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","aboutLead":"Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою. Безкоштовно й без реєстрації.","howTitle":"Як користуватися","how1":"Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.","how2":"Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.","how3":"Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.","how4":"Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG чи PDF.","getTitle":"Що ви отримаєте","get1":"Чистий HTML і CSS без JavaScript, навіть з анімацією при прокручуванні.","get2":"Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.","get3":"Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.","get4":"Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.","faqTitle":"Питання","faq1q":"Чи можна використовувати код у комерційних проєктах?","faq1a":"Так. Згенерований код ваш, без обмежень і без посилання на цей сайт.","faq2q":"Які браузери підтримуються?","faq2a":"Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.","faq3q":"Чи буде анімація всюди?","faq3a":"Ні. Де браузер не підтримує анімацію за прокручуванням або користувач вимкнув рух, таймлайн просто видно одразу.","faq4q":"Чи зберігається моя робота?","faq4a":"Так, у цьому браузері. Тексти нікуди не надсилаються. Кнопка «Поділитися» створює посилання, у якому записано весь roadmap.","faq5q":"Чим таймлайн відрізняється від roadmap?","faq5a":"Таймлайн показує, що вже сталося, а roadmap — що заплановано. Вигляд той самий, а стани «Готово» і «Зараз» показують, де ви зараз.","feedback":"Повідомити про проблему або запропонувати ідею","madeBy":"Автор: Web Revizor, у парі з Claude.","export":"Експорт","picture":"Картинка","pictureFailed":"Не вдалося створити картинку.","get5":"Картинку PNG, SVG або PDF для презентації чи документа. Її ширина така, як у перегляді.","duplicate":"Дублювати","more":"Ще","preview":"Перегляд","play":"▶ Показати","motionNote":"Кроки з’являються, коли сторінку прокручують.","motionUnsupported":"Цей браузер не підтримує таку анімацію, тому в ньому все видно одразу.","motionReduced":"У вашій системі вимкнено анімації, тому тут усе видно одразу."};
 const BUILD = {"local":false,"presets":["indigo","minimal","night","forest","coral","violet"],"start":"indigo","steps":[{"icon":"search","date":"I квартал","title":"Дослідження","text":"Розмовляємо з клієнтами та вибираємо, що робити насамперед.","state":"done"},{"icon":"edit","date":"II квартал","title":"Дизайн","text":"Прототипи, перевірка з користувачами та готові макети.","state":"done"},{"icon":"bolt","date":"III квартал","title":"Бета","text":"Відкриваємо доступ першим командам і збираємо відгуки.","state":"now"},{"icon":"flag","date":"IV квартал","title":"Запуск","text":"Публічний реліз, документація та підтримка.","state":""},{"icon":"chart","date":"Наступний рік","title":"Зростання","text":"Інтеграції, звіти та нові мови.","state":""}]};
 // Generator only: the generated roadmap has no JS of its own.
 const $ = (id) => document.getElementById(id);
@@ -874,21 +919,26 @@ const animationCss = (options, halves) => {
     animation: roadmap-pulse 2s ease-out infinite;
   }` : ''}
   @supports (animation-timeline: view()) {
+    .roadmap li {
+      view-timeline: --roadmap-step;
+    }
     ${['.roadmap article', ...marks, '.roadmap li::before', halves && '.roadmap li::after'].filter(Boolean).join(',\n    ')} {
       animation: roadmap-line linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation-timeline: --roadmap-step;
+      animation-range: entry 50% entry 100%;
     }
     .roadmap article {
       animation-name: roadmap-card;
+      animation-range: entry 0% entry 90%;
     }${marks.length ? `
     ${marks.join(',\n    ')} {
       animation-name: roadmap-pop;
+      animation-range: entry 20% entry 80%;
     }` : ''}
   }
 }
 @keyframes roadmap-card {
-  from { opacity: 0; transform: translateY(2rem); }
+  from { opacity: 0; transform: translateY(3rem); }
 }
 @keyframes roadmap-line {
   from { clip-path: inset(0 0 100%); }
@@ -1011,6 +1061,7 @@ const formats = {
   },
 };
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let device = 'desktop';
 
 function render() {
@@ -1022,6 +1073,7 @@ function render() {
   $('preview').style.colorScheme = options.theme;
   $('code').value = formats[format](steps, options);
   renderSettings();
+  $('motion').classList.toggle('on', options.animate);
   renderPanel(steps);
   scheduleSave();
   const rows = [...$('steps').children];
@@ -1145,6 +1197,24 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => { $('copy').textContent = T.copy; }, 1500);
 });
 
+// The whole roadmap usually fits into the preview, so there is nothing to scroll: the animation is played by time instead.
+const canAnimate = CSS.supports('animation-timeline: view()');
+$('motion-note').textContent = !canAnimate ? T.motionUnsupported : calm.matches ? T.motionReduced : T.motionNote;
+$('play').hidden = !canAnimate || calm.matches;
+let playTimer = 0;
+function playMotion() {
+  if ($('play').hidden) return;
+  clearTimeout(playTimer);
+  $('stage').scrollTo({ top: 0 });
+  $('preview').classList.add('playing');
+  render();
+  const items = [...$('preview').querySelectorAll('li')];
+  items.forEach((item, index) => item.style.setProperty('--step', index));
+  playTimer = setTimeout(() => $('preview').classList.remove('playing'), items.length * 350 + 900);
+}
+$('play').addEventListener('click', playMotion);
+control('animate').addEventListener('change', () => { if (control('animate').checked) playMotion(); });
+
 const PICS = {
   tight: '<path class="f" d="M2 2h20v13H2zM34 9h20v13H34zM2 18h20v13H2zM34 25h20v13H34z"/><path d="M28 4v32"/>',
   sides: '<path class="f" d="M2 2h20v7H2zM34 11h20v8H34zM2 21h20v7H2zM34 30h20v8H34z"/><path d="M28 4v32"/>',
@@ -1185,8 +1255,10 @@ function fit() {
     renderSettings();
   }
 }
-new ResizeObserver(fit).observe($('stage'));
+new ResizeObserver(() => requestAnimationFrame(fit)).observe($('stage'));
 $('width').addEventListener('input', fit);
+// At once, not a frame later: on a phone the tab brings the preview back.
+document.querySelectorAll('[name="tab"]').forEach((input) => input.addEventListener('change', fit));
 document.querySelectorAll('[name="device"]').forEach((input) => input.addEventListener('change', () => {
   $('width').value = input.value;
   fit();
@@ -1231,7 +1303,6 @@ $('steps').addEventListener('click', (event) => {
 });
 
 // Changes the list, then slides the other rows from their old places.
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function reorder(change, skip) {
   const before = new Map([...$('steps').children].map((row) => [row, row.offsetTop]));
   change();
