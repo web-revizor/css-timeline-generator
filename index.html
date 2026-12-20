@@ -129,6 +129,8 @@ body { margin: 0; }
 #preview { box-sizing: border-box; margin: 0 auto; padding: 1.5rem; border-radius: 10px; background: light-dark(#fafafa, #111); font-size: 16px; box-shadow: 0 0 0 1px var(--edge); }
 
 .code { position: absolute; z-index: 3; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .6rem; padding: .75rem .9rem .9rem; border: 1px solid var(--edge); background: var(--bg); box-shadow: 0 -8px 30px rgb(0 0 0 / .3); visibility: hidden; transition: translate .28s ease, visibility .28s; }
+.more-button, .preview-tab { display: none; }
+#more { display: contents; }
 .code-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .pictures { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-inline-start: auto; color: var(--dim); }
 #sheet { display: none; }
@@ -141,12 +143,6 @@ body { margin: 0; }
 .code textarea { width: 100%; resize: none; background: var(--sunken); font: 12.5px/1.55 ui-monospace, Consolas, monospace; }
 .code { inset: auto 0 0; height: 46%; translate: 0 100%; border-width: 1px 0 0; }
 .app.code-open .code { visibility: visible; translate: 0 0; }
-@media (max-width: 48rem) {
-  .app { grid-template: auto minmax(0, 2fr) minmax(0, 3fr) / minmax(0, 1fr); }
-  .stage { grid-area: 2 / 1; }
-  #form { grid-area: 3 / 1; border: 0; border-top: 1px solid var(--edge); }
-  .width { display: none; }
-}
 @media (prefers-reduced-motion: reduce) { .app *, .app ::details-content { transition: none !important; } }
 
 .name { margin: 0; font-size: 1rem; font-weight: 700; }
@@ -164,8 +160,48 @@ body { margin: 0; }
 .toast.on { translate: -50% 0; opacity: 1; visibility: visible; }
 .toast button { flex: none; }
 .presets { margin-bottom: 1rem; }
+
+@media (max-width: 48rem) {
+  /* One task at a time: the tabs stand at the bottom and pick the steps, the look with a small preview, or the preview. */
+  .app { height: 100dvh; grid-template: auto minmax(0, 2fr) minmax(0, 3fr) / minmax(0, 1fr); }
+  .app:has([name="tab"][value="steps"]:checked) { grid-template-rows: auto 0 minmax(0, 1fr); }
+  .app:has([name="tab"][value="steps"]:checked) :is(.stage, .devices) { display: none; }
+  .app:has([name="tab"][value="preview"]:checked) { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .app #form:has([name="tab"][value="preview"]:checked) .pane { display: none; }
+  .stage { grid-area: 2 / 1; padding: .75rem; }
+  #form { grid-area: 3 / 1; border: 0; border-top: 1px solid var(--edge); }
+  .tabs { order: 1; margin: 0; padding: .5rem .9rem; border-radius: 0; border-top: 1px solid var(--edge); background: var(--bg); }
+  .tabs label { padding-block: .55rem; }
+  .tabs .preview-tab { display: block; }
+  .width { display: none; }
+
+  .topbar { gap: .6rem; }
+  .topbar .name { flex: 1; min-width: 0; font-size: .9375rem; line-height: 1.25; }
+  .devices { order: 1; flex-basis: 100%; }
+  #link-bar { order: 2; }
+  .app .more-button { display: block; }
+  #more:not(:popover-open) { display: none; }
+  #more {
+    position: fixed; inset: 3.5rem .9rem auto auto; min-width: 12rem; margin: 0; padding: .4rem; border: 1px solid var(--edge); border-radius: 10px;
+    background: var(--bg); color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / .4); transition: opacity .15s ease, translate .15s ease;
+  }
+  #more:popover-open { display: grid; }
+  @starting-style { #more:popover-open { opacity: 0; translate: 0 -.5rem; } }
+  .app #more > * { padding: .7rem .75rem; border: 0; background: none; color: var(--ink); text-align: start; }
+
+  /* Safari on iPhone zooms the page when a field has smaller text. */
+  .app :is(.fields input, .fields textarea, .fields select) { font-size: 16px; }
+  .app :where(button) { padding-block: .6rem; }
+  .code { box-sizing: border-box; height: 100%; border: 0; }
+  .code textarea { white-space: pre; }
+  #formats { flex-basis: 100%; }
+  #copy { flex: 1; }
+  .pictures { order: 1; flex-basis: 100%; }
+  .pictures button { flex: 1; }
+  .toast { bottom: 4.75rem; width: max-content; }
+}
 /* The next section shows at the bottom edge, so it is clear that the page goes on. */
-.app { height: calc(100dvh - 3.5rem); }
+@media (min-width: 48.01rem) { .app { height: calc(100dvh - 3.5rem); } }
 body { background: #0e0e10; }
 .about { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; color: #d4d4d8; font: 1rem/1.65 system-ui, sans-serif; }
 .about .lead { font-size: 1.125rem; color: #f4f4f5; }
@@ -182,16 +218,19 @@ body { background: #0e0e10; }
 <div class="app" id="app">
   <header class="topbar">
     <h1 class="name">CSS Timeline &amp; Roadmap Generator</h1>
-    <div class="seg" role="group" aria-label="Preview width">
+    <div class="seg devices" role="group" aria-label="Preview width">
       <label><input type="radio" name="device" value="1120" data-device="desktop" autocomplete="off" checked>Desktop</label>
       <label><input type="radio" name="device" value="768" data-device="tablet" autocomplete="off">Tablet</label>
       <label><input type="radio" name="device" value="375" data-device="phone" autocomplete="off">Phone</label>
     </div>
     <label class="width">Width <input type="range" id="width" min="280" max="1280" value="1120" autocomplete="off"><output id="width-value"></output></label>
     <div class="actions">
-      <a href="uk/" hreflang="uk" lang="uk" data-language>Українська</a>
-      <button type="button" id="reset">Start over</button>
-      <button type="button" id="share">Share</button>
+      <button type="button" class="more-button" popovertarget="more" aria-label="More" title="More">⋯</button>
+      <div id="more" popover>
+        <a href="uk/" hreflang="uk" lang="uk" data-language>Українська</a>
+        <button type="button" id="reset">Start over</button>
+        <button type="button" id="share">Share</button>
+      </div>
       <button type="button" class="primary" id="open-code" aria-expanded="false" aria-controls="code-panel">Export</button>
     </div>
     <div class="unfold" id="link-bar"><div><p>You opened a roadmap from a link.
@@ -204,6 +243,7 @@ body { background: #0e0e10; }
     <div class="seg tabs">
       <label><input type="radio" name="tab" value="steps" checked>Steps</label>
       <label><input type="radio" name="tab" value="look">Look</label>
+      <label class="preview-tab"><input type="radio" name="tab" value="preview">Preview</label>
     </div>
 
     <section class="pane" id="pane-steps" aria-label="Steps">
@@ -382,7 +422,7 @@ body { background: #0e0e10; }
 </article>
 
 <script>
-const T = {"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","resetOwn":"↺ Remove all separate settings","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"From the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Share","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_box":"Box","icon_key":"Key","icon_phone":"Phone","icon_play":"Video","icon_chart":"Chart","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser. Your texts are not sent anywhere. The “Share” button makes a link that holds the whole roadmap.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate"};
+const T = {"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","resetOwn":"↺ Remove all separate settings","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"From the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Share","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_box":"Box","icon_key":"Key","icon_phone":"Phone","icon_play":"Video","icon_chart":"Chart","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser. Your texts are not sent anywhere. The “Share” button makes a link that holds the whole roadmap.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate","more":"More","preview":"Preview"};
 const BUILD = {"local":false,"presets":["indigo","minimal","night","forest","coral","violet"],"start":"indigo","steps":[{"icon":"search","date":"Q1","title":"Research","text":"Talk to customers and choose what to build first.","state":"done"},{"icon":"edit","date":"Q2","title":"Design","text":"Prototypes, user testing and final screens.","state":"done"},{"icon":"bolt","date":"Q3","title":"Beta","text":"Open access for the first teams and collect feedback.","state":"now"},{"icon":"flag","date":"Q4","title":"Launch","text":"Public release, documentation and support.","state":""},{"icon":"chart","date":"Next year","title":"Growth","text":"Integrations, reports and more languages.","state":""}]};
 // Generator only: the generated roadmap has no JS of its own.
 const $ = (id) => document.getElementById(id);
@@ -1094,10 +1134,10 @@ $('add').addEventListener('click', () => {
   render();
 });
 $('copy').addEventListener('click', async () => {
-  $('code').select();
   try {
     await navigator.clipboard.writeText($('code').value);
   } catch {
+    $('code').select();
     toast(T.copyFailed);
     return;
   }
@@ -1137,7 +1177,7 @@ function fit() {
   const frame = getComputedStyle($('preview'));
   const full = width + parseFloat(frame.paddingLeft) + parseFloat(frame.paddingRight);
   $('preview').style.width = `${full}px`;
-  $('preview').style.zoom = Math.min(1, room / full);
+  if (room > 0) $('preview').style.zoom = Math.min(1, room / full);
   $('width-value').value = `${width} px`;
   $('picture-width').value = `${width} px`;
   if (deviceOf(width) !== device) {
@@ -1152,11 +1192,23 @@ document.querySelectorAll('[name="device"]').forEach((input) => input.addEventLi
   fit();
 }));
 
+// On a narrow screen the tabs also hold the preview and the second-rank buttons stand in a menu.
+const narrow = matchMedia('(max-width: 48rem)');
+narrow.addEventListener('change', () => {
+  const tab = document.querySelector('[name="tab"]:checked');
+  if (!narrow.matches && tab.value === 'preview') document.querySelector('[name="tab"][value="steps"]').checked = true;
+  if ($('more').matches(':popover-open')) $('more').hidePopover();
+});
+$('more').addEventListener('click', (event) => {
+  if (event.target !== $('more') && $('more').matches(':popover-open')) $('more').hidePopover();
+});
+
 function toggleCode(open) {
   $('app').classList.toggle('code-open', open);
   $('code-panel').inert = !open;
   $('open-code').setAttribute('aria-expanded', open);
-  (open ? $('copy') : $('open-code')).focus();
+  // Scrolling to the button would shift the page while the panel still slides in.
+  (open ? $('copy') : $('open-code')).focus({ preventScroll: true });
 }
 $('open-code').addEventListener('click', () => toggleCode(!$('app').classList.contains('code-open')));
 $('close-code').addEventListener('click', () => toggleCode(false));
@@ -1711,7 +1763,7 @@ const linked = isLink ? decodeLink(location.hash) : null;
 $('link-keep').textContent = saved ? T.linkReplace : T.linkKeep;
 showLinkBar(Boolean(linked));
 setState(linked ?? saved ?? startState());
-$('steps').querySelector('details')?.setAttribute('open', '');
+if (!narrow.matches) $('steps').querySelector('details')?.setAttribute('open', '');
 if (isLink && !linked) {
   history.replaceState(null, '', location.pathname + location.search);
   toast(T.linkBroken);
