@@ -14,4 +14,4 @@ The code you generate is yours, commercial projects included, with no credit nee
 
 This repository holds the built pages. Report a problem or suggest an idea in [Issues](https://github.com/web-revizor/css-timeline-generator/issues).
 
-Made by [Web Revizor](https://www.web-revizor.dev/).
+Made by [Web Revizor](https://www.web-revizor.dev/) together with Claude.
