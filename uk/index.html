@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="uk" href="https://web-revizor.github.io/css-timeline-generator/uk/">
 <link rel="alternate" hreflang="x-default" href="https://web-revizor.github.io/css-timeline-generator/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#18181b">
+<meta name="theme-color" content="#131316">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://web-revizor.github.io/css-timeline-generator/uk/">
 <meta property="og:title" content="Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP">
@@ -22,6 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Генератор roadmap і таймлайнів","url":"https://web-revizor.github.io/css-timeline-generator/uk/","description":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Web Revizor","url":"https://www.web-revizor.dev/","sameAs":["https://github.com/web-revizor"]}}</script>
 <style id="roadmap-css"></style>
 <style>
+:root { --brand-primary: #ffb0d0; --brand-primary-container: #a8006a; --brand-on-primary-container: #ffffff; --brand-background: #131316; --brand-lowest: #0e0e11; --brand-surface: #1f1f22; --brand-edge: #353438; --brand-text: #e4e1e6; --brand-dim: #dfbec9; --brand-outline: #584049; --brand-mesh: #3c002b; }
 body { margin: 0; }
 
 /* Scrollbars. Their place is always kept, so nothing moves when one appears (Safari ignores scrollbar-gutter here). */
@@ -41,8 +42,8 @@ body { margin: 0; }
   }
 }
 .app {
-  --bg: light-dark(#fff, #18181b); --sunken: light-dark(#f1f1f3, #0e0e10); --control: light-dark(#ececef, #27272a);
-  --edge: light-dark(#dcdce0, #2f2f34); --ink: light-dark(#18181b, #f4f4f5); --dim: light-dark(#5b5b63, #a1a1aa);
+  --bg: var(--brand-background); --sunken: var(--brand-lowest); --control: var(--brand-surface); --edge: var(--brand-edge);
+  --ink: var(--brand-text); --dim: var(--brand-dim); --mark: var(--brand-primary); --chosen: rgb(from var(--brand-primary-container) r g b / .35);
   position: relative; display: grid; grid-template: auto minmax(0, 1fr) / 25rem minmax(0, 1fr); height: 100dvh; overflow: hidden; color-scheme: dark;
   background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, sans-serif;
 }
@@ -51,9 +52,9 @@ body { margin: 0; }
 .app button { cursor: pointer; transition: opacity .15s, background .15s; }
 .app button:hover:not(:disabled) { background: var(--edge); }
 .app button:disabled { opacity: .4; cursor: default; }
-.app .primary, .app .primary:hover:not(:disabled) { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-.app :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.app input[type="range"] { accent-color: var(--ink); min-width: 0; }
+.app .primary, .app .primary:hover:not(:disabled) { background: var(--brand-primary-container); color: var(--brand-on-primary-container); border-color: var(--brand-primary-container); font-weight: 600; }
+.app :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.app input[type="range"] { accent-color: var(--mark); min-width: 0; }
 .app output { color: var(--dim); font-variant-numeric: tabular-nums; }
 
 .topbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; padding: .6rem .9rem; border-bottom: 1px solid var(--edge); }
@@ -64,9 +65,9 @@ body { margin: 0; }
 .seg { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--control); }
 .seg label { position: relative; flex: 1 1 auto; padding: .3rem .65rem; border-radius: 7px; color: var(--dim); text-align: center; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
 .seg label:hover { color: var(--ink); }
-.seg label:has(:checked) { background: var(--ink); color: var(--bg); font-weight: 600; }
+.seg label:has(:checked) { background: var(--chosen); color: var(--mark); font-weight: 600; }
 .seg input, .tiles input { position: absolute; opacity: 0; pointer-events: none; }
-.app label:has(> input[type="radio"]:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.app label:has(> input[type="radio"]:focus-visible) { outline: 2px solid var(--mark); outline-offset: 2px; }
 
 #form { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--edge); }
 .tabs { margin: .75rem .9rem 0; }
@@ -95,7 +96,7 @@ body { margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .tiles label { position: relative; display: grid; justify-items: center; text-align: center; align-content: start; gap: .25rem; padding: .55rem .25rem .4rem; border: 1px solid var(--edge); border-radius: 9px; color: var(--dim); font-size: .8125rem; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
 .tiles label:hover { color: var(--ink); }
-.tiles label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--control); color: var(--ink); font-weight: 600; }
+.tiles label:has(:checked) { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); background: var(--control); color: var(--ink); font-weight: 600; }
 .tiles label:has(:disabled) { opacity: .4; cursor: not-allowed; }
 .tiles svg { width: 100%; max-width: 4.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .tiles svg .f { fill: currentColor; fill-opacity: .28; stroke: none; }
@@ -106,8 +107,8 @@ body { margin: 0; }
 .switch { display: flex; justify-content: space-between; align-items: center; margin-bottom: .85rem; cursor: pointer; }
 .switch input { appearance: none; position: relative; width: 2.4rem; height: 1.4rem; margin: 0; border-radius: 1rem; background: var(--edge); cursor: pointer; transition: background .2s; }
 .switch input::after { content: ""; position: absolute; inset: .2rem auto auto .2rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--dim); transition: translate .2s, background .2s; }
-.switch input:checked { background: var(--ink); }
-.switch input:checked::after { translate: 1rem; background: var(--bg); }
+.switch input:checked { background: var(--chosen); }
+.switch input:checked::after { translate: 1rem; background: var(--mark); }
 .swatches { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .app .swatches button { width: 1.9rem; height: 1.9rem; padding: 0; border-radius: 50%; border: 2px solid var(--bg); background: var(--c); }
 .app .swatches button:hover { background: var(--c); }
@@ -147,7 +148,7 @@ body { margin: 0; }
 .fields textarea { resize: vertical; }
 .icon-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
 .app .icon-grid :is(button, input) { display: grid; place-items: center; height: 2.2rem; padding: 0; text-align: center; color: var(--ink); }
-.app .icon-grid :is([aria-pressed="true"], .on) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.app .icon-grid :is([aria-pressed="true"], .on) { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
 .row-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 #add { width: 100%; border-style: dashed; background: none; }
 
@@ -252,16 +253,16 @@ body { margin: 0; }
 @media (max-width: 22rem) { .sum-state { display: none; } .topbar .name { font-size: .75rem; } }
 /* The next section shows at the bottom edge, so it is clear that the page goes on. */
 @media (min-width: 48.01rem) { .app { height: calc(100dvh - 3.5rem); } }
-body { background: #0e0e10; }
-.about { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; color: #d4d4d8; font: 1rem/1.65 system-ui, sans-serif; }
-.about .lead { font-size: 1.125rem; color: #f4f4f5; }
-.about h2 { margin: 2.5rem 0 .75rem; color: #f4f4f5; font-size: 1.375rem; line-height: 1.3; }
-.about h3 { margin: 1.5rem 0 .25rem; color: #f4f4f5; font-size: 1.0625rem; }
+body { background: var(--brand-lowest); }
+.about { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; color: var(--brand-dim); font: 1rem/1.65 system-ui, sans-serif; }
+.about .lead { font-size: 1.125rem; color: var(--brand-text); }
+.about h2 { margin: 2.5rem 0 .75rem; color: var(--brand-text); font-size: 1.375rem; line-height: 1.3; }
+.about h3 { margin: 1.5rem 0 .25rem; color: var(--brand-text); font-size: 1.0625rem; }
 .about p { margin: 0 0 .75rem; }
 .about :is(ol, ul) { margin: 0; padding-inline-start: 1.4rem; }
 .about li { margin-bottom: .5rem; }
-.about a { color: #a5b4fc; }
-.about footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2f2f34; }
+.about a { color: var(--brand-primary); }
+.about footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--brand-edge); }
 </style>
 </head>
 <body>
@@ -491,42 +492,65 @@ body { background: #0e0e10; }
 </article>
 
 <script>
-const T = {"previewWidth":"Ширина перегляду","desktop":"Комп’ютер","tablet":"Планшет","phone":"Телефон","width":"Ширина","steps":"Кроки","look":"Вигляд","addStep":"+ Додати крок","layout":"Розкладка","cards":"Картки","tight":"Шаховий","sides":"По боках","left":"Лінія ліворуч","right":"Лінія праворуч","stacked":"Одна під одною","phoneNote":"«Шаховий» і «По боках» не вміщуються на телефоні.","line":"Лінія","connection":"Сполучення","flow":"Знизу","side":"Збоку","spine":"Пряма вісь","flowNote":"«Знизу» працює лише з іконками.","branch":"Від іконки до картки","stroke":"Штрих","solid":"Суцільний","dashed":"Штрихи","dotted":"Крапки","thickness":"Товщина","radius":"Радіус","iconsAndDots":"Іконки та крапки","icons":"Іконки","iconShape":"Форма іконок","square":"Квадрат","circle":"Коло","dots":"Крапки на лінії","dotSize":"Розмір крапки","shared":"Спільне для всіх пристроїв","color":"Колір","theme":"Тема roadmap","dark":"Темна","light":"Світла","inherit":"Як на сайті","accent":"Акцент","ownColor":"Свій колір","accentWhere":"Де акцент","allIcons":"Усі іконки","byState":"За станом кроку","motion":"Рух","animate":"Анімація при прокручуванні","code":"Код","codeFormat":"Формат коду","copy":"Скопіювати","close":"Закрити","drag":"Перетягніть, щоб змінити порядок","title":"Назва","date":"Дата","text":"Опис","icon":"Іконка","ownSymbol":"Свій символ","ownSymbolHint":"Свій символ або емодзі","state":"Стан","planned":"Заплановано","now":"Зараз","done":"Готово","up":"Вище","down":"Нижче","remove":"Видалити","name":"Генератор roadmap і таймлайнів","startOver":"Почати заново","share":"Посилання","styles":"Готові стилі","undo":"Скасувати","linkOpened":"Ви відкрили roadmap за посиланням.","linkKeep":"Зберегти собі","linkReplace":"Зберегти замість мого","linkLeave":"Відкрити мій","linkBroken":"Посилання пошкоджене, тому відкрито ваш roadmap.","linkCopied":"Посилання скопійовано. У ньому всі тексти roadmap.","copyFailed":"Не вдалося скопіювати. Виділіть код і натисніть Ctrl+C.","linkFailed":"Не вдалося скопіювати посилання.","copied":"Скопійовано","styleApplied":"Стиль застосовано","resetDone":"Roadmap повернуто до початкового","stepRemoved":"Крок видалено","untitled":"Без назви","noIcon":"Без іконки","ownSettings":"Є окремі налаштування","desktopText":"Основні налаштування: планшет і телефон беруть їх, доки ви не зміните там щось окремо.","tabletText":"Бере налаштування комп’ютера. Змінене тут діє на планшеті й телефоні.","phoneText":"Бере налаштування планшета. Змінене тут діє лише на телефоні.","asDesktop":"Повернути як на комп’ютері","asTablet":"Повернути як на планшеті","yellow":"Жовтий","pink":"Рожевий","blue":"Блакитний","green":"Зелений","purple":"Фіолетовий","icon_box":"Коробка","icon_key":"Ключ","icon_phone":"Телефон","icon_play":"Відео","icon_chart":"Графік","icon_search":"Пошук","icon_edit":"Олівець","icon_flag":"Прапор","icon_link":"Посилання","icon_bolt":"Блискавка","icon_check":"Галочка","preset_indigo":"Індиго","preset_minimal":"Мінімальний","preset_night":"Ніч","preset_forest":"Ліс","preset_coral":"Корал","preset_violet":"Фіалка","metaTitle":"Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP","metaDescription":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","aboutLead":"Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою. Безкоштовно й без реєстрації.","howTitle":"Як користуватися","how1":"Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.","how2":"Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.","how3":"Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.","how4":"Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG чи PDF.","getTitle":"Що ви отримаєте","get1":"Чистий HTML і CSS без JavaScript, навіть з анімацією при прокручуванні.","get2":"Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.","get3":"Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.","get4":"Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.","faqTitle":"Питання","faq1q":"Чи можна використовувати код у комерційних проєктах?","faq1a":"Так. Згенерований код ваш, без обмежень і без посилання на цей сайт.","faq2q":"Які браузери підтримуються?","faq2a":"Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.","faq3q":"Чи буде анімація всюди?","faq3a":"Ні. Де браузер не підтримує анімацію за прокручуванням або користувач вимкнув рух, таймлайн просто видно одразу.","faq4q":"Чи зберігається моя робота?","faq4a":"Так, у цьому браузері, разом із вашими стилями. Тексти нікуди не надсилаються. Щоб перенести roadmap на інший пристрій або комусь показати, в «Експорті» є посилання й файл.","faq5q":"Чим таймлайн відрізняється від roadmap?","faq5a":"Таймлайн показує, що вже сталося, а roadmap — що заплановано. Вигляд той самий, а стани «Готово» і «Зараз» показують, де ви зараз.","feedback":"Повідомити про проблему або запропонувати ідею","madeBy":"Автор: Web Revizor, у парі з Claude.","export":"Експорт","picture":"Картинка","pictureFailed":"Не вдалося створити картинку.","get5":"Картинку PNG, SVG або PDF для презентації чи документа. Її ширина така, як у перегляді.","duplicate":"Дублювати","more":"Ще","preview":"Перегляд","play":"▶ Показати","motionNote":"Кроки з’являються, коли сторінку прокручують.","motionUnsupported":"Цей браузер не підтримує таку анімацію, тому в ньому все видно одразу.","motionReduced":"У вашій системі вимкнено анімації, тому тут усе видно одразу.","redo":"Повернути","saveFile":"Файл","openFile":"Відкрити файл","ownStyles":"Мої стилі","styleName":"Назва вашого стилю","styleSave":"Зберегти стиль","styleSaved":"Стиль збережено в цьому браузері","styleUpdated":"Стиль із цією назвою оновлено","styleRemove":"Видалити стиль","styleRemoved":"Стиль видалено","styleFailed":"Не вдалося зберегти стиль у цьому браузері.","fileOpened":"Roadmap відкрито з файлу","fileOpenedStyles":"Roadmap відкрито, стилі з файлу додано до ваших","fileOpenedNoStyles":"Roadmap відкрито, але стилі з файлу не вдалося зберегти","fileBroken":"Це не файл roadmap або він пошкоджений.","changedHere":"Змінено тут","allAsDesktop":"Повернути все як на комп’ютері","allAsTablet":"Повернути все як на планшеті","ownRemoved":"Окремі зміни прибрано"};
-const BUILD = {"local":false,"presets":["indigo","minimal","night","forest","coral","violet"],"start":"indigo","steps":[{"icon":"search","date":"I квартал","title":"Дослідження","text":"Розмовляємо з клієнтами та вибираємо, що робити насамперед.","state":"done"},{"icon":"edit","date":"II квартал","title":"Дизайн","text":"Прототипи, перевірка з користувачами та готові макети.","state":"done"},{"icon":"bolt","date":"III квартал","title":"Бета","text":"Відкриваємо доступ першим командам і збираємо відгуки.","state":"now"},{"icon":"flag","date":"IV квартал","title":"Запуск","text":"Публічний реліз, документація та підтримка.","state":""},{"icon":"chart","date":"Наступний рік","title":"Зростання","text":"Інтеграції, звіти та нові мови.","state":""}]};
+const T = {"previewWidth":"Ширина перегляду","desktop":"Комп’ютер","tablet":"Планшет","phone":"Телефон","width":"Ширина","steps":"Кроки","look":"Вигляд","addStep":"+ Додати крок","layout":"Розкладка","cards":"Картки","tight":"Шаховий","sides":"По боках","left":"Лінія ліворуч","right":"Лінія праворуч","stacked":"Одна під одною","phoneNote":"«Шаховий» і «По боках» не вміщуються на телефоні.","line":"Лінія","connection":"Сполучення","flow":"Знизу","side":"Збоку","spine":"Пряма вісь","flowNote":"«Знизу» працює лише з іконками.","branch":"Від іконки до картки","stroke":"Штрих","solid":"Суцільний","dashed":"Штрихи","dotted":"Крапки","thickness":"Товщина","radius":"Радіус","iconsAndDots":"Іконки та крапки","icons":"Іконки","iconShape":"Форма іконок","square":"Квадрат","circle":"Коло","dots":"Крапки на лінії","dotSize":"Розмір крапки","shared":"Спільне для всіх пристроїв","color":"Колір","theme":"Тема roadmap","dark":"Темна","light":"Світла","inherit":"Як на сайті","accent":"Акцент","ownColor":"Свій колір","accentWhere":"Де акцент","allIcons":"Усі іконки","byState":"За станом кроку","motion":"Рух","animate":"Анімація при прокручуванні","code":"Код","codeFormat":"Формат коду","copy":"Скопіювати","close":"Закрити","drag":"Перетягніть, щоб змінити порядок","title":"Назва","date":"Дата","text":"Опис","icon":"Іконка","ownSymbol":"Свій символ","ownSymbolHint":"Свій символ або емодзі","state":"Стан","planned":"Заплановано","now":"Зараз","done":"Готово","up":"Вище","down":"Нижче","remove":"Видалити","name":"Генератор roadmap і таймлайнів","startOver":"Почати заново","share":"Посилання","styles":"Готові стилі","undo":"Скасувати","linkOpened":"Ви відкрили roadmap за посиланням.","linkKeep":"Зберегти собі","linkReplace":"Зберегти замість мого","linkLeave":"Відкрити мій","linkBroken":"Посилання пошкоджене, тому відкрито ваш roadmap.","linkCopied":"Посилання скопійовано. У ньому всі тексти roadmap.","copyFailed":"Не вдалося скопіювати. Виділіть код і натисніть Ctrl+C.","linkFailed":"Не вдалося скопіювати посилання.","copied":"Скопійовано","styleApplied":"Стиль застосовано","resetDone":"Roadmap повернуто до початкового","stepRemoved":"Крок видалено","untitled":"Без назви","noIcon":"Без іконки","ownSettings":"Є окремі налаштування","desktopText":"Основні налаштування: планшет і телефон беруть їх, доки ви не зміните там щось окремо.","tabletText":"Бере налаштування комп’ютера. Змінене тут діє на планшеті й телефоні.","phoneText":"Бере налаштування планшета. Змінене тут діє лише на телефоні.","asDesktop":"Повернути як на комп’ютері","asTablet":"Повернути як на планшеті","yellow":"Жовтий","pink":"Рожевий","blue":"Блакитний","green":"Зелений","purple":"Фіолетовий","icon_search":"Пошук","icon_edit":"Олівець","icon_flag":"Прапор","icon_link":"Посилання","icon_bolt":"Блискавка","icon_check":"Галочка","preset_rose":"Рожевий","preset_indigo":"Індиго","preset_minimal":"Мінімальний","preset_night":"Ніч","preset_forest":"Ліс","preset_coral":"Корал","preset_violet":"Фіалка","metaTitle":"Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP","metaDescription":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","aboutLead":"Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою. Безкоштовно й без реєстрації.","howTitle":"Як користуватися","how1":"Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.","how2":"Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.","how3":"Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.","how4":"Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG чи PDF.","getTitle":"Що ви отримаєте","get1":"Чистий HTML і CSS без JavaScript, навіть з анімацією при прокручуванні.","get2":"Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.","get3":"Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.","get4":"Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.","faqTitle":"Питання","faq1q":"Чи можна використовувати код у комерційних проєктах?","faq1a":"Так. Згенерований код ваш, без обмежень і без посилання на цей сайт.","faq2q":"Які браузери підтримуються?","faq2a":"Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.","faq3q":"Чи буде анімація всюди?","faq3a":"Ні. Де браузер не підтримує анімацію за прокручуванням або користувач вимкнув рух, таймлайн просто видно одразу.","faq4q":"Чи зберігається моя робота?","faq4a":"Так, у цьому браузері, разом із вашими стилями. Тексти нікуди не надсилаються. Щоб перенести roadmap на інший пристрій або комусь показати, в «Експорті» є посилання й файл.","faq5q":"Чим таймлайн відрізняється від roadmap?","faq5a":"Таймлайн показує, що вже сталося, а roadmap — що заплановано. Вигляд той самий, а стани «Готово» і «Зараз» показують, де ви зараз.","feedback":"Повідомити про проблему або запропонувати ідею","madeBy":"Автор: Web Revizor, у парі з Claude.","export":"Експорт","picture":"Картинка","pictureFailed":"Не вдалося створити картинку.","get5":"Картинку PNG, SVG або PDF для презентації чи документа. Її ширина така, як у перегляді.","duplicate":"Дублювати","more":"Ще","preview":"Перегляд","play":"▶ Показати","motionNote":"Кроки з’являються, коли сторінку прокручують.","motionUnsupported":"Цей браузер не підтримує таку анімацію, тому в ньому все видно одразу.","motionReduced":"У вашій системі вимкнено анімації, тому тут усе видно одразу.","redo":"Повернути","saveFile":"Файл","openFile":"Відкрити файл","ownStyles":"Мої стилі","styleName":"Назва вашого стилю","styleSave":"Зберегти стиль","styleSaved":"Стиль збережено в цьому браузері","styleUpdated":"Стиль із цією назвою оновлено","styleRemove":"Видалити стиль","styleRemoved":"Стиль видалено","styleFailed":"Не вдалося зберегти стиль у цьому браузері.","fileOpened":"Roadmap відкрито з файлу","fileOpenedStyles":"Roadmap відкрито, стилі з файлу додано до ваших","fileOpenedNoStyles":"Roadmap відкрито, але стилі з файлу не вдалося зберегти","fileBroken":"Це не файл roadmap або він пошкоджений.","changedHere":"Змінено тут","allAsDesktop":"Повернути все як на комп’ютері","allAsTablet":"Повернути все як на планшеті","ownRemoved":"Окремі зміни прибрано","icon_bulb":"Ідея","icon_users":"Люди","icon_code":"Код","icon_layers":"Шари","icon_sliders":"Налаштування","icon_calendar":"Календар","icon_shield":"Захист","icon_rocket":"Ракета","icon_trend":"Зростання","icon_star":"Зірка","icon_heart":"Серце","icon_message":"Повідомлення","icon_globe":"Світ","ownIcon":"Власна іконка"};
+const BUILD = {"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet"],"start":"rose","steps":[{"icon":"search","date":"I квартал","title":"Дослідження","text":"Розмовляємо з клієнтами та вибираємо, що робити насамперед.","state":"done"},{"icon":"edit","date":"II квартал","title":"Дизайн","text":"Прототипи, перевірка з користувачами та готові макети.","state":"done"},{"icon":"users","date":"III квартал","title":"Бета","text":"Відкриваємо доступ першим командам і збираємо відгуки.","state":"now"},{"icon":"rocket","date":"IV квартал","title":"Запуск","text":"Публічний реліз, документація та підтримка.","state":""},{"icon":"trend","date":"Наступний рік","title":"Зростання","text":"Інтеграції, звіти та нові мови.","state":""}]};
 // Generator only: the generated roadmap has no JS of its own.
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['icon', 'date', 'title', 'text', 'state'];
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (text) => text.replace(/[&<>"]/g, (char) => entities[char]);
 
-// Paths in a 24 x 24 box; names for people are in locales (icon_*).
+// Drawn for this project, not taken from an icon library. Paths in a 24 x 24 box; names for people are in locales (icon_*).
 const ICONS = {
-  box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
-  key: 'M15 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM10.8 13.2L3 21M6 18l2.5 2.5M16 8h.01',
-  phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 8v6M9 11h6M11 19h2',
-  play: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 9l5 3-5 3z',
-  chart: 'M3 21h18M5 21v-5h3v5M11 21v-8h3v8M17 21V10h3v11M4 11l5-4 4 2 7-6M16 3h4v4',
   search: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM14.5 14.5L21 21',
-  edit: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4',
+  edit: 'M4 20l1.2-5.2 9.3-9.3 4 4-9.3 9.3zM12 8l4 4M13 20.5h7',
+  bulb: 'M9 17a7 7 0 1 1 6 0v1H9zM10 21h4',
+  users: 'M9 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.5 20v-1a6.5 5 0 0 1 13 0v1M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a5 5 0 0 1 3.5 4.5v1',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15',
+  layers: 'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+  sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4',
+  shield: 'M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-4.5',
+  rocket: 'M12 2.5c3.5 2.5 5 6 5 9.5l-2 5H9l-2-5c0-3.5 1.5-7 5-9.5zM7 12l-3 4v3l5-2M17 12l3 4v3l-5-2M12 20v1.5M12 7.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5z',
   flag: 'M5 21V4M5 4h13l-3 4.5 3 4.5H5',
-  link: 'M9 15l6-6M11 6l2-2a5 5 0 0 1 7 7l-2 2M13 18l-2 2a5 5 0 0 1-7-7l2-2',
+  trend: 'M3 18.5l5.5-7.5 5 3.5L20.5 5M14.5 4.5l6 .5.5 6',
+  star: 'M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z',
+  heart: 'M12 20.5l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z',
+  message: 'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h5',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
+  link: 'M6.5 8.5h5a3.5 3.5 0 0 1 0 7h-5a3.5 3.5 0 0 1 0-7zM12.5 8.5h5a3.5 3.5 0 0 1 0 7h-5a3.5 3.5 0 0 1 0-7z',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
   check: 'M4 12.5l5 5L20 6.5',
 };
-const iconPath = (name) => (Object.hasOwn(ICONS, name) ? ICONS[name] : '');
-const usedIcons = (steps) => [...new Set(steps.map((step) => step.icon))].filter(iconPath);
+// An icon that is not in the set, as it comes from a file: the path itself stands in the step.
+const isPath = (icon) => /^M[\d\s.,+\-MLHVCSQTAZ]{8,1000}$/i.test(icon);
+const iconPath = (icon) => {
+  if (Object.hasOwn(ICONS, icon)) return ICONS[icon];
+  return isPath(icon) ? icon : '';
+};
+// Steps and the drawings they use, every drawing under a name fit for code.
+function nameIcons(steps) {
+  const icons = {};
+  const own = [...new Set(steps.map((step) => step.icon).filter(isPath))];
+  const named = steps.map((step) => {
+    const icon = isPath(step.icon) ? `icon${own.indexOf(step.icon) + 1}` : step.icon;
+    if (iconPath(step.icon)) icons[icon] = iconPath(step.icon);
+    return { ...step, icon };
+  });
+  return { steps: named, icons: Object.entries(icons) };
+}
+const iconButton = (icon, label) =>
+  `<button type="button" data-icon="${icon}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24"><path d="${iconPath(icon)}"/></svg></button>`;
 
 $('row').content.querySelector('.icon-grid').insertAdjacentHTML('afterbegin',
   `<button type="button" data-icon="" aria-label="${T.noIcon}" title="${T.noIcon}">–</button>`
-  + Object.entries(ICONS).map(([name, path]) => {
-    const label = T[`icon_${name}`];
-    return `<button type="button" data-icon="${name}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg></button>`;
-  }).join(''));
+  + Object.keys(ICONS).map((name) => iconButton(name, T[`icon_${name}`])).join(''));
 
 function addRow(step = {}) {
   const row = $('row').content.firstElementChild.cloneNode(true);
   FIELDS.forEach((name) => { row.querySelector(`[name="${name}"]`).value = step[name] ?? ''; });
-  if (step.icon && !iconPath(step.icon)) {
+  if (isPath(step.icon ?? '')) row.querySelector('[name="symbol"]').insertAdjacentHTML('beforebegin', iconButton(step.icon, T.ownIcon));
+  else if (step.icon && !iconPath(step.icon)) {
     row.querySelector('[name="icon"]').value = 'custom';
     row.querySelector('[name="symbol"]').value = step.icon;
   }
@@ -1002,46 +1026,50 @@ const formats = {
 
   html: (steps, options) => `<style>\n${formats.css(steps, options)}\n</style>\n\n${formats.markup(steps, options)}\n`,
 
-  react: (steps, options) => lines(
-    "import './roadmap.css';",
-    options.icon && usedIcons(steps).length && [
-      '\nconst icons = {',
-      ...usedIcons(steps).map((name) => `  ${name}: '${iconPath(name)}',`),
-      '};',
-    ],
-    '\nconst steps = [',
-    steps.map((step) => `  { ${FIELDS.map((name) => `${name}: ${JSON.stringify(step[name])}`).join(', ')} },`),
-    '];',
-    '\nexport function Roadmap() {',
-    '  return (',
-    `    <div ${options.attrs.replace('class=', 'className=')}>`,
-    '      <ol role="list">',
-    '        {steps.map((step, index) => (',
-    '          <li key={index} data-state={step.state || undefined}>',
-    options.icon && [
-      '            {step.icon && (',
-      '              <span className="roadmap-icon" aria-hidden="true">',
-      usedIcons(steps).length
-        ? '                {icons[step.icon] ? <svg viewBox="0 0 24 24"><path d={icons[step.icon]} /></svg> : step.icon}'
-        : '                {step.icon}',
-      '              </span>',
-      '            )}',
-    ],
-    options.dot && '            <span className="roadmap-dot" aria-hidden="true" />',
-    '            <article>',
-    '              {step.date && <small>{step.date}</small>}',
-    '              {step.title && <h3>{step.title}</h3>}',
-    '              {step.text && <p>{step.text}</p>}',
-    '            </article>',
-    '          </li>',
-    '        ))}',
-    '      </ol>',
-    '    </div>',
-    '  );',
-    '}\n',
-  ),
+  react: (plainSteps, options) => {
+    const { steps, icons } = nameIcons(plainSteps);
+    return lines(
+      "import './roadmap.css';",
+      options.icon && icons.length && [
+        '\nconst icons = {',
+        ...icons.map(([name, path]) => `  ${name}: '${path}',`),
+        '};',
+      ],
+      '\nconst steps = [',
+      steps.map((step) => `  { ${FIELDS.map((name) => `${name}: ${JSON.stringify(step[name])}`).join(', ')} },`),
+      '];',
+      '\nexport function Roadmap() {',
+      '  return (',
+      `    <div ${options.attrs.replace('class=', 'className=')}>`,
+      '      <ol role="list">',
+      '        {steps.map((step, index) => (',
+      '          <li key={index} data-state={step.state || undefined}>',
+      options.icon && [
+        '            {step.icon && (',
+        '              <span className="roadmap-icon" aria-hidden="true">',
+        icons.length
+          ? '                {icons[step.icon] ? <svg viewBox="0 0 24 24"><path d={icons[step.icon]} /></svg> : step.icon}'
+          : '                {step.icon}',
+        '              </span>',
+        '            )}',
+      ],
+      options.dot && '            <span className="roadmap-dot" aria-hidden="true" />',
+      '            <article>',
+      '              {step.date && <small>{step.date}</small>}',
+      '              {step.title && <h3>{step.title}</h3>}',
+      '              {step.text && <p>{step.text}</p>}',
+      '            </article>',
+      '          </li>',
+      '        ))}',
+      '      </ol>',
+      '    </div>',
+      '  );',
+      '}\n',
+    );
+  },
 
-  php: (steps, options) => {
+  php: (plainSteps, options) => {
+    const { steps, icons } = nameIcons(plainSteps);
     const quote = (text) => `'${text.replace(/[\\']/g, '\\$&')}'`;
     const field = (name, tag) =>
       `        <?php if ($step['${name}']) : ?><${tag}><?= htmlspecialchars($step['${name}']) ?></${tag}><?php endif; ?>`;
@@ -1052,7 +1080,7 @@ const formats = {
       '];',
       options.icon && [
         '$icons = [',
-        ...usedIcons(steps).map((name) => `  '${name}' => '${iconPath(name)}',`),
+        ...icons.map(([name, path]) => `  '${name}' => '${path}',`),
         '];',
       ],
       '?>',
@@ -1408,6 +1436,10 @@ function renderPanel(steps) {
 
 // Ready-made looks. A preset sets the desktop and shared settings; the tablet and the phone inherit them.
 const PRESETS = {
+  rose: {
+    theme: 'dark', accent: '#ffb0d0', accented: 'icons',
+    desktop: { layout: 'tight', line: 'side', branch: true, stroke: 'solid', thickness: '2', radius: '24', 'show-icon': true, shape: '50%', 'show-dot': true, 'dot-size': '10' },
+  },
   indigo: {
     theme: 'light', accent: '#4f46e5', accented: 'icons',
     desktop: { layout: 'tight', line: 'side', branch: true, stroke: 'solid', thickness: '2', radius: '24', 'show-icon': true, shape: '50%', 'show-dot': true, 'dot-size': '10' },
@@ -1433,6 +1465,9 @@ const PRESETS = {
     desktop: { layout: 'cards', line: 'flow', branch: true, stroke: 'solid', thickness: '2', radius: '14', 'show-icon': true, shape: '50%', 'show-dot': true, 'dot-size': '8' },
   },
 };
+
+// The local version has one more look, from its own file.
+if (BUILD.gold) PRESETS.gold = BUILD.gold;
 
 const styleTile = (attribute, name, theme, accent, layout) =>
   `<button type="button" ${attribute}><span class="tile-look" style="background: ${theme === 'dark' ? '#111' : '#fafafa'}; color: ${accent}"><svg viewBox="0 0 56 40" aria-hidden="true">${PICS[layout]}</svg></span><span class="tile-name">${name}</span></button>`;
@@ -1830,10 +1865,13 @@ function isAllowed(name, value) {
 const pickAllowed = (names, values) => Object.fromEntries(names
   .filter((name) => isAllowed(name, values?.[name]))
   .map((name) => [name, values[name]]));
+// Names of icons the set had before.
+const RENAMED_ICONS = { box: 'layers', key: 'shield', phone: 'message', play: 'rocket', chart: 'trend' };
 function cleanStep(step) {
   const limits = { icon: 16, date: 60, title: 200, text: 1000, state: 4 };
   const clean = Object.fromEntries(FIELDS.map((name) => [name, typeof step?.[name] === 'string' ? step[name].slice(0, limits[name]) : '']));
-  return { ...clean, state: ['now', 'done'].includes(clean.state) ? clean.state : '' };
+  const icon = typeof step?.icon === 'string' && isPath(step.icon) ? step.icon : RENAMED_ICONS[clean.icon] ?? clean.icon;
+  return { ...clean, icon, state: ['now', 'done'].includes(clean.state) ? clean.state : '' };
 }
 function cleanState(raw) {
   if (raw?.v !== 1 || !Array.isArray(raw.steps)) return null;

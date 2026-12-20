@@ -1,15 +1,66 @@
+<div align="center">
+
+<img src="favicon.svg" alt="" width="72">
+
 # CSS Timeline & Roadmap Generator
 
-Build a responsive timeline or roadmap in the browser and copy the code: **https://web-revizor.github.io/css-timeline-generator/**
+**Build a responsive timeline or roadmap in the browser and copy the code**
 
-![The generator](og.png)
+**English** | [Українська](README.uk.md)
 
-- HTML + CSS, React (`map`), PHP (`foreach`) or CSS only, and PNG, SVG or PDF pictures.
-- No JavaScript in the generated roadmap, even with the scroll animation.
-- Separate settings for desktop, tablet and phone; the layout follows the width of its container.
-- The same markup for every step, so any loop can print the list.
-- Free, no sign-up. Your work stays in your browser; a share link or a file holds the whole roadmap.
-- Save your own styles and use them again.
+[![Open the generator](https://img.shields.io/badge/Open%20the%20generator-bd0078?style=for-the-badge)](https://web-revizor.github.io/css-timeline-generator/)
+
+![No JavaScript](https://img.shields.io/badge/output-no%20JavaScript-a8006a)
+![HTML, React, PHP](https://img.shields.io/badge/code-HTML%20%7C%20React%20%7C%20PHP-353438)
+![PNG, SVG, PDF](https://img.shields.io/badge/pictures-PNG%20%7C%20SVG%20%7C%20PDF-353438)
+
+</div>
+
+[![The generator: steps on the left, the roadmap on the right](readme/generator-en.png)](https://web-revizor.github.io/css-timeline-generator/)
+
+## What it does
+
+- Copies HTML + CSS, React, PHP or CSS only, and saves PNG, SVG or PDF pictures.
+- Has separate settings for desktop, tablet and phone. The layout follows the width of its own block, so it also works in a narrow column.
+- Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots and colors.
+- Undoes and redoes every change.
+- Keeps your work in your browser. A link or a file moves a roadmap to another device or person.
+- Free, no sign-up, in English and Ukrainian.
+
+![One roadmap on a desktop, a tablet and a phone](readme/sizes.png)
+
+## Styles
+
+Start from one of seven styles, change it and save your own under a name.
+
+![Seven ready-made styles: Rose, Indigo, Minimal, Night, Forest, Coral, Violet](readme/styles.png)
+
+## The code you get
+
+Every step has the same markup, so any loop can print the list. The React and PHP versions come with the loop.
+
+```html
+<div class="roadmap">
+  <ol role="list">
+    <li data-state="done">
+      <span class="roadmap-icon" aria-hidden="true">…</span>
+      <span class="roadmap-dot" aria-hidden="true"></span>
+      <article>
+        <small>Q1</small>
+        <h3>Research</h3>
+        <p>Talk to customers and choose what to build first.</p>
+      </article>
+    </li>
+    <!-- more steps -->
+  </ol>
+</div>
+```
+
+The line is drawn with pseudo-elements. Colors, sizes and spacing are in one commented CSS block. The optional scroll animation is CSS too; where the browser does not support it, the roadmap is shown at once.
+
+Works in current Chrome, Edge, Firefox and Safari. Container queries, subgrid and `light-dark()` need a browser from mid-2024 or newer.
+
+## Use and feedback
 
 The code you generate is yours, commercial projects included, with no credit needed.
 

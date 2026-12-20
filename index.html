@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="uk" href="https://web-revizor.github.io/css-timeline-generator/uk/">
 <link rel="alternate" hreflang="x-default" href="https://web-revizor.github.io/css-timeline-generator/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#18181b">
+<meta name="theme-color" content="#131316">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://web-revizor.github.io/css-timeline-generator/">
 <meta property="og:title" content="CSS Timeline &amp; Roadmap Generator: HTML, React and PHP code">
@@ -22,6 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Timeline & Roadmap Generator","url":"https://web-revizor.github.io/css-timeline-generator/","description":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Web Revizor","url":"https://www.web-revizor.dev/","sameAs":["https://github.com/web-revizor"]}}</script>
 <style id="roadmap-css"></style>
 <style>
+:root { --brand-primary: #ffb0d0; --brand-primary-container: #a8006a; --brand-on-primary-container: #ffffff; --brand-background: #131316; --brand-lowest: #0e0e11; --brand-surface: #1f1f22; --brand-edge: #353438; --brand-text: #e4e1e6; --brand-dim: #dfbec9; --brand-outline: #584049; --brand-mesh: #3c002b; }
 body { margin: 0; }
 
 /* Scrollbars. Their place is always kept, so nothing moves when one appears (Safari ignores scrollbar-gutter here). */
@@ -41,8 +42,8 @@ body { margin: 0; }
   }
 }
 .app {
-  --bg: light-dark(#fff, #18181b); --sunken: light-dark(#f1f1f3, #0e0e10); --control: light-dark(#ececef, #27272a);
-  --edge: light-dark(#dcdce0, #2f2f34); --ink: light-dark(#18181b, #f4f4f5); --dim: light-dark(#5b5b63, #a1a1aa);
+  --bg: var(--brand-background); --sunken: var(--brand-lowest); --control: var(--brand-surface); --edge: var(--brand-edge);
+  --ink: var(--brand-text); --dim: var(--brand-dim); --mark: var(--brand-primary); --chosen: rgb(from var(--brand-primary-container) r g b / .35);
   position: relative; display: grid; grid-template: auto minmax(0, 1fr) / 25rem minmax(0, 1fr); height: 100dvh; overflow: hidden; color-scheme: dark;
   background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, sans-serif;
 }
@@ -51,9 +52,9 @@ body { margin: 0; }
 .app button { cursor: pointer; transition: opacity .15s, background .15s; }
 .app button:hover:not(:disabled) { background: var(--edge); }
 .app button:disabled { opacity: .4; cursor: default; }
-.app .primary, .app .primary:hover:not(:disabled) { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
-.app :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.app input[type="range"] { accent-color: var(--ink); min-width: 0; }
+.app .primary, .app .primary:hover:not(:disabled) { background: var(--brand-primary-container); color: var(--brand-on-primary-container); border-color: var(--brand-primary-container); font-weight: 600; }
+.app :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.app input[type="range"] { accent-color: var(--mark); min-width: 0; }
 .app output { color: var(--dim); font-variant-numeric: tabular-nums; }
 
 .topbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; padding: .6rem .9rem; border-bottom: 1px solid var(--edge); }
@@ -64,9 +65,9 @@ body { margin: 0; }
 .seg { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--control); }
 .seg label { position: relative; flex: 1 1 auto; padding: .3rem .65rem; border-radius: 7px; color: var(--dim); text-align: center; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
 .seg label:hover { color: var(--ink); }
-.seg label:has(:checked) { background: var(--ink); color: var(--bg); font-weight: 600; }
+.seg label:has(:checked) { background: var(--chosen); color: var(--mark); font-weight: 600; }
 .seg input, .tiles input { position: absolute; opacity: 0; pointer-events: none; }
-.app label:has(> input[type="radio"]:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.app label:has(> input[type="radio"]:focus-visible) { outline: 2px solid var(--mark); outline-offset: 2px; }
 
 #form { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--edge); }
 .tabs { margin: .75rem .9rem 0; }
@@ -95,7 +96,7 @@ body { margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .tiles label { position: relative; display: grid; justify-items: center; text-align: center; align-content: start; gap: .25rem; padding: .55rem .25rem .4rem; border: 1px solid var(--edge); border-radius: 9px; color: var(--dim); font-size: .8125rem; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
 .tiles label:hover { color: var(--ink); }
-.tiles label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--control); color: var(--ink); font-weight: 600; }
+.tiles label:has(:checked) { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); background: var(--control); color: var(--ink); font-weight: 600; }
 .tiles label:has(:disabled) { opacity: .4; cursor: not-allowed; }
 .tiles svg { width: 100%; max-width: 4.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .tiles svg .f { fill: currentColor; fill-opacity: .28; stroke: none; }
@@ -106,8 +107,8 @@ body { margin: 0; }
 .switch { display: flex; justify-content: space-between; align-items: center; margin-bottom: .85rem; cursor: pointer; }
 .switch input { appearance: none; position: relative; width: 2.4rem; height: 1.4rem; margin: 0; border-radius: 1rem; background: var(--edge); cursor: pointer; transition: background .2s; }
 .switch input::after { content: ""; position: absolute; inset: .2rem auto auto .2rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--dim); transition: translate .2s, background .2s; }
-.switch input:checked { background: var(--ink); }
-.switch input:checked::after { translate: 1rem; background: var(--bg); }
+.switch input:checked { background: var(--chosen); }
+.switch input:checked::after { translate: 1rem; background: var(--mark); }
 .swatches { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .app .swatches button { width: 1.9rem; height: 1.9rem; padding: 0; border-radius: 50%; border: 2px solid var(--bg); background: var(--c); }
 .app .swatches button:hover { background: var(--c); }
@@ -147,7 +148,7 @@ body { margin: 0; }
 .fields textarea { resize: vertical; }
 .icon-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
 .app .icon-grid :is(button, input) { display: grid; place-items: center; height: 2.2rem; padding: 0; text-align: center; color: var(--ink); }
-.app .icon-grid :is([aria-pressed="true"], .on) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.app .icon-grid :is([aria-pressed="true"], .on) { border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
 .row-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
 #add { width: 100%; border-style: dashed; background: none; }
 
@@ -252,16 +253,16 @@ body { margin: 0; }
 @media (max-width: 22rem) { .sum-state { display: none; } .topbar .name { font-size: .75rem; } }
 /* The next section shows at the bottom edge, so it is clear that the page goes on. */
 @media (min-width: 48.01rem) { .app { height: calc(100dvh - 3.5rem); } }
-body { background: #0e0e10; }
-.about { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; color: #d4d4d8; font: 1rem/1.65 system-ui, sans-serif; }
-.about .lead { font-size: 1.125rem; color: #f4f4f5; }
-.about h2 { margin: 2.5rem 0 .75rem; color: #f4f4f5; font-size: 1.375rem; line-height: 1.3; }
-.about h3 { margin: 1.5rem 0 .25rem; color: #f4f4f5; font-size: 1.0625rem; }
+body { background: var(--brand-lowest); }
+.about { max-width: 44rem; margin: 0 auto; padding: 1rem 1.25rem 4rem; color: var(--brand-dim); font: 1rem/1.65 system-ui, sans-serif; }
+.about .lead { font-size: 1.125rem; color: var(--brand-text); }
+.about h2 { margin: 2.5rem 0 .75rem; color: var(--brand-text); font-size: 1.375rem; line-height: 1.3; }
+.about h3 { margin: 1.5rem 0 .25rem; color: var(--brand-text); font-size: 1.0625rem; }
 .about p { margin: 0 0 .75rem; }
 .about :is(ol, ul) { margin: 0; padding-inline-start: 1.4rem; }
 .about li { margin-bottom: .5rem; }
-.about a { color: #a5b4fc; }
-.about footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2f2f34; }
+.about a { color: var(--brand-primary); }
+.about footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--brand-edge); }
 </style>
 </head>
 <body>
@@ -491,42 +492,65 @@ body { background: #0e0e10; }
 </article>
 
 <script>
-const T = {"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"From the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Link","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_box":"Box","icon_key":"Key","icon_phone":"Phone","icon_play":"Video","icon_chart":"Chart","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate","more":"More","preview":"Preview","play":"▶ Play","motionNote":"Steps appear as the page is scrolled.","motionUnsupported":"This browser does not support such animation, so here everything is shown at once.","motionReduced":"Animations are turned off in your system, so here everything is shown at once.","redo":"Redo","saveFile":"File","openFile":"Open a file","ownStyles":"My styles","styleName":"Name of your style","styleSave":"Save the style","styleSaved":"The style is saved in this browser","styleUpdated":"The style with this name is updated","styleRemove":"Delete the style","styleRemoved":"The style is deleted","styleFailed":"Could not save the style in this browser.","fileOpened":"The roadmap is opened from the file","fileOpenedStyles":"The roadmap is opened, its styles are added to yours","fileOpenedNoStyles":"The roadmap is opened, but its styles could not be saved","fileBroken":"This is not a roadmap file, or it is damaged.","changedHere":"Changed here","allAsDesktop":"Make everything as on the desktop","allAsTablet":"Make everything as on the tablet","ownRemoved":"Separate changes are removed"};
-const BUILD = {"local":false,"presets":["indigo","minimal","night","forest","coral","violet"],"start":"indigo","steps":[{"icon":"search","date":"Q1","title":"Research","text":"Talk to customers and choose what to build first.","state":"done"},{"icon":"edit","date":"Q2","title":"Design","text":"Prototypes, user testing and final screens.","state":"done"},{"icon":"bolt","date":"Q3","title":"Beta","text":"Open access for the first teams and collect feedback.","state":"now"},{"icon":"flag","date":"Q4","title":"Launch","text":"Public release, documentation and support.","state":""},{"icon":"chart","date":"Next year","title":"Growth","text":"Integrations, reports and more languages.","state":""}]};
+const T = {"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"From the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Link","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_rose":"Rose","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate","more":"More","preview":"Preview","play":"▶ Play","motionNote":"Steps appear as the page is scrolled.","motionUnsupported":"This browser does not support such animation, so here everything is shown at once.","motionReduced":"Animations are turned off in your system, so here everything is shown at once.","redo":"Redo","saveFile":"File","openFile":"Open a file","ownStyles":"My styles","styleName":"Name of your style","styleSave":"Save the style","styleSaved":"The style is saved in this browser","styleUpdated":"The style with this name is updated","styleRemove":"Delete the style","styleRemoved":"The style is deleted","styleFailed":"Could not save the style in this browser.","fileOpened":"The roadmap is opened from the file","fileOpenedStyles":"The roadmap is opened, its styles are added to yours","fileOpenedNoStyles":"The roadmap is opened, but its styles could not be saved","fileBroken":"This is not a roadmap file, or it is damaged.","changedHere":"Changed here","allAsDesktop":"Make everything as on the desktop","allAsTablet":"Make everything as on the tablet","ownRemoved":"Separate changes are removed","icon_bulb":"Idea","icon_users":"People","icon_code":"Code","icon_layers":"Layers","icon_sliders":"Settings","icon_calendar":"Calendar","icon_shield":"Protection","icon_rocket":"Rocket","icon_trend":"Growth","icon_star":"Star","icon_heart":"Heart","icon_message":"Message","icon_globe":"World","ownIcon":"Own icon"};
+const BUILD = {"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet"],"start":"rose","steps":[{"icon":"search","date":"Q1","title":"Research","text":"Talk to customers and choose what to build first.","state":"done"},{"icon":"edit","date":"Q2","title":"Design","text":"Prototypes, user testing and final screens.","state":"done"},{"icon":"users","date":"Q3","title":"Beta","text":"Open access for the first teams and collect feedback.","state":"now"},{"icon":"rocket","date":"Q4","title":"Launch","text":"Public release, documentation and support.","state":""},{"icon":"trend","date":"Next year","title":"Growth","text":"Integrations, reports and more languages.","state":""}]};
 // Generator only: the generated roadmap has no JS of its own.
 const $ = (id) => document.getElementById(id);
 const FIELDS = ['icon', 'date', 'title', 'text', 'state'];
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (text) => text.replace(/[&<>"]/g, (char) => entities[char]);
 
-// Paths in a 24 x 24 box; names for people are in locales (icon_*).
+// Drawn for this project, not taken from an icon library. Paths in a 24 x 24 box; names for people are in locales (icon_*).
 const ICONS = {
-  box: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
-  key: 'M15 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM10.8 13.2L3 21M6 18l2.5 2.5M16 8h.01',
-  phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 8v6M9 11h6M11 19h2',
-  play: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 9l5 3-5 3z',
-  chart: 'M3 21h18M5 21v-5h3v5M11 21v-8h3v8M17 21V10h3v11M4 11l5-4 4 2 7-6M16 3h4v4',
   search: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM14.5 14.5L21 21',
-  edit: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4',
+  edit: 'M4 20l1.2-5.2 9.3-9.3 4 4-9.3 9.3zM12 8l4 4M13 20.5h7',
+  bulb: 'M9 17a7 7 0 1 1 6 0v1H9zM10 21h4',
+  users: 'M9 4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.5 20v-1a6.5 5 0 0 1 13 0v1M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a5 5 0 0 1 3.5 4.5v1',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15',
+  layers: 'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+  sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4',
+  shield: 'M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-4.5',
+  rocket: 'M12 2.5c3.5 2.5 5 6 5 9.5l-2 5H9l-2-5c0-3.5 1.5-7 5-9.5zM7 12l-3 4v3l5-2M17 12l3 4v3l-5-2M12 20v1.5M12 7.5a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5z',
   flag: 'M5 21V4M5 4h13l-3 4.5 3 4.5H5',
-  link: 'M9 15l6-6M11 6l2-2a5 5 0 0 1 7 7l-2 2M13 18l-2 2a5 5 0 0 1-7-7l2-2',
+  trend: 'M3 18.5l5.5-7.5 5 3.5L20.5 5M14.5 4.5l6 .5.5 6',
+  star: 'M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3-5.6-3.1-5.6 3.1 1.2-6.3L3 9.6l6.3-.8z',
+  heart: 'M12 20.5l-8-8a5 5 0 0 1 8-6 5 5 0 0 1 8 6z',
+  message: 'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h5',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
+  link: 'M6.5 8.5h5a3.5 3.5 0 0 1 0 7h-5a3.5 3.5 0 0 1 0-7zM12.5 8.5h5a3.5 3.5 0 0 1 0 7h-5a3.5 3.5 0 0 1 0-7z',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
   check: 'M4 12.5l5 5L20 6.5',
 };
-const iconPath = (name) => (Object.hasOwn(ICONS, name) ? ICONS[name] : '');
-const usedIcons = (steps) => [...new Set(steps.map((step) => step.icon))].filter(iconPath);
+// An icon that is not in the set, as it comes from a file: the path itself stands in the step.
+const isPath = (icon) => /^M[\d\s.,+\-MLHVCSQTAZ]{8,1000}$/i.test(icon);
+const iconPath = (icon) => {
+  if (Object.hasOwn(ICONS, icon)) return ICONS[icon];
+  return isPath(icon) ? icon : '';
+};
+// Steps and the drawings they use, every drawing under a name fit for code.
+function nameIcons(steps) {
+  const icons = {};
+  const own = [...new Set(steps.map((step) => step.icon).filter(isPath))];
+  const named = steps.map((step) => {
+    const icon = isPath(step.icon) ? `icon${own.indexOf(step.icon) + 1}` : step.icon;
+    if (iconPath(step.icon)) icons[icon] = iconPath(step.icon);
+    return { ...step, icon };
+  });
+  return { steps: named, icons: Object.entries(icons) };
+}
+const iconButton = (icon, label) =>
+  `<button type="button" data-icon="${icon}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24"><path d="${iconPath(icon)}"/></svg></button>`;
 
 $('row').content.querySelector('.icon-grid').insertAdjacentHTML('afterbegin',
   `<button type="button" data-icon="" aria-label="${T.noIcon}" title="${T.noIcon}">–</button>`
-  + Object.entries(ICONS).map(([name, path]) => {
-    const label = T[`icon_${name}`];
-    return `<button type="button" data-icon="${name}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg></button>`;
-  }).join(''));
+  + Object.keys(ICONS).map((name) => iconButton(name, T[`icon_${name}`])).join(''));
 
 function addRow(step = {}) {
   const row = $('row').content.firstElementChild.cloneNode(true);
   FIELDS.forEach((name) => { row.querySelector(`[name="${name}"]`).value = step[name] ?? ''; });
-  if (step.icon && !iconPath(step.icon)) {
+  if (isPath(step.icon ?? '')) row.querySelector('[name="symbol"]').insertAdjacentHTML('beforebegin', iconButton(step.icon, T.ownIcon));
+  else if (step.icon && !iconPath(step.icon)) {
     row.querySelector('[name="icon"]').value = 'custom';
     row.querySelector('[name="symbol"]').value = step.icon;
   }
@@ -1002,46 +1026,50 @@ const formats = {
 
   html: (steps, options) => `<style>\n${formats.css(steps, options)}\n</style>\n\n${formats.markup(steps, options)}\n`,
 
-  react: (steps, options) => lines(
-    "import './roadmap.css';",
-    options.icon && usedIcons(steps).length && [
-      '\nconst icons = {',
-      ...usedIcons(steps).map((name) => `  ${name}: '${iconPath(name)}',`),
-      '};',
-    ],
-    '\nconst steps = [',
-    steps.map((step) => `  { ${FIELDS.map((name) => `${name}: ${JSON.stringify(step[name])}`).join(', ')} },`),
-    '];',
-    '\nexport function Roadmap() {',
-    '  return (',
-    `    <div ${options.attrs.replace('class=', 'className=')}>`,
-    '      <ol role="list">',
-    '        {steps.map((step, index) => (',
-    '          <li key={index} data-state={step.state || undefined}>',
-    options.icon && [
-      '            {step.icon && (',
-      '              <span className="roadmap-icon" aria-hidden="true">',
-      usedIcons(steps).length
-        ? '                {icons[step.icon] ? <svg viewBox="0 0 24 24"><path d={icons[step.icon]} /></svg> : step.icon}'
-        : '                {step.icon}',
-      '              </span>',
-      '            )}',
-    ],
-    options.dot && '            <span className="roadmap-dot" aria-hidden="true" />',
-    '            <article>',
-    '              {step.date && <small>{step.date}</small>}',
-    '              {step.title && <h3>{step.title}</h3>}',
-    '              {step.text && <p>{step.text}</p>}',
-    '            </article>',
-    '          </li>',
-    '        ))}',
-    '      </ol>',
-    '    </div>',
-    '  );',
-    '}\n',
-  ),
+  react: (plainSteps, options) => {
+    const { steps, icons } = nameIcons(plainSteps);
+    return lines(
+      "import './roadmap.css';",
+      options.icon && icons.length && [
+        '\nconst icons = {',
+        ...icons.map(([name, path]) => `  ${name}: '${path}',`),
+        '};',
+      ],
+      '\nconst steps = [',
+      steps.map((step) => `  { ${FIELDS.map((name) => `${name}: ${JSON.stringify(step[name])}`).join(', ')} },`),
+      '];',
+      '\nexport function Roadmap() {',
+      '  return (',
+      `    <div ${options.attrs.replace('class=', 'className=')}>`,
+      '      <ol role="list">',
+      '        {steps.map((step, index) => (',
+      '          <li key={index} data-state={step.state || undefined}>',
+      options.icon && [
+        '            {step.icon && (',
+        '              <span className="roadmap-icon" aria-hidden="true">',
+        icons.length
+          ? '                {icons[step.icon] ? <svg viewBox="0 0 24 24"><path d={icons[step.icon]} /></svg> : step.icon}'
+          : '                {step.icon}',
+        '              </span>',
+        '            )}',
+      ],
+      options.dot && '            <span className="roadmap-dot" aria-hidden="true" />',
+      '            <article>',
+      '              {step.date && <small>{step.date}</small>}',
+      '              {step.title && <h3>{step.title}</h3>}',
+      '              {step.text && <p>{step.text}</p>}',
+      '            </article>',
+      '          </li>',
+      '        ))}',
+      '      </ol>',
+      '    </div>',
+      '  );',
+      '}\n',
+    );
+  },
 
-  php: (steps, options) => {
+  php: (plainSteps, options) => {
+    const { steps, icons } = nameIcons(plainSteps);
     const quote = (text) => `'${text.replace(/[\\']/g, '\\$&')}'`;
     const field = (name, tag) =>
       `        <?php if ($step['${name}']) : ?><${tag}><?= htmlspecialchars($step['${name}']) ?></${tag}><?php endif; ?>`;
@@ -1052,7 +1080,7 @@ const formats = {
       '];',
       options.icon && [
         '$icons = [',
-        ...usedIcons(steps).map((name) => `  '${name}' => '${iconPath(name)}',`),
+        ...icons.map(([name, path]) => `  '${name}' => '${path}',`),
         '];',
       ],
       '?>',
@@ -1408,6 +1436,10 @@ function renderPanel(steps) {
 
 // Ready-made looks. A preset sets the desktop and shared settings; the tablet and the phone inherit them.
 const PRESETS = {
+  rose: {
+    theme: 'dark', accent: '#ffb0d0', accented: 'icons',
+    desktop: { layout: 'tight', line: 'side', branch: true, stroke: 'solid', thickness: '2', radius: '24', 'show-icon': true, shape: '50%', 'show-dot': true, 'dot-size': '10' },
+  },
   indigo: {
     theme: 'light', accent: '#4f46e5', accented: 'icons',
     desktop: { layout: 'tight', line: 'side', branch: true, stroke: 'solid', thickness: '2', radius: '24', 'show-icon': true, shape: '50%', 'show-dot': true, 'dot-size': '10' },
@@ -1433,6 +1465,9 @@ const PRESETS = {
     desktop: { layout: 'cards', line: 'flow', branch: true, stroke: 'solid', thickness: '2', radius: '14', 'show-icon': true, shape: '50%', 'show-dot': true, 'dot-size': '8' },
   },
 };
+
+// The local version has one more look, from its own file.
+if (BUILD.gold) PRESETS.gold = BUILD.gold;
 
 const styleTile = (attribute, name, theme, accent, layout) =>
   `<button type="button" ${attribute}><span class="tile-look" style="background: ${theme === 'dark' ? '#111' : '#fafafa'}; color: ${accent}"><svg viewBox="0 0 56 40" aria-hidden="true">${PICS[layout]}</svg></span><span class="tile-name">${name}</span></button>`;
@@ -1830,10 +1865,13 @@ function isAllowed(name, value) {
 const pickAllowed = (names, values) => Object.fromEntries(names
   .filter((name) => isAllowed(name, values?.[name]))
   .map((name) => [name, values[name]]));
+// Names of icons the set had before.
+const RENAMED_ICONS = { box: 'layers', key: 'shield', phone: 'message', play: 'rocket', chart: 'trend' };
 function cleanStep(step) {
   const limits = { icon: 16, date: 60, title: 200, text: 1000, state: 4 };
   const clean = Object.fromEntries(FIELDS.map((name) => [name, typeof step?.[name] === 'string' ? step[name].slice(0, limits[name]) : '']));
-  return { ...clean, state: ['now', 'done'].includes(clean.state) ? clean.state : '' };
+  const icon = typeof step?.icon === 'string' && isPath(step.icon) ? step.icon : RENAMED_ICONS[clean.icon] ?? clean.icon;
+  return { ...clean, icon, state: ['now', 'done'].includes(clean.state) ? clean.state : '' };
 }
 function cleanState(raw) {
   if (raw?.v !== 1 || !Array.isArray(raw.steps)) return null;
