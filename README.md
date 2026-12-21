@@ -30,7 +30,7 @@
 - Takes your own class name, so several roadmaps can stand on one page.
 - Works with AI agents: an agent can write a link that opens a finished roadmap, or use the page's WebMCP tools and get the code. Rules for agents: [llms.txt](https://web-revizor.github.io/css-timeline-generator/llms.txt).
 - Undoes and redoes every change.
-- Keeps your work in your browser. A link or a file moves a roadmap to another device or person.
+- Keeps your work in your browser. A link or a file moves a roadmap to another device or person; drop the file on the page to open it.
 - Free, no sign-up, in English and Ukrainian.
 
 ![One roadmap on a desktop, a tablet and a phone](readme/sizes.png)
