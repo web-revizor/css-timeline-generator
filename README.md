@@ -22,7 +22,9 @@
 
 - Copies HTML + CSS, React, PHP, CSS only or SCSS with the settings as variables, and saves PNG, SVG or PDF pictures.
 - Has separate settings for desktop, tablet and phone. The layout follows the width of its own block, so it also works in a narrow column.
-- Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots, sizes and colors. Icons sit by the title or in the middle of a card; steps can carry numbers.
+- Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots, sizes and colors. Icons sit by the title or in the middle of a card; steps can carry numbers, and their titles can be links.
+- Sets the card too: padding, corners, text size, shadow, a plain or gradient border, and colors for the light and the dark theme.
+- Takes your own class name, so several roadmaps can stand on one page.
 - Undoes and redoes every change.
 - Keeps your work in your browser. A link or a file moves a roadmap to another device or person.
 - Free, no sign-up, in English and Ukrainian.
@@ -46,6 +48,7 @@ Every step has the same markup, so any loop can print the list. The React and PH
       <span class="roadmap-icon" aria-hidden="true">…</span>
       <span class="roadmap-dot" aria-hidden="true"></span>
       <article>
+        <span class="roadmap-state">Done</span>
         <small>Q1</small>
         <h3>Research</h3>
         <p>Talk to customers and choose what to build first.</p>
