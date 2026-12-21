@@ -332,6 +332,8 @@ body { background: var(--brand-lowest); }
         </fieldset>
       </div>
       <p class="note" id="layout-note">“Zigzag” and “Both sides” do not fit on a phone.</p>
+      <div data-field="gap"><div class="slider"><label for="gap">Space between steps</label><input type="range" id="gap" name="gap" min="0" max="160" step="4" value="24"><output id="gap-value"></output></div></div>
+      <div data-field="card-space"><div class="slider"><label for="card-space">Extra space to the cards</label><input type="range" id="card-space" name="card-space" min="0" max="96" step="4" value="0"><output id="card-space-value"></output></div></div>
 
       <h2>Line</h2>
       <div data-field="line">
@@ -357,6 +359,7 @@ body { background: var(--brand-lowest); }
 
       <h2>Icons and dots</h2>
       <div data-field="show-icon"><label class="switch">Icons<input type="checkbox" role="switch" name="show-icon" checked></label></div>
+      <div data-field="icon-size"><div class="slider"><label for="icon-size">Icon size</label><input type="range" id="icon-size" name="icon-size" min="24" max="96" step="4" value="40"><output id="icon-size-value"></output></div></div>
       <div data-field="shape">
         <fieldset><legend>Icon shape</legend>
           <div class="seg">
@@ -373,10 +376,18 @@ body { background: var(--brand-lowest); }
           </div>
         </fieldset>
       </div>
+      <p class="note" id="align-note">In the tight zigzag, centred icons give all cards the same height.</p>
       <div data-field="show-dot"><label class="switch">Dots on the line<input type="checkbox" role="switch" name="show-dot" checked></label></div>
       <div data-field="dot-size"><div class="slider"><label for="dot-size">Dot size</label><input type="range" id="dot-size" name="dot-size" min="4" max="20" value="5"><output id="dot-size-value"></output></div></div>
 
       <p class="shared">Shared by all devices</p>
+      <fieldset><legend>Step numbers</legend>
+        <div class="seg">
+          <label><input type="radio" name="numbers" value="" checked>None</label>
+          <label><input type="radio" name="numbers" value="card">On the card</label>
+          <label><input type="radio" name="numbers" value="icon">In the icon</label>
+        </div>
+      </fieldset>
       <h2>Color</h2>
       <fieldset><legend>Roadmap theme</legend>
         <div class="seg">
@@ -504,7 +515,7 @@ body { background: var(--brand-lowest); }
 </article>
 
 <script>
-const T = {"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"From the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","iconAlign":"Icon position","alignTop":"By the title","alignCenter":"Card centre","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Link","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_rose":"Rose","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate","more":"More","preview":"Preview","play":"▶ Play","motionNote":"Steps appear as the page is scrolled.","motionUnsupported":"This browser does not support such animation, so here everything is shown at once.","motionReduced":"Animations are turned off in your system, so here everything is shown at once.","redo":"Redo","saveFile":"File","openFile":"Open a file","ownStyles":"My styles","styleName":"Name of your style","styleSave":"Save the style","styleSaved":"The style is saved in this browser","styleUpdated":"The style with this name is updated","styleRemove":"Delete the style","styleRemoved":"The style is deleted","styleFailed":"Could not save the style in this browser.","fileOpened":"The roadmap is opened from the file","fileOpenedStyles":"The roadmap is opened, its styles are added to yours","fileOpenedNoStyles":"The roadmap is opened, but its styles could not be saved","fileBroken":"This is not a roadmap file, or it is damaged.","changedHere":"Changed here","allAsDesktop":"Make everything as on the desktop","allAsTablet":"Make everything as on the tablet","ownRemoved":"Separate changes are removed","icon_bulb":"Idea","icon_users":"People","icon_code":"Code","icon_layers":"Layers","icon_sliders":"Settings","icon_calendar":"Calendar","icon_shield":"Protection","icon_rocket":"Rocket","icon_trend":"Growth","icon_star":"Star","icon_heart":"Heart","icon_message":"Message","icon_globe":"World","ownIcon":"Own icon"};
+const T = {"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"From the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","iconAlign":"Icon position","alignTop":"By the title","alignCenter":"Card centre","alignNote":"In the tight zigzag, centred icons give all cards the same height.","numbers":"Step numbers","numbersOff":"None","numbersCard":"On the card","numbersIcon":"In the icon","gapSize":"Space between steps","cardSpace":"Extra space to the cards","iconSize":"Icon size","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Link","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_rose":"Rose","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate","more":"More","preview":"Preview","play":"▶ Play","motionNote":"Steps appear as the page is scrolled.","motionUnsupported":"This browser does not support such animation, so here everything is shown at once.","motionReduced":"Animations are turned off in your system, so here everything is shown at once.","redo":"Redo","saveFile":"File","openFile":"Open a file","ownStyles":"My styles","styleName":"Name of your style","styleSave":"Save the style","styleSaved":"The style is saved in this browser","styleUpdated":"The style with this name is updated","styleRemove":"Delete the style","styleRemoved":"The style is deleted","styleFailed":"Could not save the style in this browser.","fileOpened":"The roadmap is opened from the file","fileOpenedStyles":"The roadmap is opened, its styles are added to yours","fileOpenedNoStyles":"The roadmap is opened, but its styles could not be saved","fileBroken":"This is not a roadmap file, or it is damaged.","changedHere":"Changed here","allAsDesktop":"Make everything as on the desktop","allAsTablet":"Make everything as on the tablet","ownRemoved":"Separate changes are removed","icon_bulb":"Idea","icon_users":"People","icon_code":"Code","icon_layers":"Layers","icon_sliders":"Settings","icon_calendar":"Calendar","icon_shield":"Protection","icon_rocket":"Rocket","icon_trend":"Growth","icon_star":"Star","icon_heart":"Heart","icon_message":"Message","icon_globe":"World","ownIcon":"Own icon"};
 const BUILD = {"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet"],"start":"rose","steps":[{"icon":"search","date":"Q1","title":"Research","text":"Talk to customers and choose what to build first.","state":"done"},{"icon":"edit","date":"Q2","title":"Design","text":"Prototypes, user testing and final screens.","state":"done"},{"icon":"users","date":"Q3","title":"Beta","text":"Open access for the first teams and collect feedback.","state":"now"},{"icon":"rocket","date":"Q4","title":"Launch","text":"Public release, documentation and support.","state":""},{"icon":"trend","date":"Next year","title":"Growth","text":"Integrations, reports and more languages.","state":""}]};
 // Generator only: the generated roadmap has no JS of its own.
 const $ = (id) => document.getElementById(id);
@@ -578,11 +589,13 @@ const readSteps = () => [...$('steps').children].map((row) => {
 
 // Settings of a device are the desktop ones plus what was changed for the tablet and then for the phone.
 const DEVICES = ['desktop', 'tablet', 'phone'];
-const DEVICE_FIELDS = ['layout', 'line', 'branch', 'stroke', 'thickness', 'radius', 'show-icon', 'shape', 'align', 'show-dot', 'dot-size'];
+const DEVICE_FIELDS = ['layout', 'gap', 'card-space', 'line', 'branch', 'stroke', 'thickness', 'radius', 'show-icon', 'icon-size', 'shape', 'align', 'show-dot', 'dot-size'];
+// Sizes that roadmaps saved before they existed get.
+const SIZE_DEFAULTS = { gap: '24', 'card-space': '0', 'icon-size': '40' };
 // Container widths in px; the same limits are in RANGES.
 const deviceOf = (width) => (width < 600 ? 'phone' : width < 960 ? 'tablet' : 'desktop');
 const isZigzag = (layout) => layout === 'tight' || layout === 'sides';
-const canCentre = (device) => device.align === 'center' && device['show-icon'] && !['tight', 'cards'].includes(device.layout);
+const canCentre = (device) => device.align === 'center' && device['show-icon'] && device.layout !== 'cards';
 
 const control = (name) => $('form').elements[name];
 const readControl = (name) => (control(name).type === 'checkbox' ? control(name).checked : control(name).value);
@@ -597,12 +610,12 @@ const settings = {
 };
 
 function resolve(device) {
-  const result = Object.assign({}, ...DEVICES.slice(0, DEVICES.indexOf(device) + 1).map((name) => settings[name]));
+  const result = Object.assign({ ...SIZE_DEFAULTS }, ...DEVICES.slice(0, DEVICES.indexOf(device) + 1).map((name) => settings[name]));
   if (device === 'phone' && isZigzag(result.layout)) result.layout = 'left';
   if (result.line === 'flow' && !result['show-icon']) result.line = 'side';
   // With all icons on one side both lines look the same.
   if (result.line === 'spine' && result['show-icon'] && !isZigzag(result.layout)) result.line = 'flow';
-  // Centred icons need a step as tall as its card: not in the tight zigzag, and cards have the icon on top.
+  // Cards have the icon on top.
   if (!canCentre(result)) result.align = 'top';
   return result;
 }
@@ -618,6 +631,7 @@ function readOptions() {
     accent: control('accent').value,
     accentIcons: control('accented').value === 'icons',
     animate: control('animate').checked,
+    numbers: control('numbers').value,
   };
 }
 
@@ -656,16 +670,22 @@ const lineKind = ({ layout, line }) => {
   return isZigzag(layout) ? 'flow' : 'straight';
 };
 
+const rem = (px) => `${Math.round(px / 16 * 10000) / 10000}rem`;
+
 function deviceVariables(device) {
   const { layout } = device;
   const icon = device['show-icon'];
   const kind = lineKind(device);
   const zigzag = isZigzag(layout);
   const cards = layout === 'cards';
+  const size = Number(device['icon-size']);
+  const space = Number(device['card-space']);
+  // The zigzag keeps the cards closer in a narrow container.
+  const between = (min, grow, max) => `clamp(${rem(min + space)}, ${space ? `calc(${grow} + ${rem(space)})` : grow}, ${rem(max + space)})`;
   const toCard = {
-    zigzag: icon ? 'clamp(4.75rem, 10cqi, 7rem)' : 'clamp(2rem, 5cqi, 4rem)',
-    side: icon ? '3.75rem' : '2rem',
-    straight: icon ? '2.5rem' : '1.5rem',
+    zigzag: icon ? between(size + 36, '10cqi', size + 72) : between(32, '5cqi', 64),
+    side: rem((icon ? size + 20 : 32) + space),
+    straight: rem((icon ? size : 24) + space),
   }[zigzag ? 'zigzag' : kind];
   const iconToCard = kind === 'flow' ? '1.5rem' : zigzag ? '.75rem' : '.25rem';
   return {
@@ -673,10 +693,11 @@ function deviceVariables(device) {
     '--stroke': device.stroke,
     '--radius': kind !== 'straight' && `${device.radius}px`,
     '--dot': `${device['dot-size']}px`,
-    '--icon': icon && '2.5rem',
+    '--icon': icon && rem(size),
     '--icon-radius': icon && device.shape,
-    '--icon-y': cards ? '0px' : device.align === 'center' ? '50%' : '1.75rem',
-    '--gap': cards ? '4.5rem' : '1.5rem',
+    '--icon-y': cards ? '0px' : device.align === 'center' ? '50%' : rem(Math.max(28, size / 2)),
+    // Stacked cards keep room for the icon on the edge of the card.
+    '--gap': rem(Number(device.gap) + (cards ? Math.max(48, size + 8) : 0)),
     '--to-card': !cards && toCard,
     '--to-icon': icon && kind !== 'straight' && `calc(var(--to-card) - var(--icon) / 2 - ${iconToCard})`,
   };
@@ -692,43 +713,61 @@ function deviceRules(device, options) {
   const tight = layout === 'tight';
   const branch = !cards && kind !== 'side' && (device.branch || !icon);
   const halves = kind !== 'straight';
-  // Centred icons: ::before goes from the card to halfway to the next step, ::after comes from halfway to the card.
   const centred = device.align === 'center';
+  // Icons by the title: a step draws both halves of the line to the next icon, which is as high on its card.
+  // Centred icons in lists and the plain zigzag: each step draws the half after it (::before) and the half that
+  // comes to it (::after), and they meet in the middle of the gap, whatever the heights of the cards.
+  // Centred icons in the tight zigzag: all rows are equal, so the next icon is half a step lower.
+  const split = centred && !cards && !tight;
   const rules = [];
   const add = (selector, ...declarations) => {
     const list = declarations.filter(Boolean);
     if (list.length) rules.push([selector, list]);
   };
   const opposite = (edge) => (edge === 'start' ? 'end' : 'start');
+  const middle = () => {
+    if (cards) return `calc(100% + var(--gap) / 2${icon ? ' - var(--icon) / 4' : ''})`;
+    if (split) return 'calc(100% + var(--gap) / 2)';
+    return centred ? 'calc(75% + var(--gap) / 4)' : 'calc(50% + var(--gap) / 2 + var(--icon-y))';
+  };
 
   add('.roadmap ol',
     tight && 'grid-template-columns: repeat(2, minmax(0, 1fr))',
-    tight && 'grid-auto-rows: minmax(5rem, auto)',
+    tight && `grid-auto-rows: ${centred ? '1fr' : 'minmax(5rem, auto)'}`,
     cards && icon && 'padding-top: calc(var(--icon) / 2)');
   add('.roadmap li',
     tight && 'display: grid',
     tight && 'grid-row: span 2',
     tight && 'grid-template-rows: subgrid',
     layout === 'sides' && 'width: 50%',
-    `--middle: ${cards ? `calc(100% + var(--gap) / 2${icon ? ' - var(--icon) / 4' : ''})` : 'calc(50% + var(--gap) / 2 + var(--icon-y))'}`,
+    `--middle: ${middle()}`,
     kind === 'side' && icon && '--bend: min(var(--radius), var(--to-icon) - var(--icon) / 2)');
   if (cards && icon) add('.roadmap article', 'padding-top: calc(var(--icon) / 2 + 1rem)');
 
   // The line
   if (cards) add('.roadmap li::before', 'top: 100%', 'inset-inline-start: calc(50% - var(--line) / 2)', 'height: var(--gap)', 'border-inline-start-width: var(--line)');
-  else if (kind === 'straight' && centred) {
-    add('.roadmap li::before', 'top: var(--icon-y)', 'height: calc(50% + var(--gap) / 2)', 'border-inline-start-width: var(--line)');
-    add('.roadmap li::after', 'content: ""', 'top: calc(var(--gap) / -2)', 'height: calc(50% + var(--gap) / 2)', 'border-inline-start-width: var(--line)');
-  } else if (kind === 'straight') add('.roadmap li::before', 'top: var(--icon-y)', 'height: calc(100% + var(--gap))', 'border-inline-start-width: var(--line)');
+  else if (split && kind === 'straight') {
+    add('.roadmap li::before', 'top: var(--icon-y)', 'height: calc(100% - var(--icon-y) + var(--gap) / 2)', 'border-inline-start-width: var(--line)');
+    add('.roadmap li::after', 'content: ""', 'top: calc(var(--gap) / -2)', 'height: calc(var(--icon-y) + var(--gap) / 2)', 'border-inline-start-width: var(--line)');
+  } else if (split && kind === 'flow') {
+    add('.roadmap li::before, .roadmap li::after', 'content: ""', 'width: calc(var(--to-icon) + var(--line))');
+    add('.roadmap li::before', 'top: calc(var(--icon-y) + var(--icon) / 2)', 'height: calc(100% - var(--icon-y) - var(--icon) / 2 + (var(--gap) + var(--line)) / 2)', 'border-bottom-width: var(--line)');
+    add('.roadmap li::after', 'top: calc((var(--gap) + var(--line)) / -2)', 'height: calc(var(--icon-y) - var(--icon) / 2 + (var(--gap) + var(--line)) / 2)', 'border-top-width: var(--line)');
+  } else if (split) {
+    const reach = device.branch || !icon ? '--to-card' : '--to-icon';
+    add('.roadmap li::before, .roadmap li::after', 'content: ""', `width: calc(var(${reach}) + var(--line) / 2)`);
+    add('.roadmap li::before', 'top: calc(var(--icon-y) - var(--line) / 2)', 'height: calc(100% - var(--icon-y) + (var(--gap) + var(--line)) / 2)', 'border-top-width: var(--line)');
+    add('.roadmap li::after', 'top: calc(var(--gap) / -2)', 'height: calc(var(--icon-y) + (var(--gap) + var(--line)) / 2)', 'border-bottom-width: var(--line)');
+  } else if (kind === 'straight') add('.roadmap li::before', 'top: var(--icon-y)', `height: ${centred ? 'calc(50% + var(--gap) / 2)' : 'calc(100% + var(--gap))'}`, 'border-inline-start-width: var(--line)');
   else if (kind === 'flow') {
-    add('.roadmap li::before, .roadmap li::after', 'content: ""', 'width: calc(var(--to-icon) + var(--line))', 'height: calc(50% + (var(--gap) - var(--icon) + var(--line)) / 2)');
+    add('.roadmap li::before, .roadmap li::after', 'content: ""', 'width: calc(var(--to-icon) + var(--line))', `height: ${centred ? 'calc(25% + var(--gap) / 4 - (var(--icon) - var(--line)) / 2)' : 'calc(50% + (var(--gap) - var(--icon) + var(--line)) / 2)'}`);
     add('.roadmap li::before', 'top: calc(var(--icon-y) + var(--icon) / 2)', 'border-bottom-width: var(--line)');
-    add('.roadmap li::after', `top: calc(${centred ? 'var(--gap) / -2' : 'var(--middle)'} - var(--line) / 2)`, 'border-top-width: var(--line)');
+    add('.roadmap li::after', 'top: calc(var(--middle) - var(--line) / 2)', 'border-top-width: var(--line)');
   } else {
     const reach = device.branch || !icon ? '--to-card' : '--to-icon';
-    add('.roadmap li::before, .roadmap li::after', 'content: ""', `width: calc(var(${reach}) + var(--line) / 2)`, 'height: calc(50% + (var(--gap) + var(--line)) / 2)');
+    add('.roadmap li::before, .roadmap li::after', 'content: ""', `width: calc(var(${reach}) + var(--line) / 2)`, `height: ${centred ? 'calc(25% + var(--gap) / 4 + var(--line) / 2)' : 'calc(50% + (var(--gap) + var(--line)) / 2)'}`);
     add('.roadmap li::before', 'top: calc(var(--icon-y) - var(--line) / 2)', 'border-top-width: var(--line)');
-    add('.roadmap li::after', `top: ${centred ? 'calc(var(--gap) / -2)' : 'var(--middle)'}`, 'border-bottom-width: var(--line)');
+    add('.roadmap li::after', 'top: var(--middle)', 'border-bottom-width: var(--line)');
   }
   const bend = kind === 'side' && icon ? 'var(--bend)' : 'var(--radius)';
 
@@ -747,7 +786,7 @@ function deviceRules(device, options) {
         kind === 'flow' && `border-end-${other}-radius: ${bend}`,
         kind === 'side' && `border-inline-${edge}-width: var(--line)`,
         kind === 'side' && `border-start-${edge}-radius: ${bend}`);
-      if (halves && centred) {
+      if (halves && split) {
         // The same side as ::before, turned upside down.
         add(`${step}::after`,
           `inset-inline-${edge}: calc(var(--line) / -2)`,
@@ -759,7 +798,7 @@ function deviceRules(device, options) {
           `inset-inline-${other}: calc(100% - var(--line) / 2)`,
           `border-inline-${border}-width: var(--line)`,
           `border-${kind === 'flow' ? 'start' : 'end'}-${border}-radius: ${bend}`);
-      } else if (centred) add(`${step}::after`, `inset-inline-${edge}: calc(var(--line) / -2)`);
+      } else if (split) add(`${step}::after`, `inset-inline-${edge}: calc(var(--line) / -2)`);
       if (icon) add(`${step} .roadmap-icon`, `inset-inline-${edge}: calc(${halves ? 'var(--to-icon) - var(--icon) / 2' : 'var(--icon) / -2'})`);
       if (device['show-dot']) add(`${step} .roadmap-dot`, `inset-inline-${edge}: calc(var(--dot) / -2)`);
       if (branch) add(`${step} article::before`, `inset-inline-${other}: 100%`);
@@ -773,7 +812,7 @@ function deviceRules(device, options) {
     const widest = icon && !halves ? '--icon' : '--dot';
     const onLine = (size) => (size === widest ? '0' : `calc((var(${widest}) - var(${size})) / 2)`);
     add('.roadmap li', `padding-inline-${edge}: calc(var(${widest}) / 2 + var(--to-card))`);
-    add(halves || centred ? '.roadmap li::before, .roadmap li::after' : '.roadmap li::before',
+    add(halves || split ? '.roadmap li::before, .roadmap li::after' : '.roadmap li::before',
       `inset-inline-${edge}: ${onLine('--line')}`,
       halves && `border-inline-${edge}-width: var(--line)`);
     if (halves) {
@@ -790,11 +829,11 @@ function deviceRules(device, options) {
   if (tight) {
     add('.roadmap li:nth-child(1)', 'grid-row: 1 / span 2');
     add('.roadmap li:nth-child(2)', 'grid-row: 2 / span 2');
-    add('.roadmap article', 'grid-row: 1 / -1', 'align-self: start');
-    add(`.roadmap li::before, .roadmap li::after${options.dot ? ', .roadmap .roadmap-dot' : ''}`, 'grid-row: 1 / 2');
+    add('.roadmap article', 'grid-row: 1 / -1', !centred && 'align-self: start');
+    if (!centred) add(`.roadmap li::before, .roadmap li::after${options.dot ? ', .roadmap .roadmap-dot' : ''}`, 'grid-row: 1 / 2');
   }
-  if (halves && !centred) add('.roadmap li:last-child::after', 'display: none');
-  if (centred) add('.roadmap li:first-child::after', 'display: none');
+  if (halves && !split) add('.roadmap li:last-child::after', 'display: none');
+  if (split) add('.roadmap li:first-child::after', 'display: none');
   if (!icon && options.icon) add('.roadmap .roadmap-icon', 'display: none');
   if (!device['show-dot'] && options.dot) add('.roadmap .roadmap-dot', 'display: none');
 
@@ -854,8 +893,9 @@ function cssParts(options) {
   const variables = devices.map(deviceVariables);
   const rules = groupByDevices(devices.map((device) => deviceRules(device, options)));
   const branch = devices.some((device) => deviceRules(device, options).some(([selector]) => selector.includes('article::before')));
-  const centred = devices.some((device) => device.align === 'center');
-  const halves = centred || devices.some((device) => lineKind(device) !== 'straight');
+  // Some device has centred icons in a list or the plain zigzag, where ::after comes to the step.
+  const split = devices.some((device) => device.align === 'center' && !['cards', 'tight'].includes(device.layout));
+  const halves = split || devices.some((device) => lineKind(device) !== 'straight');
 
   // The settings block holds the desktop values, the other devices repeat only what differs.
   const changes = groupByDevices(variables.map((own, index) => (index === 0 ? [] : Object.entries(own)
@@ -931,6 +971,22 @@ function cssParts(options) {
   stroke-linecap: round;
   stroke-linejoin: round;
 }`,
+    options.icon && options.numbers === 'icon' && `/* Step numbers in the icons */
+.roadmap-icon {
+  font-size: calc(var(--icon) / 2.5);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}`,
+    options.numbers === 'card' && `/* Step numbers */
+.roadmap-number {
+  float: inline-end;
+  margin-inline-start: 1rem;
+  color: var(--accent);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}`,
     options.dot && `/* Dots, halfway to the next step */
 .roadmap-dot {
   position: absolute;
@@ -942,7 +998,7 @@ function cssParts(options) {
   border-radius: 50%;
   background: var(${options.accentIcons ? '--accent' : '--card-bg'});
 }`,
-    `/* Line to the next step${halves ? `: ::before is its first half, ::after the second${centred ? ' (with centred icons, the half that comes to the step)' : ''}` : ''} */
+    `/* Line to the next step${halves ? `: ::before is its first half, ::after the second${split ? ' (with centred icons, the half that comes to the step)' : ''}` : ''} */
 .roadmap li::before${halves ? ',\n.roadmap li::after' : ''} {
   position: absolute;
   border: 0 var(--stroke) var(--line-color);
@@ -960,7 +1016,7 @@ function cssParts(options) {
   border-top: var(--line) var(--stroke) var(--line-color);
 }` : ''}`,
     `/* Step states: <li data-state="done"> and <li data-state="now"> */
-.roadmap [data-state="done"]::before,${halves ? '\n.roadmap [data-state="done"]::after,' : ''}${centred ? '\n.roadmap [data-state="done"] + li::after,' : ''}${branch ? '\n.roadmap :is([data-state="done"], [data-state="now"]) article::before,' : ''}${options.icon ? '\n.roadmap :is([data-state="done"], [data-state="now"]) .roadmap-icon,' : ''}${options.dot ? '\n.roadmap [data-state="done"] .roadmap-dot,' : ''}
+.roadmap [data-state="done"]::before,${halves ? '\n.roadmap [data-state="done"]::after,' : ''}${split ? '\n.roadmap [data-state="done"] + li::after,' : ''}${branch ? '\n.roadmap :is([data-state="done"], [data-state="now"]) article::before,' : ''}${options.icon ? '\n.roadmap :is([data-state="done"], [data-state="now"]) .roadmap-icon,' : ''}${options.dot ? '\n.roadmap [data-state="done"] .roadmap-dot,' : ''}
 .roadmap [data-state="now"] article {
   border-color: var(--accent);
 }${options.icon && !options.accentIcons ? `
@@ -971,7 +1027,7 @@ function cssParts(options) {
   background: var(--accent);
 }` : ''}${halves ? `
 .roadmap [data-state="done"]::before,
-.roadmap [data-state="done"]::after${centred ? ',\n.roadmap [data-state="done"] + li::after' : ''} {
+.roadmap [data-state="done"]::after${split ? ',\n.roadmap [data-state="done"] + li::after' : ''} {
   z-index: 1;
 }` : ''}`,
     rules[EVERYWHERE] && `/* Layout */\n${rules[EVERYWHERE].map((rule) => formatRule(rule)).join('\n')}`,
@@ -1154,6 +1210,11 @@ const animationCss = (options, halves) => {
 
 const lines = (...parts) => parts.flat(2).filter(Boolean).join('\n');
 
+// Step numbers: 01, 02, … in every format.
+const stepNumber = (index) => String(index + 1).padStart(2, '0');
+const NUMBER_JS = "String(index + 1).padStart(2, '0')";
+const NUMBER_PHP = "<?= sprintf('%02d', $i + 1) ?>";
+
 const formats = {
   css: (steps, options) => buildCss(options),
 
@@ -1162,11 +1223,13 @@ const formats = {
   markup: (steps, options) => lines(
     `<div ${options.attrs}>`,
     '  <ol role="list">',
-    steps.map((step) => lines(
+    steps.map((step, index) => lines(
       `    <li${step.state && ` data-state="${step.state}"`}>`,
-      options.icon && step.icon && `      <span class="roadmap-icon" aria-hidden="true">${iconPath(step.icon) ? `<svg viewBox="0 0 24 24"><path d="${iconPath(step.icon)}"/></svg>` : esc(step.icon)}</span>`,
+      options.icon && options.numbers === 'icon' && `      <span class="roadmap-icon" aria-hidden="true">${stepNumber(index)}</span>`,
+      options.icon && options.numbers !== 'icon' && step.icon && `      <span class="roadmap-icon" aria-hidden="true">${iconPath(step.icon) ? `<svg viewBox="0 0 24 24"><path d="${iconPath(step.icon)}"/></svg>` : esc(step.icon)}</span>`,
       options.dot && '      <span class="roadmap-dot" aria-hidden="true"></span>',
       '      <article>',
+      options.numbers === 'card' && `        <span class="roadmap-number">${stepNumber(index)}</span>`,
       step.date && `        <small>${esc(step.date)}</small>`,
       step.title && `        <h3>${esc(step.title)}</h3>`,
       step.text && `        <p>${esc(step.text)}</p>`,
@@ -1183,7 +1246,7 @@ const formats = {
     const { steps, icons } = nameIcons(plainSteps);
     return lines(
       "import './roadmap.css';",
-      options.icon && icons.length && [
+      options.icon && options.numbers !== 'icon' && icons.length && [
         '\nconst icons = {',
         ...icons.map(([name, path]) => `  ${name}: '${path}',`),
         '};',
@@ -1197,7 +1260,8 @@ const formats = {
       '      <ol role="list">',
       '        {steps.map((step, index) => (',
       '          <li key={index} data-state={step.state || undefined}>',
-      options.icon && [
+      options.icon && options.numbers === 'icon' && `            <span className="roadmap-icon" aria-hidden="true">{${NUMBER_JS}}</span>`,
+      options.icon && options.numbers !== 'icon' && [
         '            {step.icon && (',
         '              <span className="roadmap-icon" aria-hidden="true">',
         icons.length
@@ -1208,6 +1272,7 @@ const formats = {
       ],
       options.dot && '            <span className="roadmap-dot" aria-hidden="true" />',
       '            <article>',
+      options.numbers === 'card' && `              <span className="roadmap-number">{${NUMBER_JS}}</span>`,
       '              {step.date && <small>{step.date}</small>}',
       '              {step.title && <h3>{step.title}</h3>}',
       '              {step.text && <p>{step.text}</p>}',
@@ -1231,7 +1296,7 @@ const formats = {
       '$steps = [',
       steps.map((step) => `  [${FIELDS.map((name) => `'${name}' => ${quote(step[name])}`).join(', ')}],`),
       '];',
-      options.icon && [
+      options.icon && options.numbers !== 'icon' && [
         '$icons = [',
         ...icons.map(([name, path]) => `  '${name}' => '${path}',`),
         '];',
@@ -1239,9 +1304,10 @@ const formats = {
       '?>',
       `<div ${options.attrs}>`,
       '  <ol role="list">',
-      '    <?php foreach ($steps as $step) : ?>',
+      `    <?php foreach ($steps as ${options.numbers ? '$i => ' : ''}$step) : ?>`,
       '    <li data-state="<?= htmlspecialchars($step[\'state\']) ?>">',
-      options.icon && [
+      options.icon && options.numbers === 'icon' && `      <span class="roadmap-icon" aria-hidden="true">${NUMBER_PHP}</span>`,
+      options.icon && options.numbers !== 'icon' && [
         "      <?php if ($step['icon']) : ?>",
         '      <span class="roadmap-icon" aria-hidden="true">',
         "        <?php if (isset($icons[$step['icon']])) : ?>",
@@ -1254,6 +1320,7 @@ const formats = {
       ],
       options.dot && '      <span class="roadmap-dot" aria-hidden="true"></span>',
       '      <article>',
+      options.numbers === 'card' && `        <span class="roadmap-number">${NUMBER_PHP}</span>`,
       field('date', 'small'),
       field('title', 'h3'),
       field('text', 'p'),
@@ -1305,7 +1372,7 @@ document.querySelectorAll('[data-field]').forEach((field) => {
 function renderSettings() {
   const current = resolve(device);
   DEVICE_FIELDS.forEach((name) => writeControl(name, current[name]));
-  ['thickness', 'radius', 'dot-size'].forEach((name) => { $(`${name}-value`).value = `${current[name]}px`; });
+  ['gap', 'card-space', 'thickness', 'radius', 'icon-size', 'dot-size'].forEach((name) => { $(`${name}-value`).value = `${name === 'card-space' && current[name] !== '0' ? '+' : ''}${current[name]}px`; });
 
   const zigzag = isZigzag(current.layout);
   const cards = current.layout === 'cards';
@@ -1315,7 +1382,9 @@ function renderSettings() {
     branch: icon && !cards,
     radius: !cards && (current.line === 'side' || (current.line === 'flow' && zigzag)),
     shape: icon,
-    align: icon && !cards && current.layout !== 'tight',
+    'icon-size': icon,
+    'card-space': !cards,
+    align: icon && !cards,
     'dot-size': current['show-dot'],
   };
   const tile = (name, value) => document.querySelector(`[name="${name}"][value="${value}"]`);
@@ -1324,6 +1393,7 @@ function renderSettings() {
   tile('line', 'spine').parentElement.hidden = icon && !zigzag;
   $('flow-note').hidden = icon || cards;
   $('layout-note').hidden = device !== 'phone';
+  $('align-note').hidden = !(icon && current.layout === 'tight');
 
   const own = device === 'desktop' ? {} : settings[device];
   document.querySelectorAll('[data-field]').forEach((field) => {
@@ -1811,7 +1881,7 @@ function buildSvg(steps, options, width) {
       ...draw(pieces.filter(isDone), drawLine),
       ...draw(shown('article > x-before'), drawLine),
       ...draw(shown('article'), drawBox),
-      ...draw(shown('small, h3, p'), drawText),
+      ...draw(shown('.roadmap-number, small, h3, p'), drawText),
       ...draw(shown('.roadmap-icon'), (element) => drawBox(element, at) + drawIcon(element, at)),
       ...draw(shown('.roadmap-dot'), drawBox),
       '</svg>\n',
@@ -1988,6 +2058,7 @@ function getState() {
     accent: control('accent').value,
     accented: control('accented').value,
     animate: control('animate').checked,
+    numbers: control('numbers').value,
   };
 }
 
@@ -1997,7 +2068,7 @@ function setState(state) {
   state.steps.forEach((step) => addRow(step));
   $('steps').children[open]?.querySelector('details').setAttribute('open', '');
   DEVICES.forEach((name) => { settings[name] = { ...state.devices[name] }; });
-  ['theme', 'accent', 'accented', 'animate'].forEach((name) => writeControl(name, state[name]));
+  ['theme', 'accent', 'accented', 'animate', 'numbers'].forEach((name) => writeControl(name, state[name]));
   render();
 }
 
@@ -2005,14 +2076,14 @@ const presetState = (name) => {
   const { desktop, ...shared } = PRESETS[name];
   return { ...shared, devices: { desktop, tablet: {}, phone: {} } };
 };
-const startState = () => ({ v: 1, steps: BUILD.steps, animate: false, ...presetState(BUILD.start) });
+const startState = () => ({ v: 1, steps: BUILD.steps, animate: false, numbers: '', ...presetState(BUILD.start) });
 
 // Links come from other people and storage can hold an old version: only known values get through.
 function isAllowed(name, value) {
   // Safari cannot iterate a group of radio buttons, hence Array.from below.
   const input = control(name);
   if (input.type === 'checkbox') return typeof value === 'boolean';
-  if (input.type === 'range') return /^\d{1,2}$/.test(value) && Number(value) >= Number(input.min) && Number(value) <= Number(input.max);
+  if (input.type === 'range') return /^\d{1,3}$/.test(value) && Number(value) >= Number(input.min) && Number(value) <= Number(input.max);
   if (name === 'accent') return typeof value === 'string' && /^#[0-9a-f]{6}$/.test(value);
   return typeof value === 'string' && Array.from(input).some((option) => option.value === value);
 }
@@ -2032,7 +2103,7 @@ function cleanState(raw) {
   const start = startState();
   return {
     ...start,
-    ...pickAllowed(['theme', 'accent', 'accented', 'animate'], raw),
+    ...pickAllowed(['theme', 'accent', 'accented', 'animate', 'numbers'], raw),
     steps: raw.steps.map(cleanStep),
     devices: {
       desktop: { ...start.devices.desktop, ...pickAllowed(DEVICE_FIELDS, raw.devices?.desktop) },
@@ -2147,7 +2218,7 @@ const STYLES_KEY = 'roadmap-generator-styles';
 const STYLES_LIMIT = 100;
 const FILE_LIMIT = 2e6;
 
-const look = ({ theme, accent, accented, animate, devices }) => ({ theme, accent, accented, animate, devices });
+const look = ({ theme, accent, accented, animate, numbers, devices }) => ({ theme, accent, accented, animate, numbers, devices });
 function cleanStyle(raw) {
   const name = typeof raw?.name === 'string' ? raw.name.trim().slice(0, 40) : '';
   return name ? { name, ...look(cleanState({ ...raw, v: 1, steps: [] })) } : null;
