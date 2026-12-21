@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP</title>
-<meta name="description" content="Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.">
+<meta name="description" content="Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG, PDF чи відео.">
 <link rel="canonical" href="https://web-revizor.github.io/css-timeline-generator/uk/">
 <link rel="alternate" hreflang="en" href="https://web-revizor.github.io/css-timeline-generator/">
 <link rel="alternate" hreflang="uk" href="https://web-revizor.github.io/css-timeline-generator/uk/">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://web-revizor.github.io/css-timeline-generator/uk/">
 <meta property="og:title" content="Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP">
-<meta property="og:description" content="Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.">
+<meta property="og:description" content="Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG, PDF чи відео.">
 <meta property="og:image" content="https://web-revizor.github.io/css-timeline-generator/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Генератор roadmap і таймлайнів","url":"https://web-revizor.github.io/css-timeline-generator/uk/","description":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Web Revizor","url":"https://www.web-revizor.dev/","sameAs":["https://github.com/web-revizor"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Генератор roadmap і таймлайнів","url":"https://web-revizor.github.io/css-timeline-generator/uk/","description":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG, PDF чи відео.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"uk","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Web Revizor","url":"https://www.web-revizor.dev/","sameAs":["https://github.com/web-revizor"]}}</script>
 <style>:root{--brand-primary:#ffb0d0;--brand-primary-container:#a8006a;--brand-on-primary-container:#fff;--brand-background:#131316;--brand-lowest:#0e0e11;--brand-surface:#1f1f22;--brand-edge:#353438;--brand-text:#e4e1e6;--brand-dim:#dfbec9;--brand-outline:#584049;--brand-mesh:#3c002b}</style>
 <style id="roadmap-css"></style>
-  <script type="module" blocking="render" crossorigin src="../assets/main-BhKfudDu.js"></script>
-  <link rel="stylesheet" crossorigin href="../assets/main-tYoQ6ClB.css">
+  <script type="module" blocking="render" crossorigin src="../assets/main-pPPrzvnc.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/main-DRGDrtUl.css">
 </head>
 <body>
 <div class="app" id="app">
@@ -45,12 +45,18 @@
         <button type="button" id="tailwind" popovertarget="tw-panel" aria-label="Тема Tailwind" title="Тема Tailwind"><svg viewBox="0 0 24 24"><path d="M3 9h10a2.6 2.6 0 1 0-2.5-3.3M3 14h14.4a2.6 2.6 0 1 1-2.5 3.3M3 19h6"/></svg><span>Tailwind</span></button>
         <div class="seg language" role="group" aria-label="Мова"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c-5 5.5-5 12.5 0 18 5-5.5 5-12.5 0-18Z"/></svg><a href="../" hreflang="en" lang="en" aria-label="English" title="English" data-language>En<span class="rest">glish</span></a><span lang="uk" aria-current="true" title="Українська">Ук<span class="rest">раїнська</span></span></div>
       </div>
-      <button type="button" class="primary" id="open-code" aria-expanded="false" aria-controls="code-panel">Експорт</button>
+      <button type="button" class="primary" id="open-code" aria-haspopup="dialog">Експорт</button>
     </div>
+    <div class="bars">
     <div class="unfold" id="link-bar"><div><p>Ви відкрили roadmap за посиланням.
       <button type="button" id="link-keep"></button>
       <button type="button" id="link-leave">Відкрити мій</button>
     </p></div></div>
+    <div class="unfold" id="notice"><div><p role="status"><span id="notice-text"></span>
+      <button type="button"></button>
+      <button type="button"></button>
+    </p></div></div>
+    </div>
   </header>
 
   <form id="form" autocomplete="off">
@@ -59,6 +65,15 @@
       <label><input type="radio" name="tab" value="look">Вигляд</label>
       <label class="preview-tab"><input type="radio" name="tab" value="preview">Перегляд</label>
     </div>
+    <div class="sections"><div role="group" aria-label="Вигляд">
+      <label title="Стиль"><input type="radio" name="section" value="style" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1.2 1.4-2.3-.7-1.3.1-2.7 1.6-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01"/></svg><span>Стиль</span></label>
+      <label title="Розкладка"><input type="radio" name="section" value="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v6H4zM13 9h7v6h-7zM4 14h7v6H4z"/></svg><span>Розкладка</span></label>
+      <label title="Картка"><input type="radio" name="section" value="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 9h6M7 13h10"/></svg><span>Картка</span></label>
+      <label title="Лінія"><input type="radio" name="section" value="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 4 4h6a4 4 0 0 1 4 4v5"/></svg><span>Лінія</span></label>
+      <label title="Іконки"><input type="radio" name="section" value="icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Іконки</span></label>
+      <label title="Колір"><input type="radio" name="section" value="color"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z"/></svg><span>Колір</span></label>
+      <label title="Рух"><input type="radio" name="section" value="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11M11 7l5 5-5 5M20 5v14"/></svg><span>Рух</span></label>
+    </div></div>
 
     <section class="pane" id="pane-steps" aria-label="Кроки">
       <ol id="steps"></ol>
@@ -66,187 +81,369 @@
     </section>
 
     <section class="pane" id="pane-look" aria-label="Вигляд">
-      <h2>Готові стилі</h2>
-      <div class="tiles presets" id="presets"></div>
-      <div class="tiles presets" id="own-styles" role="group" aria-label="Мої стилі" hidden></div>
-      <div class="style-form">
-        <input id="style-name" maxlength="40" placeholder="Назва вашого стилю" aria-label="Назва вашого стилю">
-        <button type="button" id="style-save">Зберегти стиль</button>
-      </div>
-
-      <div class="scope">
-        <p><strong id="scope-name"></strong> <span id="scope-text"></span></p>
-        <div class="unfold" id="scope-reset"><div><button type="button" data-reset="all"></button></div></div>
-      </div>
-
-      <fieldset class="units"><legend>Одиниці</legend>
-        <div class="seg">
-          <label><input type="radio" name="unit" value="rem" checked>rem</label>
-          <label><input type="radio" name="unit" value="px">px</label>
+      <div class="look-bar">
+        <div class="scope">
+          <p><strong id="scope-name"></strong> <span id="scope-text"></span></p>
+          <div class="unfold" id="scope-reset"><div><button type="button" data-reset="all"></button></div></div>
         </div>
-      </fieldset>
-      <p class="note">Значення можна й вписати: 1.5rem, 24px або просто число. Тонкі лінії завжди в px.</p>
-
-      <h2>Розкладка</h2>
-      <div data-field="layout">
-        <fieldset class="tiles"><legend>Картки</legend>
-          <label data-pic="tight"><input type="radio" name="layout" value="tight" checked>Шаховий</label>
-          <label data-pic="sides"><input type="radio" name="layout" value="sides">По боках</label>
-          <label data-pic="left"><input type="radio" name="layout" value="left">Лінія ліворуч</label>
-          <label data-pic="right"><input type="radio" name="layout" value="right">Лінія праворуч</label>
-          <label data-pic="cards"><input type="radio" name="layout" value="cards">Одна під одною</label>
-        </fieldset>
-      </div>
-      <p class="note" id="layout-note">«Шаховий» і «По боках» не вміщуються на телефоні.</p>
-      <div data-field="gap"><div class="slider"><label for="gap">Відстань між кроками</label><input type="range" id="gap" name="gap" min="0" max="160" step="4" value="24"><input type="text" data-size="gap" value="1.5rem" aria-label="Відстань між кроками" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="card-space"><div class="slider"><label for="card-space">Додатковий відступ до карток</label><input type="range" id="card-space" name="card-space" min="-96" max="96" step="4" value="0"><input type="text" data-size="card-space" value="0rem" aria-label="Додатковий відступ до карток" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="icon-space"><div class="slider"><label for="icon-space">Від іконки до картки</label><input type="range" id="icon-space" name="icon-space" min="0" max="96" step="2" value="0"><input type="text" data-size="icon-space" value="0rem" aria-label="Від іконки до картки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-
-      <h2>Картка</h2>
-      <div data-field="card-padding"><div class="slider"><label for="card-padding">Відступи згори й знизу</label><input type="range" id="card-padding" name="card-padding" min="0" max="64" step="2" value="18"><input type="text" data-size="card-padding" value="1.125rem" aria-label="Відступи згори й знизу" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="card-radius"><div class="slider"><label for="card-radius">Кути картки</label><input type="range" id="card-radius" name="card-radius" min="0" max="48" step="1" value="12"><input type="text" data-size="card-radius" value="0.75rem" aria-label="Кути картки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="text-size"><div class="slider"><label for="text-size">Розмір тексту</label><input type="range" id="text-size" name="text-size" min="10" max="24" step="1" value="16"><input type="text" data-size="text-size" value="1rem" aria-label="Розмір тексту" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="shadow"><div class="slider"><label for="shadow">Тінь</label><input type="range" id="shadow" name="shadow" min="0" max="64" step="4" value="0"><input type="text" data-size="shadow" value="0rem" aria-label="Тінь" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <details class="more" id="more-card"><summary>Більше розмірів<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div data-field="card-padding-x"><div class="slider"><label for="card-padding-x">Відступи з боків</label><input type="range" id="card-padding-x" name="card-padding-x" min="0" max="96" step="2" value="0"><input type="text" data-size="card-padding-x" value="0rem" aria-label="Відступи з боків" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="border-width"><div class="slider"><label for="border-width">Товщина рамки</label><input type="range" id="border-width" name="border-width" min="0" max="8" step="1" value="1"><input type="text" data-size="border-width" value="1px" aria-label="Товщина рамки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="shadow-y"><div class="slider"><label for="shadow-y">Зсув тіні вниз</label><input type="range" id="shadow-y" name="shadow-y" min="0" max="48" step="1" value="0"><input type="text" data-size="shadow-y" value="0rem" aria-label="Зсув тіні вниз" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="title-size"><div class="slider"><label for="title-size">Розмір назви</label><input type="range" id="title-size" name="title-size" min="10" max="48" step="1" value="10"><input type="text" data-size="title-size" value="0.625rem" aria-label="Розмір назви" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="date-size"><div class="slider"><label for="date-size">Розмір дати</label><input type="range" id="date-size" name="date-size" min="8" max="32" step="1" value="8"><input type="text" data-size="date-size" value="0.5rem" aria-label="Розмір дати" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="number-size"><div class="slider"><label for="number-size">Розмір номера</label><input type="range" id="number-size" name="number-size" min="12" max="64" step="2" value="28"><input type="text" data-size="number-size" value="1.75rem" aria-label="Розмір номера" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="date-space"><div class="slider"><label for="date-space">Від дати до назви</label><input type="range" id="date-space" name="date-space" min="0" max="48" step="1" value="4"><input type="text" data-size="date-space" value="0.25rem" aria-label="Від дати до назви" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="text-space"><div class="slider"><label for="text-space">Від назви до тексту</label><input type="range" id="text-space" name="text-space" min="0" max="48" step="1" value="4"><input type="text" data-size="text-space" value="0.25rem" aria-label="Від назви до тексту" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      </details>
-      <p class="note card-note">Кольори й рамка спільні для всіх пристроїв. Кольори задаються окремо для світлої й темної теми.</p>
-      <div class="pair" role="group" aria-label="Фон"><span>Фон</span><label><input type="color" name="bg-light" value="#ffffff">світла</label><label><input type="color" name="bg-dark" value="#1c1c1c">темна</label></div>
-      <div class="pair" role="group" aria-label="Колір тексту"><span>Колір тексту</span><label><input type="color" name="text-light" value="#171717">світла</label><label><input type="color" name="text-dark" value="#f5f5f5">темна</label></div>
-      <fieldset class="border"><legend>Рамка</legend>
-        <div class="seg">
-          <label><input type="radio" name="border" value="plain" checked>Звичайна</label>
-          <label><input type="radio" name="border" value="gradient">Градієнт</label>
-          <label><input type="radio" name="border" value="none">Немає</label>
-        </div>
-      </fieldset>
-      <div class="unfold" data-border="plain"><div><div class="pair" role="group" aria-label="Колір рамки"><span>Колір рамки</span><label><input type="color" name="edge-light" value="#e0e0e0">світла</label><label><input type="color" name="edge-dark" value="#303030">темна</label></div></div></div>
-      <div class="unfold" data-border="gradient"><div><div class="pair" role="group" aria-label="Від"><span>Від</span><label><input type="color" name="from-light" value="#db2777">світла</label><label><input type="color" name="from-dark" value="#ffb0d0">темна</label></div><div class="pair" role="group" aria-label="До"><span>До</span><label><input type="color" name="to-light" value="#7c3aed">світла</label><label><input type="color" name="to-dark" value="#8b7cf6">темна</label></div></div></div>
-
-      <h2>Лінія</h2>
-      <div data-field="line">
-        <fieldset class="tiles"><legend>Сполучення</legend>
-          <label data-pic="flow"><input type="radio" name="line" value="flow" checked>Знизу</label>
-          <label data-pic="side"><input type="radio" name="line" value="side">Збоку</label>
-          <label data-pic="spine"><input type="radio" name="line" value="spine">Пряма вісь</label>
-        </fieldset>
-      </div>
-      <p class="note" id="flow-note">«Знизу» працює лише з іконками.</p>
-      <div data-field="branch"><label class="switch">Лінія від іконки до картки<input type="checkbox" role="switch" name="branch" checked></label></div>
-      <div data-field="stroke">
-        <fieldset><legend>Штрих</legend>
+        <fieldset class="units" title="Значення можна й вписати: 1.5rem, 24px або просто число. Тонкі лінії завжди в px."><legend>Одиниці</legend>
           <div class="seg">
-            <label><input type="radio" name="stroke" value="solid" checked>Суцільний</label>
-            <label><input type="radio" name="stroke" value="dashed">Штрихи</label>
-            <label><input type="radio" name="stroke" value="dotted">Крапки</label>
+            <label><input type="radio" name="unit" value="rem" checked>rem</label>
+            <label><input type="radio" name="unit" value="px">px</label>
           </div>
         </fieldset>
       </div>
-      <div data-field="thickness"><div class="slider"><label for="thickness">Товщина</label><input type="range" id="thickness" name="thickness" min="1" max="8" step="1" value="1"><input type="text" data-size="thickness" value="1px" aria-label="Товщина" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="radius"><div class="slider"><label for="radius">Радіус</label><input type="range" id="radius" name="radius" min="0" max="64" step="1" value="14"><input type="text" data-size="radius" value="0.875rem" aria-label="Радіус" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
 
-      <h2>Іконки та крапки</h2>
-      <div data-field="show-icon"><label class="switch">Іконки<input type="checkbox" role="switch" name="show-icon" checked></label></div>
-      <div data-field="icon-size"><div class="slider"><label for="icon-size">Розмір іконок</label><input type="range" id="icon-size" name="icon-size" min="24" max="96" step="4" value="40"><input type="text" data-size="icon-size" value="2.5rem" aria-label="Розмір іконок" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="shape">
-        <fieldset><legend>Форма іконок</legend>
+      <div data-section="style" role="group" aria-label="Стиль">
+        <div class="seg kinds" role="group" aria-label="Види стилів">
+          <label><input type="radio" name="kind" value="all" checked>Усі</label>
+          <label><input type="radio" name="kind" value="dark">Темні</label>
+          <label><input type="radio" name="kind" value="light">Світлі</label>
+          <label><input type="radio" name="kind" value="motion">З рухом</label>
+          <label><input type="radio" name="kind" value="own">Мої</label>
+        </div>
+        <div class="tiles presets" id="presets"></div>
+        <div class="tiles presets" id="own-styles" role="group" aria-label="Мої стилі" hidden></div>
+        <p class="note" id="own-note">Тут будуть стилі, які ви збережете.</p>
+        <div class="style-form">
+          <input id="style-name" maxlength="40" placeholder="Назва вашого стилю" aria-label="Назва вашого стилю">
+          <button type="button" id="style-save">Зберегти стиль</button>
+        </div>
+      </div>
+
+      <div data-section="layout" role="group" aria-label="Розкладка">
+        <div data-field="layout">
+          <fieldset class="tiles"><legend>Картки</legend>
+            <label data-pic="tight"><input type="radio" name="layout" value="tight" checked>Шаховий</label>
+            <label data-pic="sides"><input type="radio" name="layout" value="sides">По боках</label>
+            <label data-pic="left"><input type="radio" name="layout" value="left">Лінія ліворуч</label>
+            <label data-pic="right"><input type="radio" name="layout" value="right">Лінія праворуч</label>
+            <label data-pic="cards"><input type="radio" name="layout" value="cards">Одна під одною</label>
+          </fieldset>
+        </div>
+        <p class="note" id="layout-note">«Шаховий» і «По боках» не вміщуються на телефоні.</p>
+        <div data-field="gap"><div class="slider"><label for="gap">Відстань між кроками</label><input type="range" id="gap" name="gap" min="0" max="160" step="4" value="24"><input type="text" data-size="gap" value="1.5rem" aria-label="Відстань між кроками" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="card-space"><div class="slider"><label for="card-space">Додатковий відступ до карток</label><input type="range" id="card-space" name="card-space" min="-96" max="96" step="4" value="0"><input type="text" data-size="card-space" value="0rem" aria-label="Додатковий відступ до карток" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="icon-space"><div class="slider"><label for="icon-space">Від іконки до картки</label><input type="range" id="icon-space" name="icon-space" min="0" max="96" step="2" value="0"><input type="text" data-size="icon-space" value="0rem" aria-label="Від іконки до картки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="ground-space"><div class="slider"><label for="ground-space">Відступ від краю тла</label><input type="range" id="ground-space" name="ground-space" min="0" max="96" step="4" value="24"><input type="text" data-size="ground-space" value="1.5rem" aria-label="Відступ від краю тла" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="ground-radius"><div class="slider"><label for="ground-radius">Кути тла</label><input type="range" id="ground-radius" name="ground-radius" min="0" max="48" step="1" value="16"><input type="text" data-size="ground-radius" value="1rem" aria-label="Кути тла" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+      </div>
+
+      <div data-section="card" role="group" aria-label="Картка">
+        <div data-field="card-padding"><div class="slider"><label for="card-padding">Відступи згори й знизу</label><input type="range" id="card-padding" name="card-padding" min="0" max="64" step="2" value="18"><input type="text" data-size="card-padding" value="1.125rem" aria-label="Відступи згори й знизу" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="card-radius"><div class="slider"><label for="card-radius">Кути картки</label><input type="range" id="card-radius" name="card-radius" min="0" max="48" step="1" value="12"><input type="text" data-size="card-radius" value="0.75rem" aria-label="Кути картки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="text-size"><div class="slider"><label for="text-size">Розмір тексту</label><input type="range" id="text-size" name="text-size" min="10" max="24" step="1" value="16"><input type="text" data-size="text-size" value="1rem" aria-label="Розмір тексту" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="shadow"><div class="slider"><label for="shadow">Тінь</label><input type="range" id="shadow" name="shadow" min="0" max="64" step="4" value="0"><input type="text" data-size="shadow" value="0rem" aria-label="Тінь" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div class="unfold" data-when="shadow"><div>
+          <fieldset class="row"><legend>Вид тіні</legend>
+            <div class="seg">
+              <label><input type="radio" name="shadow-kind" value="soft" checked>М’яка</label>
+              <label><input type="radio" name="shadow-kind" value="hard">Тверда</label>
+            </div>
+          </fieldset>
+        </div></div>
+        <details class="more" id="more-card"><summary>Більше розмірів<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div data-field="card-padding-x"><div class="slider"><label for="card-padding-x">Відступи з боків</label><input type="range" id="card-padding-x" name="card-padding-x" min="0" max="96" step="2" value="0"><input type="text" data-size="card-padding-x" value="0rem" aria-label="Відступи з боків" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="border-width"><div class="slider"><label for="border-width">Товщина рамки</label><input type="range" id="border-width" name="border-width" min="0" max="8" step="1" value="1"><input type="text" data-size="border-width" value="1px" aria-label="Товщина рамки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="stripe-size"><div class="slider"><label for="stripe-size">Ширина смуги</label><input type="range" id="stripe-size" name="stripe-size" min="2" max="24" step="1" value="6"><input type="text" data-size="stripe-size" value="6px" aria-label="Ширина смуги" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="shadow-y"><div class="slider"><label for="shadow-y">Зсув тіні вниз</label><input type="range" id="shadow-y" name="shadow-y" min="0" max="48" step="1" value="0"><input type="text" data-size="shadow-y" value="0rem" aria-label="Зсув тіні вниз" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="title-size"><div class="slider"><label for="title-size">Розмір назви</label><input type="range" id="title-size" name="title-size" min="10" max="48" step="1" value="10"><input type="text" data-size="title-size" value="0.625rem" aria-label="Розмір назви" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="date-size"><div class="slider"><label for="date-size">Розмір дати</label><input type="range" id="date-size" name="date-size" min="8" max="32" step="1" value="8"><input type="text" data-size="date-size" value="0.5rem" aria-label="Розмір дати" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="number-size"><div class="slider"><label for="number-size">Розмір номера</label><input type="range" id="number-size" name="number-size" min="12" max="64" step="2" value="28"><input type="text" data-size="number-size" value="1.75rem" aria-label="Розмір номера" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="date-space"><div class="slider"><label for="date-space">Від дати до назви</label><input type="range" id="date-space" name="date-space" min="0" max="48" step="1" value="4"><input type="text" data-size="date-space" value="0.25rem" aria-label="Від дати до назви" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="text-space"><div class="slider"><label for="text-space">Від назви до тексту</label><input type="range" id="text-space" name="text-space" min="0" max="48" step="1" value="4"><input type="text" data-size="text-space" value="0.25rem" aria-label="Від назви до тексту" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        </details>
+        <p class="note card-note">Кольори й рамка спільні для всіх пристроїв. Кольори задаються окремо для світлої й темної теми.</p>
+        <div class="pair" role="group" aria-label="Фон"><span>Фон</span><label><input type="color" name="bg-light" value="#ffffff">світла</label><label><input type="color" name="bg-dark" value="#1c1c1c">темна</label></div>
+        <div class="pair" role="group" aria-label="Колір тексту"><span>Колір тексту</span><label><input type="color" name="text-light" value="#171717">світла</label><label><input type="color" name="text-dark" value="#f5f5f5">темна</label></div>
+        <fieldset><legend>Рамка</legend>
           <div class="seg">
-            <label><input type="radio" name="shape" value=".75rem" checked>Квадрат</label>
-            <label><input type="radio" name="shape" value="50%">Коло</label>
+            <label><input type="radio" name="border" value="plain" checked>Звичайна</label>
+            <label><input type="radio" name="border" value="dashed">Штрихи</label>
+            <label><input type="radio" name="border" value="gradient">Градієнт</label>
+            <label><input type="radio" name="border" value="none">Немає</label>
+          </div>
+        </fieldset>
+        <div class="unfold" data-border="plain dashed"><div><div class="pair" role="group" aria-label="Колір рамки"><span>Колір рамки</span><label><input type="color" name="edge-light" value="#e0e0e0">світла</label><label><input type="color" name="edge-dark" value="#303030">темна</label></div></div></div>
+        <div class="unfold" data-border="gradient"><div><div class="pair" role="group" aria-label="Від"><span>Від</span><label><input type="color" name="from-light" value="#db2777">світла</label><label><input type="color" name="from-dark" value="#ffb0d0">темна</label></div><div class="pair" role="group" aria-label="До"><span>До</span><label><input type="color" name="to-light" value="#7c3aed">світла</label><label><input type="color" name="to-dark" value="#8b7cf6">темна</label></div></div></div>
+        <fieldset class="row"><legend>Смуга</legend>
+          <div class="seg">
+            <label><input type="radio" name="stripe" value="none" checked>Немає</label>
+            <label><input type="radio" name="stripe" value="near">Біля лінії</label>
+            <label><input type="radio" name="stripe" value="far">Далі від лінії</label>
+          </div>
+        </fieldset>
+        <details class="more" id="more-text"><summary>Текст<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="shared">Спільне для всіх пристроїв</p>
+          <fieldset class="row"><legend>Шрифт</legend>
+            <div class="seg">
+              <label><input type="radio" name="font" value="inherit" checked>Як на сайті</label>
+              <label><input type="radio" name="font" value="serif">Книжковий</label>
+              <label><input type="radio" name="font" value="mono">Моно</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Вирівнювання</legend>
+            <div class="seg">
+              <label><input type="radio" name="text-align" value="start" checked>Від краю</label>
+              <label><input type="radio" name="text-align" value="center">По центру</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Товщина назви</legend>
+            <div class="seg">
+              <label><input type="radio" name="title-weight" value="700" checked>Жирна</label>
+              <label><input type="radio" name="title-weight" value="400">Звичайна</label>
+              <label><input type="radio" name="title-weight" value="900">Важка</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Літери назви</legend>
+            <div class="seg">
+              <label><input type="radio" name="title-case" value="none" checked>Як написано</label>
+              <label><input type="radio" name="title-case" value="upper">Великі</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Вигляд дати</legend>
+            <div class="seg">
+              <label><input type="radio" name="date" value="plain" checked>Звичайна</label>
+              <label><input type="radio" name="date" value="pill">У плашці</label>
+              <label><input type="radio" name="date" value="italic">Курсив</label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <div data-section="line" role="group" aria-label="Лінія">
+        <div data-field="line">
+          <fieldset class="tiles"><legend>Сполучення</legend>
+            <label data-pic="flow"><input type="radio" name="line" value="flow" checked>Знизу</label>
+            <label data-pic="side"><input type="radio" name="line" value="side">Збоку</label>
+            <label data-pic="spine"><input type="radio" name="line" value="spine">Пряма вісь</label>
+          </fieldset>
+        </div>
+        <p class="note" id="flow-note">«Знизу» працює лише з іконками.</p>
+        <div data-field="branch"><label class="switch">Лінія від іконки до картки<input type="checkbox" role="switch" name="branch" checked></label></div>
+        <div data-field="stroke">
+          <fieldset class="row"><legend>Штрих</legend>
+            <div class="seg">
+              <label><input type="radio" name="stroke" value="solid" checked>Суцільний</label>
+              <label><input type="radio" name="stroke" value="dashed">Штрихи</label>
+              <label><input type="radio" name="stroke" value="dotted">Крапки</label>
+            </div>
+          </fieldset>
+        </div>
+        <div data-field="thickness"><div class="slider"><label for="thickness">Товщина</label><input type="range" id="thickness" name="thickness" min="1" max="8" step="1" value="1"><input type="text" data-size="thickness" value="1px" aria-label="Товщина" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="radius"><div class="slider"><label for="radius">Радіус</label><input type="range" id="radius" name="radius" min="0" max="64" step="1" value="14"><input type="text" data-size="radius" value="0.875rem" aria-label="Радіус" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+      </div>
+
+      <div data-section="icons" role="group" aria-label="Іконки">
+        <div data-field="show-icon"><label class="switch">Іконки<input type="checkbox" role="switch" name="show-icon" checked></label></div>
+        <div data-field="icon-size"><div class="slider"><label for="icon-size">Розмір іконок</label><input type="range" id="icon-size" name="icon-size" min="24" max="96" step="4" value="40"><input type="text" data-size="icon-size" value="2.5rem" aria-label="Розмір іконок" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="shape">
+          <fieldset class="row"><legend>Форма іконок</legend>
+            <div class="seg">
+              <label><input type="radio" name="shape" value=".75rem" checked>Квадрат</label>
+              <label><input type="radio" name="shape" value="50%">Коло</label>
+            </div>
+          </fieldset>
+        </div>
+        <div data-field="align">
+          <fieldset class="row"><legend>Положення іконок</legend>
+            <div class="seg">
+              <label><input type="radio" name="align" value="top" checked>Біля заголовка</label>
+              <label><input type="radio" name="align" value="center">По центру картки</label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="note" id="align-note">У щільному зигзагу з іконками по центру всі картки стають однакової висоти.</p>
+        <div data-field="show-dot"><label class="switch">Крапки на лінії<input type="checkbox" role="switch" name="show-dot" checked></label></div>
+        <div data-field="dot-size"><div class="slider"><label for="dot-size">Розмір крапки</label><input type="range" id="dot-size" name="dot-size" min="4" max="24" step="1" value="5"><input type="text" data-size="dot-size" value="0.3125rem" aria-label="Розмір крапки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <details class="more" id="more-icons"><summary>Більше розмірів<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div data-field="glyph-size"><div class="slider"><label for="glyph-size">Розмір малюнка</label><input type="range" id="glyph-size" name="glyph-size" min="8" max="72" step="1" value="8"><input type="text" data-size="glyph-size" value="0.5rem" aria-label="Розмір малюнка" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="icon-corner"><div class="slider"><label for="icon-corner">Кути іконок</label><input type="range" id="icon-corner" name="icon-corner" min="0" max="48" step="1" value="12"><input type="text" data-size="icon-corner" value="0.75rem" aria-label="Кути іконок" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="icon-border"><div class="slider"><label for="icon-border">Товщина обводки</label><input type="range" id="icon-border" name="icon-border" min="0" max="8" step="0.5" value="1.5"><input type="text" data-size="icon-border" value="1.5px" aria-label="Товщина обводки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        </details>
+
+        <p class="shared">Спільне для всіх пристроїв</p>
+        <fieldset class="row"><legend>Номери кроків</legend>
+          <div class="seg">
+            <label><input type="radio" name="numbers" value="" checked>Без номерів</label>
+            <label><input type="radio" name="numbers" value="card">У картці</label>
+            <label><input type="radio" name="numbers" value="icon">В іконці</label>
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Заливка іконок</legend>
+          <div class="seg">
+            <label><input type="radio" name="icon-fill" value="none" checked>Немає</label>
+            <label><input type="radio" name="icon-fill" value="started">Пройдені</label>
+            <label><input type="radio" name="icon-fill" value="all">Усі</label>
           </div>
         </fieldset>
       </div>
-      <div data-field="align">
-        <fieldset><legend>Положення іконок</legend>
+
+      <div data-section="color" role="group" aria-label="Колір">
+        <p class="shared">Спільне для всіх пристроїв</p>
+        <fieldset class="row"><legend>Тема roadmap</legend>
           <div class="seg">
-            <label><input type="radio" name="align" value="top" checked>Біля заголовка</label>
-            <label><input type="radio" name="align" value="center">По центру картки</label>
+            <label><input type="radio" name="theme" value="dark" checked>Темна</label>
+            <label><input type="radio" name="theme" value="light">Світла</label>
+            <label><input type="radio" name="theme" value="inherit">Як на сайті</label>
           </div>
         </fieldset>
+        <fieldset class="row"><legend>Тло</legend>
+          <div class="seg">
+            <label><input type="radio" name="ground" value="none" checked>Немає</label>
+            <label><input type="radio" name="ground" value="plain">Колір</label>
+            <label><input type="radio" name="ground" value="gradient">Градієнт</label>
+            <label><input type="radio" name="ground" value="grid">Сітка</label>
+          </div>
+        </fieldset>
+        <div class="unfold" data-when="ground"><div><div class="pair" role="group" aria-label="Колір тла"><span>Колір тла</span><label><input type="color" name="ground-light" value="#eef2ff">світла</label><label><input type="color" name="ground-dark" value="#18182b">темна</label></div></div></div>
+        <div class="unfold" data-when="ground2"><div><div class="pair" role="group" aria-label="Другий колір"><span>Другий колір</span><label><input type="color" name="ground2-light" value="#dbe4ff">світла</label><label><input type="color" name="ground2-dark" value="#2e2450">темна</label></div></div></div>
+        <div class="pair" role="group" aria-label="Колір лінії"><span>Колір лінії</span><label><input type="color" name="line-light" value="#b8b8b8">світла</label><label><input type="color" name="line-dark" value="#707070">темна</label></div>
+        <fieldset><legend>Акцент</legend>
+          <div class="swatches" id="swatches">
+            <input type="color" id="accent" name="accent" value="#f2c14e" aria-label="Свій колір">
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Де акцент</legend>
+          <div class="seg">
+            <label><input type="radio" name="accented" value="icons" checked>Усі іконки</label>
+            <label><input type="radio" name="accented" value="">За станом кроку</label>
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Виділення</legend>
+          <div class="seg">
+            <label><input type="radio" name="mark" value="border" checked>Рамка</label>
+            <label><input type="radio" name="mark" value="title">Назва</label>
+            <label><input type="radio" name="mark" value="glow">Світіння</label>
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Кольори кроків</legend>
+          <div class="seg">
+            <label><input type="radio" name="palette" value="one" checked>Один</label>
+            <label><input type="radio" name="palette" value="turns">По черзі</label>
+          </div>
+        </fieldset>
+        <div class="unfold" data-when="turns"><div><div class="turns" role="group" aria-label="Після акценту"><span>Після акценту</span><input type="color" name="turn-2" value="#60a5fa" aria-label="Другий крок" title="Другий крок"><input type="color" name="turn-3" value="#c084fc" aria-label="Третій крок" title="Третій крок"><input type="color" name="turn-4" value="#f472b6" aria-label="Четвертий крок" title="Четвертий крок"></div></div></div>
       </div>
-      <p class="note" id="align-note">У щільному зигзагу з іконками по центру всі картки стають однакової висоти.</p>
-      <div data-field="show-dot"><label class="switch">Крапки на лінії<input type="checkbox" role="switch" name="show-dot" checked></label></div>
-      <div data-field="dot-size"><div class="slider"><label for="dot-size">Розмір крапки</label><input type="range" id="dot-size" name="dot-size" min="4" max="24" step="1" value="5"><input type="text" data-size="dot-size" value="0.3125rem" aria-label="Розмір крапки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <details class="more" id="more-icons"><summary>Більше розмірів<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div data-field="glyph-size"><div class="slider"><label for="glyph-size">Розмір малюнка</label><input type="range" id="glyph-size" name="glyph-size" min="8" max="72" step="1" value="8"><input type="text" data-size="glyph-size" value="0.5rem" aria-label="Розмір малюнка" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="icon-corner"><div class="slider"><label for="icon-corner">Кути іконок</label><input type="range" id="icon-corner" name="icon-corner" min="0" max="48" step="1" value="12"><input type="text" data-size="icon-corner" value="0.75rem" aria-label="Кути іконок" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="icon-border"><div class="slider"><label for="icon-border">Товщина обводки</label><input type="range" id="icon-border" name="icon-border" min="0" max="8" step="0.5" value="1.5"><input type="text" data-size="icon-border" value="1.5px" aria-label="Товщина обводки" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      </details>
 
-      <p class="shared">Спільне для всіх пристроїв</p>
-      <fieldset><legend>Номери кроків</legend>
-        <div class="seg">
-          <label><input type="radio" name="numbers" value="" checked>Без номерів</label>
-          <label><input type="radio" name="numbers" value="card">У картці</label>
-          <label><input type="radio" name="numbers" value="icon">В іконці</label>
-        </div>
-      </fieldset>
-      <h2>Колір</h2>
-      <fieldset><legend>Тема roadmap</legend>
-        <div class="seg">
-          <label><input type="radio" name="theme" value="dark" checked>Темна</label>
-          <label><input type="radio" name="theme" value="light">Світла</label>
-          <label><input type="radio" name="theme" value="inherit">Як на сайті</label>
-        </div>
-      </fieldset>
-      <div class="pair" role="group" aria-label="Колір лінії"><span>Колір лінії</span><label><input type="color" name="line-light" value="#b8b8b8">світла</label><label><input type="color" name="line-dark" value="#707070">темна</label></div>
-      <fieldset><legend>Акцент</legend>
-        <div class="swatches" id="swatches">
-          <input type="color" id="accent" name="accent" value="#f2c14e" aria-label="Свій колір">
-        </div>
-      </fieldset>
-      <fieldset><legend>Де акцент</legend>
-        <div class="seg">
-          <label><input type="radio" name="accented" value="icons" checked>Усі іконки</label>
-          <label><input type="radio" name="accented" value="">За станом кроку</label>
-        </div>
-      </fieldset>
-
-      <h2>Рух</h2>
-      <label class="switch">Анімація при прокручуванні<input type="checkbox" role="switch" name="animate"></label>
-      <div class="unfold" id="motion"><div>
-        <p class="note" id="motion-note"></p>
-        <button type="button" id="play">▶ Показати</button>
-      </div></div>
+      <div data-section="motion" role="group" aria-label="Рух">
+        <p class="shared">Спільне для всіх пристроїв</p>
+        <fieldset><legend>Анімація при прокручуванні</legend>
+          <div class="seg">
+            <label><input type="radio" name="motion" value="" checked>Немає</label>
+            <label><input type="radio" name="motion" value="steps">Поява кроків</label>
+            <label><input type="radio" name="motion" value="path">Точка на лінії</label>
+          </div>
+        </fieldset>
+        <div class="unfold" id="motion-steps"><div>
+          <label class="switch">І в старіших браузерах<input type="checkbox" role="switch" name="steps-script"></label>
+        </div></div>
+        <div class="unfold" id="motion-path"><div>
+          <label class="switch">Лінія заповнюється<input type="checkbox" role="switch" name="path-line" checked></label>
+          <label class="switch">Точка зі світлом<input type="checkbox" role="switch" name="path-point" checked></label>
+          <label class="switch">Іконки світяться<input type="checkbox" role="switch" name="path-icons" checked></label>
+          <div class="unfold sub" id="icons-stay"><div><label class="switch">Пройдені іконки теж світяться<input type="checkbox" role="switch" name="path-icons-stay"></label></div></div>
+          <label class="switch">Картки світяться<input type="checkbox" role="switch" name="path-cards" checked></label>
+          <div class="unfold sub" id="cards-stay"><div><label class="switch">Пройдені картки теж світяться<input type="checkbox" role="switch" name="path-cards-stay"></label></div></div>
+          <label class="switch">Лінія та іконки з’являються<input type="checkbox" role="switch" name="path-draw" checked></label>
+          <label class="switch">Картки з’являються<input type="checkbox" role="switch" name="path-appear" checked></label>
+          <label class="switch">Плавний рух<input type="checkbox" role="switch" name="path-smooth" checked></label>
+          <label class="switch">Зупинятися на поточному кроці<input type="checkbox" role="switch" name="path-now"></label>
+        </div></div>
+        <div class="unfold" id="appear-from"><div>
+          <fieldset><legend>Звідки з’являються картки</legend>
+            <div class="seg">
+              <label><input type="radio" name="appear" value="below" checked>Знизу</label>
+              <label><input type="radio" name="appear" value="above">Згори</label>
+              <label><input type="radio" name="appear" value="sides">З боків</label>
+              <label><input type="radio" name="appear" value="still">На місці</label>
+            </div>
+          </fieldset>
+        </div></div>
+        <div class="unfold" id="motion"><div>
+          <p class="note" id="motion-note"></p>
+          <div class="motion-buttons"><button type="button" id="play">▶ Показати</button><button type="button" id="try">Спробувати з прокручуванням</button></div>
+        </div></div>
+      </div>
     </section>
   </form>
 
   <main class="stage" id="stage"><div id="preview"></div></main>
 
-  <section class="code" id="code-panel" aria-label="Код" inert>
-    <div class="code-head">
-      <div class="seg" id="formats" role="group" aria-label="Формат коду">
-        <label><input type="radio" name="format" value="html" autocomplete="off" checked>HTML + CSS</label>
-        <label><input type="radio" name="format" value="react" autocomplete="off">React</label>
-        <label><input type="radio" name="format" value="php" autocomplete="off">PHP</label>
-        <label><input type="radio" name="format" value="css" autocomplete="off">CSS</label>
-        <label><input type="radio" name="format" value="scss" autocomplete="off">SCSS</label>
-        <label><input type="radio" name="format" value="tailwind" autocomplete="off">Tailwind</label>
+  <dialog class="export" id="export" aria-label="Експорт">
+    <div class="export-head">
+      <div class="seg" id="export-parts" role="group" aria-label="Експорт">
+        <label><input type="radio" name="export" value="code" autocomplete="off" checked>Код</label>
+        <label><input type="radio" name="export" value="picture" autocomplete="off">Картинка</label>
+        <label><input type="radio" name="export" value="video" autocomplete="off">Відео</label>
+        <label><input type="radio" name="export" value="share" autocomplete="off">Поділитися</label>
       </div>
-      <label class="class-name">Клас <input name="className" form="form" maxlength="40" pattern="[A-Za-z][A-Za-z0-9_\-]*" placeholder="roadmap" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="class-note"><span class="note" id="class-note">Латинські літери, цифри й дефіси; першою має бути літера</span></label>
-      <button type="button" class="primary" id="copy">Скопіювати</button>
-      <div class="pictures" id="pictures" role="group" aria-labelledby="pictures-label">
-        <span id="pictures-label">Картинка <output id="picture-width"></output></span>
-        <button type="button" data-picture="png">PNG</button>
-        <button type="button" data-picture="svg">SVG</button>
-        <button type="button" data-picture="pdf">PDF</button>
-      </div>
-      <div class="pictures" role="group" aria-labelledby="files-label">
-        <span id="files-label">Roadmap</span>
-        <button type="button" id="share">Посилання</button>
-        <button type="button" id="save-file">Файл</button>
-      </div>
-      <button type="button" id="close-code">Закрити</button>
+      <button type="button" class="square" id="close-code" aria-label="Закрити" title="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <textarea id="code" readonly spellcheck="false" aria-label="Код"></textarea>
-  </section>
+    <div class="export-part code" data-export="code">
+      <div class="code-head">
+        <div class="seg" id="formats" role="group" aria-label="Формат коду">
+          <label><input type="radio" name="format" value="html" autocomplete="off" checked>HTML + CSS</label>
+          <label><input type="radio" name="format" value="react" autocomplete="off">React</label>
+          <label><input type="radio" name="format" value="php" autocomplete="off">PHP</label>
+          <label><input type="radio" name="format" value="css" autocomplete="off">CSS</label>
+          <label><input type="radio" name="format" value="scss" autocomplete="off">SCSS</label>
+          <label><input type="radio" name="format" value="tailwind" autocomplete="off">Tailwind</label>
+          <label id="format-js" hidden><input type="radio" name="format" value="js" autocomplete="off">JS</label>
+        </div>
+        <label class="class-name">Клас <input name="className" form="form" maxlength="40" pattern="[A-Za-z][A-Za-z0-9_\-]*" placeholder="roadmap" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="class-note"><span class="note" id="class-note">Латинські літери, цифри й дефіси; першою має бути літера</span></label>
+        <button type="button" class="primary" id="copy">Скопіювати</button>
+      </div>
+      <textarea id="code" readonly spellcheck="false" aria-label="Код"></textarea>
+    </div>
+    <div class="export-part look-at" data-export="picture" hidden>
+      <div class="view"><img id="picture-view" alt="Картинка"></div>
+      <div class="choice">
+        <span id="picture-label">Формат</span>
+        <div class="seg" id="picture-formats" role="group" aria-labelledby="picture-label">
+          <label><input type="radio" name="picture" value="png" autocomplete="off" checked>PNG</label>
+          <label><input type="radio" name="picture" value="svg" autocomplete="off">SVG</label>
+          <label><input type="radio" name="picture" value="pdf" autocomplete="off">PDF</label>
+        </div>
+        <p>Ширина <output id="picture-width"></output></p>
+        <p class="note">Така сама, як у перегляді: її змінює повзунок угорі сторінки.</p>
+        <button type="button" class="primary" id="save-picture"></button>
+        <div class="unfold" id="pdf-note"><div><p class="note">Відкриється вікно друку: виберіть у ньому «Зберегти як PDF».</p></div></div>
+      </div>
+    </div>
+    <div class="export-part look-at" data-export="video" hidden>
+      <div class="view"><canvas id="video-view" role="img" aria-label="Відео"></canvas></div>
+      <div class="choice">
+        <div class="choice" id="video-choice">
+          <span id="video-size-label">Розмір</span>
+          <div class="seg" role="group" aria-labelledby="video-size-label">
+            <label><input type="radio" name="video-size" value="wide" autocomplete="off" checked>Широке</label>
+            <label><input type="radio" name="video-size" value="tall" autocomplete="off">Вертикальне</label>
+            <label><input type="radio" name="video-size" value="square" autocomplete="off">Квадрат</label>
+          </div>
+          <span id="video-length-label">Тривалість, секунд</span>
+          <div class="seg" role="group" aria-labelledby="video-length-label">
+            <label><input type="radio" name="video-length" value="5" autocomplete="off">5</label>
+            <label><input type="radio" name="video-length" value="8" autocomplete="off" checked>8</label>
+            <label><input type="radio" name="video-length" value="12" autocomplete="off">12</label>
+            <label><input type="radio" name="video-length" value="20" autocomplete="off">20</label>
+          </div>
+          <button type="button" id="play-video">Відтворити ще раз</button>
+          <button type="button" class="primary" id="make-video">Створити відео</button>
+        </div>
+        <div class="unfold" id="video-making"><div><div class="making">
+          <progress id="video-progress" max="1" value="0" aria-label="Відео створюється"></progress>
+          <p>Відео створюється <output id="video-part"></output></p>
+          <button type="button" id="stop-video">Скасувати</button>
+        </div></div></div>
+        <div class="unfold" id="video-none"><div><p class="note">Цей браузер не вміє створювати відео. Відкрийте генератор у Chrome, Edge або Safari.</p></div></div>
+      </div>
+    </div>
+    <div class="export-part share" data-export="share" hidden>
+      <div id="share-link"><p>Посилання відкриє копію roadmap у будь-якому браузері.</p><button type="button" class="primary" id="share">Скопіювати посилання</button></div>
+      <div><p>Файл можна відкрити тут пізніше або на іншому пристрої. У ньому також ваші стилі.</p><button type="button" id="save-file">Зберегти файл</button></div>
+    </div>
+  </dialog>
 
   <input type="file" id="file" accept=".json,application/json" hidden>
   <div class="tw-panel" id="tw-panel" popover role="dialog" aria-labelledby="tw-title">
@@ -299,23 +496,23 @@
   </li>
 </template>
 <article class="about">
-  <p class="lead">Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою. Безкоштовно й без реєстрації.</p>
+  <p class="lead">Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою чи відео. Безкоштовно й без реєстрації.</p>
 
   <h2>Як користуватися</h2>
   <ol>
     <li>Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.</li>
     <li>Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.</li>
     <li>Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.</li>
-    <li>Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG чи PDF.</li>
+    <li>Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG, PDF чи відео.</li>
   </ol>
 
   <h2>Що ви отримаєте</h2>
   <ul>
-    <li>Чистий HTML і CSS без JavaScript, навіть з анімацією при прокручуванні.</li>
+    <li>Чистий HTML і CSS без JavaScript, навіть коли кроки з’являються при прокручуванні. Невеликий скрипт додається, лише якщо ввімкнути точку, що йде лінією, або появу кроків у старіших браузерах.</li>
     <li>Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.</li>
     <li>Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.</li>
     <li>Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.</li>
-    <li>Картинку PNG, SVG або PDF для презентації чи документа. Її ширина така, як у перегляді.</li>
+    <li>Картинку PNG, SVG чи PDF для презентації або документа та відео, у якому кроки з’являються один за одним: широке, вертикальне чи квадратне.</li>
   </ul>
 
   <h2>Питання</h2>
@@ -324,7 +521,7 @@
   <h3>Які браузери підтримуються?</h3>
   <p>Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.</p>
   <h3>Чи буде анімація всюди?</h3>
-  <p>Ні. Де браузер не підтримує анімацію за прокручуванням або користувач вимкнув рух, таймлайн просто видно одразу.</p>
+  <p>Поява кроків потребує браузера, що підтримує анімацію за прокручуванням, або перемикача для старіших браузерів, а точка на лінії працює в усіх актуальних. Де підтримки немає або користувач вимкнув рух, таймлайн просто видно одразу.</p>
   <h3>Чи зберігається моя робота?</h3>
   <p>Так, у цьому браузері, разом із вашими стилями. Тексти нікуди не надсилаються. Щоб перенести roadmap на інший пристрій або комусь показати, в «Експорті» є посилання й файл.</p>
   <h3>Чим таймлайн відрізняється від roadmap?</h3>
@@ -336,6 +533,6 @@
   </footer>
 </article>
 
-<script type="application/json" id="page-data">{"texts":{"previewWidth":"Ширина перегляду","desktop":"Комп’ютер","tablet":"Планшет","phone":"Телефон","width":"Ширина","steps":"Кроки","look":"Вигляд","addStep":"+ Додати крок","units":"Одиниці","unitsNote":"Значення можна й вписати: 1.5rem, 24px або просто число. Тонкі лінії завжди в px.","iconToCard":"Від іконки до картки","iconToText":"Від іконки до тексту","finer":"Більше розмірів","paddingSides":"Відступи з боків","borderWidth":"Товщина рамки","shadowY":"Зсув тіні вниз","titleSize":"Розмір назви","dateSize":"Розмір дати","numberSize":"Розмір номера","dateSpace":"Від дати до назви","textSpace":"Від назви до тексту","glyphSize":"Розмір малюнка","iconCorner":"Кути іконок","iconBorder":"Товщина обводки","lineColor":"Колір лінії","ownValue":"Своє значення","asAuto":"Автоматично","sizeWrong":"Впишіть розмір, наприклад 1.5rem або 24px","twTitle":"Тема Tailwind","twNote":"Додайте свій tailwind.config.js, щоб вибирати його кольори й розміри в налаштуваннях. Файл лишається у вашому браузері.","twOpen":"Відкрити tailwind.config.js","twPaste":"Або вставте його текст","twRead":"Додати тему","twColors":"Кольори","twSpacing":"Відступи","twRadius":"Заокруглення","twText":"Розміри тексту","twSkipped":"Не вдалося прочитати","twUse":"У вкладці «Вигляд» натисніть на колір або поле розміру, щоб вибрати зі своєї теми.","twReplace":"Замінити","twRemove":"Прибрати","twBroken":"У цьому конфігу не знайдено кольорів чи розмірів","twAdded":"Тему додано","twNotKept":"Тему додано до закриття сторінки: браузер не може її зберегти","twRemoved":"Тему прибрано","layout":"Розкладка","cards":"Картки","tight":"Шаховий","sides":"По боках","left":"Лінія ліворуч","right":"Лінія праворуч","stacked":"Одна під одною","phoneNote":"«Шаховий» і «По боках» не вміщуються на телефоні.","card":"Картка","cardPadding":"Відступи згори й знизу","cardRadius":"Кути картки","textSize":"Розмір тексту","shadow":"Тінь","cardShared":"Кольори й рамка спільні для всіх пристроїв. Кольори задаються окремо для світлої й темної теми.","cardBg":"Фон","cardText":"Колір тексту","border":"Рамка","borderPlain":"Звичайна","borderGradient":"Градієнт","borderNone":"Немає","borderColor":"Колір рамки","borderFrom":"Від","borderTo":"До","onLight":"світла","onDark":"темна","line":"Лінія","connection":"Сполучення","flow":"Знизу","side":"Збоку","spine":"Пряма вісь","flowNote":"«Знизу» працює лише з іконками.","branch":"Лінія від іконки до картки","stroke":"Штрих","solid":"Суцільний","dashed":"Штрихи","dotted":"Крапки","thickness":"Товщина","radius":"Радіус","iconsAndDots":"Іконки та крапки","icons":"Іконки","iconShape":"Форма іконок","square":"Квадрат","circle":"Коло","iconAlign":"Положення іконок","alignTop":"Біля заголовка","alignCenter":"По центру картки","alignNote":"У щільному зигзагу з іконками по центру всі картки стають однакової висоти.","numbers":"Номери кроків","numbersOff":"Без номерів","numbersCard":"У картці","numbersIcon":"В іконці","gapSize":"Відстань між кроками","cardSpace":"Додатковий відступ до карток","iconSize":"Розмір іконок","dots":"Крапки на лінії","dotSize":"Розмір крапки","shared":"Спільне для всіх пристроїв","color":"Колір","theme":"Тема roadmap","dark":"Темна","light":"Світла","inherit":"Як на сайті","accent":"Акцент","ownColor":"Свій колір","accentWhere":"Де акцент","allIcons":"Усі іконки","byState":"За станом кроку","motion":"Рух","animate":"Анімація при прокручуванні","code":"Код","codeFormat":"Формат коду","copy":"Скопіювати","close":"Закрити","drag":"Перетягніть, щоб змінити порядок","title":"Назва","date":"Дата","text":"Опис","link":"Посилання","linkHint":"Почніть з https://, mailto:, tel: або шляху, наприклад /about","className":"Клас","classNote":"Латинські літери, цифри й дефіси; першою має бути літера","icon":"Іконка","ownSymbol":"Свій символ","ownSymbolHint":"Свій символ або емодзі","state":"Стан","planned":"Заплановано","now":"Зараз","done":"Готово","up":"Вище","down":"Нижче","remove":"Видалити","name":"Генератор roadmap і таймлайнів","startOver":"Почати заново","share":"Посилання","styles":"Готові стилі","undo":"Скасувати","linkOpened":"Ви відкрили roadmap за посиланням.","linkKeep":"Зберегти собі","linkReplace":"Зберегти замість мого","linkLeave":"Відкрити мій","linkBroken":"Посилання пошкоджене, тому відкрито ваш roadmap.","linkCopied":"Посилання скопійовано. У ньому всі тексти roadmap.","copyFailed":"Не вдалося скопіювати. Виділіть код і натисніть Ctrl+C.","linkFailed":"Не вдалося скопіювати посилання.","copied":"Скопійовано","styleApplied":"Стиль застосовано","resetDone":"Roadmap повернуто до початкового","stepRemoved":"Крок видалено","untitled":"Без назви","noIcon":"Без іконки","ownSettings":"Є окремі налаштування","desktopText":"Основні налаштування: планшет і телефон беруть їх, доки ви не зміните там щось окремо.","tabletText":"Бере налаштування комп’ютера. Змінене тут діє на планшеті й телефоні.","phoneText":"Бере налаштування планшета. Змінене тут діє лише на телефоні.","asDesktop":"Повернути як на комп’ютері","asTablet":"Повернути як на планшеті","yellow":"Жовтий","pink":"Рожевий","blue":"Блакитний","green":"Зелений","purple":"Фіолетовий","icon_search":"Пошук","icon_edit":"Олівець","icon_flag":"Прапор","icon_link":"Посилання","icon_bolt":"Блискавка","icon_check":"Галочка","preset_rose":"Рожевий","preset_indigo":"Індиго","preset_minimal":"Мінімальний","preset_night":"Ніч","preset_forest":"Ліс","preset_coral":"Корал","preset_violet":"Фіалка","metaTitle":"Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP","metaDescription":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG чи PDF.","aboutLead":"Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою. Безкоштовно й без реєстрації.","howTitle":"Як користуватися","how1":"Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.","how2":"Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.","how3":"Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.","how4":"Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG чи PDF.","getTitle":"Що ви отримаєте","get1":"Чистий HTML і CSS без JavaScript, навіть з анімацією при прокручуванні.","get2":"Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.","get3":"Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.","get4":"Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.","faqTitle":"Питання","faq1q":"Чи можна використовувати код у комерційних проєктах?","faq1a":"Так. Згенерований код ваш, без обмежень і без посилання на цей сайт.","faq2q":"Які браузери підтримуються?","faq2a":"Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.","faq3q":"Чи буде анімація всюди?","faq3a":"Ні. Де браузер не підтримує анімацію за прокручуванням або користувач вимкнув рух, таймлайн просто видно одразу.","faq4q":"Чи зберігається моя робота?","faq4a":"Так, у цьому браузері, разом із вашими стилями. Тексти нікуди не надсилаються. Щоб перенести roadmap на інший пристрій або комусь показати, в «Експорті» є посилання й файл.","faq5q":"Чим таймлайн відрізняється від roadmap?","faq5a":"Таймлайн показує, що вже сталося, а roadmap — що заплановано. Вигляд той самий, а стани «Готово» і «Зараз» показують, де ви зараз.","feedback":"Повідомити про проблему або запропонувати ідею","madeBy":"Автор: Web Revizor, у парі з Claude.","export":"Експорт","picture":"Картинка","pictureFailed":"Не вдалося створити картинку.","get5":"Картинку PNG, SVG або PDF для презентації чи документа. Її ширина така, як у перегляді.","duplicate":"Дублювати","more":"Ще","preview":"Перегляд","play":"▶ Показати","motionNote":"Кроки з’являються, коли сторінку прокручують.","motionUnsupported":"Цей браузер не підтримує таку анімацію, тому в ньому все видно одразу.","motionReduced":"У вашій системі вимкнено анімації, тому тут усе видно одразу.","redo":"Повернути","saveFile":"Файл","openFile":"Відкрити файл","open":"Відкрити","openRest":" файл","language":"Мова","ownStyles":"Мої стилі","styleName":"Назва вашого стилю","styleSave":"Зберегти стиль","styleSaved":"Стиль збережено в цьому браузері","styleUpdated":"Стиль із цією назвою оновлено","styleRemove":"Видалити стиль","styleRemoved":"Стиль видалено","styleFailed":"Не вдалося зберегти стиль у цьому браузері.","fileOpened":"Roadmap відкрито з файлу","fileOpenedStyles":"Roadmap відкрито, стилі з файлу додано до ваших","fileOpenedNoStyles":"Roadmap відкрито, але стилі з файлу не вдалося зберегти","fileBroken":"Це не файл roadmap або він пошкоджений.","changedHere":"Змінено тут","allAsDesktop":"Повернути все як на комп’ютері","allAsTablet":"Повернути все як на планшеті","ownRemoved":"Окремі зміни прибрано","icon_bulb":"Ідея","icon_users":"Люди","icon_code":"Код","icon_layers":"Шари","icon_sliders":"Налаштування","icon_calendar":"Календар","icon_shield":"Захист","icon_rocket":"Ракета","icon_trend":"Зростання","icon_star":"Зірка","icon_heart":"Серце","icon_message":"Повідомлення","icon_globe":"Світ","ownIcon":"Власна іконка"},"build":{"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet"],"start":"rose","steps":[{"icon":"search","date":"I квартал","title":"Дослідження","text":"Розмовляємо з клієнтами та вибираємо, що робити насамперед.","state":"done"},{"icon":"edit","date":"II квартал","title":"Дизайн","text":"Прототипи, перевірка з користувачами та готові макети.","state":"done"},{"icon":"users","date":"III квартал","title":"Бета","text":"Відкриваємо доступ першим командам і збираємо відгуки.","state":"now"},{"icon":"rocket","date":"IV квартал","title":"Запуск","text":"Публічний реліз, документація та підтримка.","state":""},{"icon":"trend","date":"Наступний рік","title":"Зростання","text":"Інтеграції, звіти та нові мови.","state":""}]}}</script>
+<script type="application/json" id="page-data">{"texts":{"previewWidth":"Ширина перегляду","desktop":"Комп’ютер","tablet":"Планшет","phone":"Телефон","width":"Ширина","steps":"Кроки","look":"Вигляд","addStep":"+ Додати крок","units":"Одиниці","unitsNote":"Значення можна й вписати: 1.5rem, 24px або просто число. Тонкі лінії завжди в px.","iconToCard":"Від іконки до картки","iconToText":"Від іконки до тексту","finer":"Більше розмірів","paddingSides":"Відступи з боків","borderWidth":"Товщина рамки","shadowY":"Зсув тіні вниз","titleSize":"Розмір назви","dateSize":"Розмір дати","numberSize":"Розмір номера","dateSpace":"Від дати до назви","textSpace":"Від назви до тексту","glyphSize":"Розмір малюнка","iconCorner":"Кути іконок","iconBorder":"Товщина обводки","lineColor":"Колір лінії","ownValue":"Своє значення","asAuto":"Автоматично","sizeWrong":"Впишіть розмір, наприклад 1.5rem або 24px","twTitle":"Тема Tailwind","twNote":"Додайте свій tailwind.config.js, щоб вибирати його кольори й розміри в налаштуваннях. Файл лишається у вашому браузері.","twOpen":"Відкрити tailwind.config.js","twPaste":"Або вставте його текст","twRead":"Додати тему","twColors":"Кольори","twSpacing":"Відступи","twRadius":"Заокруглення","twText":"Розміри тексту","twSkipped":"Не вдалося прочитати","twUse":"У вкладці «Вигляд» натисніть на колір або поле розміру, щоб вибрати зі своєї теми.","twReplace":"Замінити","twRemove":"Прибрати","twBroken":"У цьому конфігу не знайдено кольорів чи розмірів","twAdded":"Тему додано","twNotKept":"Тему додано до закриття сторінки: браузер не може її зберегти","twRemoved":"Тему прибрано","layout":"Розкладка","cards":"Картки","tight":"Шаховий","sides":"По боках","left":"Лінія ліворуч","right":"Лінія праворуч","stacked":"Одна під одною","phoneNote":"«Шаховий» і «По боках» не вміщуються на телефоні.","card":"Картка","cardPadding":"Відступи згори й знизу","cardRadius":"Кути картки","textSize":"Розмір тексту","shadow":"Тінь","cardShared":"Кольори й рамка спільні для всіх пристроїв. Кольори задаються окремо для світлої й темної теми.","cardBg":"Фон","cardText":"Колір тексту","border":"Рамка","borderPlain":"Звичайна","borderGradient":"Градієнт","borderNone":"Немає","borderColor":"Колір рамки","borderFrom":"Від","borderTo":"До","kinds":"Види стилів","kindAll":"Усі","kindDark":"Темні","kindLight":"Світлі","kindMotion":"З рухом","kindOwn":"Мої","ownNone":"Тут будуть стилі, які ви збережете.","groundSpace":"Відступ від краю тла","groundRadius":"Кути тла","shadowKind":"Вид тіні","shadowSoft":"М’яка","shadowHard":"Тверда","stripe":"Смуга","stripeNone":"Немає","stripeNear":"Біля лінії","stripeFar":"Далі від лінії","stripeSize":"Ширина смуги","borderDashed":"Штрихи","textLook":"Текст","font":"Шрифт","fontInherit":"Як на сайті","fontSerif":"Книжковий","fontMono":"Моно","textAlign":"Вирівнювання","textStart":"Від краю","textCenter":"По центру","titleWeight":"Товщина назви","weightBold":"Жирна","weightPlain":"Звичайна","weightBlack":"Важка","titleCase":"Літери назви","caseNone":"Як написано","caseUpper":"Великі","dateLook":"Вигляд дати","datePlain":"Звичайна","datePill":"У плашці","dateItalic":"Курсив","mark":"Виділення","markBorder":"Рамка","markTitle":"Назва","markGlow":"Світіння","iconFill":"Заливка іконок","fillNone":"Немає","fillStarted":"Пройдені","fillAll":"Усі","ground":"Тло","groundNone":"Немає","groundPlain":"Колір","groundGradient":"Градієнт","groundGrid":"Сітка","groundColor":"Колір тла","groundSecond":"Другий колір","palette":"Кольори кроків","paletteOne":"Один","paletteTurns":"По черзі","turns":"Після акценту","turn2":"Другий крок","turn3":"Третій крок","turn4":"Четвертий крок","onLight":"світла","onDark":"темна","line":"Лінія","connection":"Сполучення","flow":"Знизу","side":"Збоку","spine":"Пряма вісь","flowNote":"«Знизу» працює лише з іконками.","branch":"Лінія від іконки до картки","stroke":"Штрих","solid":"Суцільний","dashed":"Штрихи","dotted":"Крапки","thickness":"Товщина","radius":"Радіус","icons":"Іконки","iconShape":"Форма іконок","square":"Квадрат","circle":"Коло","iconAlign":"Положення іконок","alignTop":"Біля заголовка","alignCenter":"По центру картки","alignNote":"У щільному зигзагу з іконками по центру всі картки стають однакової висоти.","numbers":"Номери кроків","numbersOff":"Без номерів","numbersCard":"У картці","numbersIcon":"В іконці","gapSize":"Відстань між кроками","cardSpace":"Додатковий відступ до карток","iconSize":"Розмір іконок","dots":"Крапки на лінії","dotSize":"Розмір крапки","shared":"Спільне для всіх пристроїв","color":"Колір","theme":"Тема roadmap","dark":"Темна","light":"Світла","inherit":"Як на сайті","accent":"Акцент","ownColor":"Свій колір","accentWhere":"Де акцент","allIcons":"Усі іконки","byState":"За станом кроку","motion":"Рух","animate":"Анімація при прокручуванні","motionOff":"Немає","motionSteps":"Поява кроків","motionPath":"Точка на лінії","appearFrom":"Звідки з’являються картки","appearBelow":"Знизу","appearAbove":"Згори","appearSides":"З боків","appearStill":"На місці","stepsScript":"І в старіших браузерах","pathLine":"Лінія заповнюється","pathPoint":"Точка зі світлом","pathIcons":"Іконки світяться","pathIconsStay":"Пройдені іконки теж світяться","pathCards":"Картки світяться","pathCardsStay":"Пройдені картки теж світяться","pathDraw":"Лінія та іконки з’являються","pathAppear":"Картки з’являються","pathSmooth":"Плавний рух","pathNow":"Зупинятися на поточному кроці","tryScroll":"Спробувати з прокручуванням","pathNote":"Точка йде лінією, коли сторінку прокручують. До коду додається невеликий скрипт.","code":"Код","codeFormat":"Формат коду","copy":"Скопіювати","close":"Закрити","drag":"Перетягніть, щоб змінити порядок","title":"Назва","date":"Дата","text":"Опис","link":"Посилання","linkHint":"Почніть з https://, mailto:, tel: або шляху, наприклад /about","className":"Клас","classNote":"Латинські літери, цифри й дефіси; першою має бути літера","icon":"Іконка","ownSymbol":"Свій символ","ownSymbolHint":"Свій символ або емодзі","state":"Стан","planned":"Заплановано","now":"Зараз","done":"Готово","up":"Вище","down":"Нижче","remove":"Видалити","name":"Генератор roadmap і таймлайнів","startOver":"Почати заново","share":"Скопіювати посилання","style":"Стиль","undo":"Скасувати","linkOpened":"Ви відкрили roadmap за посиланням.","linkKeep":"Зберегти собі","linkReplace":"Зберегти замість мого","linkLeave":"Відкрити мій","linkBroken":"Посилання пошкоджене, тому відкрито ваш roadmap.","linkCopied":"Посилання скопійовано. У ньому всі тексти roadmap.","copyFailed":"Не вдалося скопіювати. Виділіть код і натисніть Ctrl+C.","linkFailed":"Не вдалося скопіювати посилання.","linkTooLong":"Roadmap завеликий для посилання. Надішліть його файлом.","tooManySteps":"Roadmap, у якому понад 100 кроків, не відкривається з посилання чи файлу.","stepsLimit":"У roadmap може бути до 100 кроків.","linkKept":"Roadmap збережено","linkReplaced":"Цей roadmap збережено замість вашого","linkLeft":"Відкрито ваш roadmap","linkGrown":"Roadmap став завеликим для посилання. Збережіть його собі або у файл, інакше зміни зникнуть, коли ви закриєте вкладку.","saveFailed":"Браузер не зберігає ваш roadmap. Збережіть його у файл, щоб не втратити.","saveToFile":"Зберегти у файл","savedUnread":"Не вдалося відкрити ваш збережений roadmap. Його дані лишилися в цьому браузері, їх можна зберегти у файл.","tabChanged":"Цей roadmap змінено ще й в іншій вкладці. Який залишити?","tabThis":"Цей","tabOther":"З іншої вкладки","tabKept":"Збережено цей roadmap","tabOpened":"Відкрито roadmap з іншої вкладки","copied":"Скопійовано","styleApplied":"Стиль застосовано","resetDone":"Roadmap повернуто до початкового","stepRemoved":"Крок видалено","untitled":"Без назви","noIcon":"Без іконки","ownSettings":"Є окремі налаштування","desktopText":"Основа для планшета й телефона.","tabletText":"Бере налаштування комп’ютера. Змінене тут діє на планшеті й телефоні.","phoneText":"Бере налаштування планшета. Змінене тут діє лише на телефоні.","asDesktop":"Повернути як на комп’ютері","asTablet":"Повернути як на планшеті","yellow":"Жовтий","pink":"Рожевий","blue":"Блакитний","green":"Зелений","purple":"Фіолетовий","icon_search":"Пошук","icon_edit":"Олівець","icon_flag":"Прапор","icon_link":"Посилання","icon_bolt":"Блискавка","icon_check":"Галочка","preset_rose":"Рожевий","preset_indigo":"Індиго","preset_minimal":"Мінімальний","preset_night":"Ніч","preset_forest":"Ліс","preset_coral":"Корал","preset_violet":"Фіалка","preset_gradient":"Градієнт","preset_business":"Діловий","preset_blueprint":"Креслення","preset_paper":"Папір","preset_soft":"М’який","preset_contrast":"Контраст","preset_beam":"Промінь","preset_neon":"Неон","preset_aurora":"Сяйво","preset_calm":"Спокійний","preset_tide":"Назустріч","preset_thread":"Нитка","metaTitle":"Генератор таймлайнів і roadmap на CSS: код для HTML, React і PHP","metaDescription":"Зберіть адаптивний таймлайн або roadmap у браузері. Скопіюйте чистий HTML і CSS, SCSS, Tailwind, React чи PHP без JavaScript або завантажте PNG, SVG, PDF чи відео.","aboutLead":"Зберіть таймлайн або roadmap, скопіюйте код для сайту чи збережіть картинкою чи відео. Безкоштовно й без реєстрації.","howTitle":"Як користуватися","how1":"Додайте кроки: назву, дату, опис, іконку та стан. Порядок змінюється перетягуванням.","how2":"Виберіть готовий стиль або налаштуйте розкладку, лінію, іконки й кольори.","how3":"Перемкніться на планшет чи телефон і змініть те, що там має виглядати інакше.","how4":"Натисніть «Експорт»: скопіюйте код для сайту або завантажте PNG, SVG, PDF чи відео.","getTitle":"Що ви отримаєте","get1":"Чистий HTML і CSS без JavaScript, навіть коли кроки з’являються при прокручуванні. Невеликий скрипт додається, лише якщо ввімкнути точку, що йде лінією, або появу кроків у старіших браузерах.","get2":"Однакову розмітку для кожного кроку, тож список можна вивести циклом. Для React і PHP цикл уже готовий.","get3":"Розкладку, яка зважає на ширину свого блока, а не всього екрана. Вона працює і у вузькій колонці.","get4":"Кольори, розміри й відступи в одному підписаному блоці CSS, щоб їх було легко змінити потім.","faqTitle":"Питання","faq1q":"Чи можна використовувати код у комерційних проєктах?","faq1a":"Так. Згенерований код ваш, без обмежень і без посилання на цей сайт.","faq2q":"Які браузери підтримуються?","faq2a":"Актуальні версії Chrome, Edge, Firefox і Safari. Код використовує container queries, subgrid і light-dark(), тому в браузерах до середини 2024 року може не працювати.","faq3q":"Чи буде анімація всюди?","faq3a":"Поява кроків потребує браузера, що підтримує анімацію за прокручуванням, або перемикача для старіших браузерів, а точка на лінії працює в усіх актуальних. Де підтримки немає або користувач вимкнув рух, таймлайн просто видно одразу.","faq4q":"Чи зберігається моя робота?","faq4a":"Так, у цьому браузері, разом із вашими стилями. Тексти нікуди не надсилаються. Щоб перенести roadmap на інший пристрій або комусь показати, в «Експорті» є посилання й файл.","faq5q":"Чим таймлайн відрізняється від roadmap?","faq5a":"Таймлайн показує, що вже сталося, а roadmap — що заплановано. Вигляд той самий, а стани «Готово» і «Зараз» показують, де ви зараз.","feedback":"Повідомити про проблему або запропонувати ідею","madeBy":"Автор: Web Revizor, у парі з Claude.","export":"Експорт","picture":"Картинка","video":"Відео","sharePart":"Поділитися","fileFormat":"Формат","pictureNote":"Така сама, як у перегляді: її змінює повзунок угорі сторінки.","savePicture":"Завантажити {type}","savePdf":"Зберегти PDF","pdfNote":"Відкриється вікно друку: виберіть у ньому «Зберегти як PDF».","videoSize":"Розмір","videoWide":"Широке","videoTall":"Вертикальне","videoSquare":"Квадрат","videoLength":"Тривалість, секунд","videoReplay":"Відтворити ще раз","videoMake":"Створити відео","videoMaking":"Відео створюється","videoNone":"Цей браузер не вміє створювати відео. Відкрийте генератор у Chrome, Edge або Safari.","videoFailed":"Не вдалося створити відео.","cancel":"Скасувати","shareLink":"Посилання відкриє копію roadmap у будь-якому браузері.","shareFile":"Файл можна відкрити тут пізніше або на іншому пристрої. У ньому також ваші стилі.","pictureFailed":"Не вдалося створити картинку.","get5":"Картинку PNG, SVG чи PDF для презентації або документа та відео, у якому кроки з’являються один за одним: широке, вертикальне чи квадратне.","duplicate":"Дублювати","more":"Ще","preview":"Перегляд","play":"▶ Показати","motionNote":"Кроки з’являються, коли сторінку прокручують.","motionScript":"До коду додається невеликий скрипт.","motionUnsupported":"Цей браузер не підтримує таку анімацію, тому в ньому все видно одразу.","motionReduced":"У вашій системі вимкнено анімації, тому тут усе видно одразу.","redo":"Повернути","saveFile":"Зберегти файл","openFile":"Відкрити файл","open":"Відкрити","openRest":" файл","language":"Мова","ownStyles":"Мої стилі","styleName":"Назва вашого стилю","styleSave":"Зберегти стиль","styleSaved":"Стиль збережено в цьому браузері","styleUpdated":"Стиль із цією назвою оновлено","styleRemove":"Видалити стиль","styleRemoved":"Стиль видалено","styleFailed":"Не вдалося зберегти стиль у цьому браузері.","fileOpened":"Roadmap відкрито з файлу","fileOpenedStyles":"Roadmap відкрито, стилі з файлу додано до ваших","fileOpenedNoStyles":"Roadmap відкрито, але стилі з файлу не вдалося зберегти","fileBroken":"Це не файл roadmap або він пошкоджений.","changedHere":"Змінено тут","allAsDesktop":"Повернути все як на комп’ютері","allAsTablet":"Повернути все як на планшеті","ownRemoved":"Окремі зміни прибрано","icon_bulb":"Ідея","icon_users":"Люди","icon_code":"Код","icon_layers":"Шари","icon_sliders":"Налаштування","icon_calendar":"Календар","icon_shield":"Захист","icon_rocket":"Ракета","icon_trend":"Зростання","icon_star":"Зірка","icon_heart":"Серце","icon_message":"Повідомлення","icon_globe":"Світ","ownIcon":"Власна іконка"},"build":{"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet","gradient","business","blueprint","paper","soft","contrast","beam","neon","aurora","calm","tide","thread"],"start":"rose","steps":[{"icon":"search","date":"I квартал","title":"Дослідження","text":"Розмовляємо з клієнтами та вибираємо, що робити насамперед.","state":"done"},{"icon":"edit","date":"II квартал","title":"Дизайн","text":"Прототипи, перевірка з користувачами та готові макети.","state":"done"},{"icon":"users","date":"III квартал","title":"Бета","text":"Відкриваємо доступ першим командам і збираємо відгуки.","state":"now"},{"icon":"rocket","date":"IV квартал","title":"Запуск","text":"Публічний реліз, документація та підтримка.","state":""},{"icon":"trend","date":"Наступний рік","title":"Зростання","text":"Інтеграції, звіти та нові мови.","state":""}]}}</script>
 </body>
 </html>

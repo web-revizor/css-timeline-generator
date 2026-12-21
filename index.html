@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSS Timeline &amp; Roadmap Generator: HTML, React and PHP code</title>
-<meta name="description" content="Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.">
+<meta name="description" content="Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG, PDF or a video.">
 <link rel="canonical" href="https://web-revizor.github.io/css-timeline-generator/">
 <link rel="alternate" hreflang="en" href="https://web-revizor.github.io/css-timeline-generator/">
 <link rel="alternate" hreflang="uk" href="https://web-revizor.github.io/css-timeline-generator/uk/">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://web-revizor.github.io/css-timeline-generator/">
 <meta property="og:title" content="CSS Timeline &amp; Roadmap Generator: HTML, React and PHP code">
-<meta property="og:description" content="Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.">
+<meta property="og:description" content="Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG, PDF or a video.">
 <meta property="og:image" content="https://web-revizor.github.io/css-timeline-generator/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Timeline & Roadmap Generator","url":"https://web-revizor.github.io/css-timeline-generator/","description":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Web Revizor","url":"https://www.web-revizor.dev/","sameAs":["https://github.com/web-revizor"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Timeline & Roadmap Generator","url":"https://web-revizor.github.io/css-timeline-generator/","description":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG, PDF or a video.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Web Revizor","url":"https://www.web-revizor.dev/","sameAs":["https://github.com/web-revizor"]}}</script>
 <style>:root{--brand-primary:#ffb0d0;--brand-primary-container:#a8006a;--brand-on-primary-container:#fff;--brand-background:#131316;--brand-lowest:#0e0e11;--brand-surface:#1f1f22;--brand-edge:#353438;--brand-text:#e4e1e6;--brand-dim:#dfbec9;--brand-outline:#584049;--brand-mesh:#3c002b}</style>
 <style id="roadmap-css"></style>
-  <script type="module" blocking="render" crossorigin src="./assets/main-BhKfudDu.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-tYoQ6ClB.css">
+  <script type="module" blocking="render" crossorigin src="./assets/main-pPPrzvnc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-DRGDrtUl.css">
 </head>
 <body>
 <div class="app" id="app">
@@ -45,12 +45,18 @@
         <button type="button" id="tailwind" popovertarget="tw-panel" aria-label="Tailwind theme" title="Tailwind theme"><svg viewBox="0 0 24 24"><path d="M3 9h10a2.6 2.6 0 1 0-2.5-3.3M3 14h14.4a2.6 2.6 0 1 1-2.5 3.3M3 19h6"/></svg><span>Tailwind</span></button>
         <div class="seg language" role="group" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c-5 5.5-5 12.5 0 18 5-5.5 5-12.5 0-18Z"/></svg><span lang="en" aria-current="true" title="English">En<span class="rest">glish</span></span><a href="uk/" hreflang="uk" lang="uk" aria-label="Українська" title="Українська" data-language>Ук<span class="rest">раїнська</span></a></div>
       </div>
-      <button type="button" class="primary" id="open-code" aria-expanded="false" aria-controls="code-panel">Export</button>
+      <button type="button" class="primary" id="open-code" aria-haspopup="dialog">Export</button>
     </div>
+    <div class="bars">
     <div class="unfold" id="link-bar"><div><p>You opened a roadmap from a link.
       <button type="button" id="link-keep"></button>
       <button type="button" id="link-leave">Open mine</button>
     </p></div></div>
+    <div class="unfold" id="notice"><div><p role="status"><span id="notice-text"></span>
+      <button type="button"></button>
+      <button type="button"></button>
+    </p></div></div>
+    </div>
   </header>
 
   <form id="form" autocomplete="off">
@@ -59,6 +65,15 @@
       <label><input type="radio" name="tab" value="look">Look</label>
       <label class="preview-tab"><input type="radio" name="tab" value="preview">Preview</label>
     </div>
+    <div class="sections"><div role="group" aria-label="Look">
+      <label title="Style"><input type="radio" name="section" value="style" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1.2 1.4-2.3-.7-1.3.1-2.7 1.6-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.01M9.5 7.8h.01M14.5 7.8h.01"/></svg><span>Style</span></label>
+      <label title="Layout"><input type="radio" name="section" value="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v6H4zM13 9h7v6h-7zM4 14h7v6H4z"/></svg><span>Layout</span></label>
+      <label title="Card"><input type="radio" name="section" value="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 9h6M7 13h10"/></svg><span>Card</span></label>
+      <label title="Line"><input type="radio" name="section" value="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a4 4 0 0 0 4 4h6a4 4 0 0 1 4 4v5"/></svg><span>Line</span></label>
+      <label title="Icons"><input type="radio" name="section" value="icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Icons</span></label>
+      <label title="Color"><input type="radio" name="section" value="color"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z"/></svg><span>Color</span></label>
+      <label title="Motion"><input type="radio" name="section" value="motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11M11 7l5 5-5 5M20 5v14"/></svg><span>Motion</span></label>
+    </div></div>
 
     <section class="pane" id="pane-steps" aria-label="Steps">
       <ol id="steps"></ol>
@@ -66,187 +81,369 @@
     </section>
 
     <section class="pane" id="pane-look" aria-label="Look">
-      <h2>Styles</h2>
-      <div class="tiles presets" id="presets"></div>
-      <div class="tiles presets" id="own-styles" role="group" aria-label="My styles" hidden></div>
-      <div class="style-form">
-        <input id="style-name" maxlength="40" placeholder="Name of your style" aria-label="Name of your style">
-        <button type="button" id="style-save">Save the style</button>
-      </div>
-
-      <div class="scope">
-        <p><strong id="scope-name"></strong> <span id="scope-text"></span></p>
-        <div class="unfold" id="scope-reset"><div><button type="button" data-reset="all"></button></div></div>
-      </div>
-
-      <fieldset class="units"><legend>Units</legend>
-        <div class="seg">
-          <label><input type="radio" name="unit" value="rem" checked>rem</label>
-          <label><input type="radio" name="unit" value="px">px</label>
+      <div class="look-bar">
+        <div class="scope">
+          <p><strong id="scope-name"></strong> <span id="scope-text"></span></p>
+          <div class="unfold" id="scope-reset"><div><button type="button" data-reset="all"></button></div></div>
         </div>
-      </fieldset>
-      <p class="note">You can type a value too: 1.5rem, 24px or just a number. Thin lines are always in px.</p>
-
-      <h2>Layout</h2>
-      <div data-field="layout">
-        <fieldset class="tiles"><legend>Cards</legend>
-          <label data-pic="tight"><input type="radio" name="layout" value="tight" checked>Zigzag</label>
-          <label data-pic="sides"><input type="radio" name="layout" value="sides">Both sides</label>
-          <label data-pic="left"><input type="radio" name="layout" value="left">Line on the left</label>
-          <label data-pic="right"><input type="radio" name="layout" value="right">Line on the right</label>
-          <label data-pic="cards"><input type="radio" name="layout" value="cards">Stacked</label>
-        </fieldset>
-      </div>
-      <p class="note" id="layout-note">“Zigzag” and “Both sides” do not fit on a phone.</p>
-      <div data-field="gap"><div class="slider"><label for="gap">Space between steps</label><input type="range" id="gap" name="gap" min="0" max="160" step="4" value="24"><input type="text" data-size="gap" value="1.5rem" aria-label="Space between steps" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="card-space"><div class="slider"><label for="card-space">Extra space to the cards</label><input type="range" id="card-space" name="card-space" min="-96" max="96" step="4" value="0"><input type="text" data-size="card-space" value="0rem" aria-label="Extra space to the cards" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="icon-space"><div class="slider"><label for="icon-space">From icon to card</label><input type="range" id="icon-space" name="icon-space" min="0" max="96" step="2" value="0"><input type="text" data-size="icon-space" value="0rem" aria-label="From icon to card" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-
-      <h2>Card</h2>
-      <div data-field="card-padding"><div class="slider"><label for="card-padding">Top and bottom padding</label><input type="range" id="card-padding" name="card-padding" min="0" max="64" step="2" value="18"><input type="text" data-size="card-padding" value="1.125rem" aria-label="Top and bottom padding" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="card-radius"><div class="slider"><label for="card-radius">Card corners</label><input type="range" id="card-radius" name="card-radius" min="0" max="48" step="1" value="12"><input type="text" data-size="card-radius" value="0.75rem" aria-label="Card corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="text-size"><div class="slider"><label for="text-size">Text size</label><input type="range" id="text-size" name="text-size" min="10" max="24" step="1" value="16"><input type="text" data-size="text-size" value="1rem" aria-label="Text size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="shadow"><div class="slider"><label for="shadow">Shadow</label><input type="range" id="shadow" name="shadow" min="0" max="64" step="4" value="0"><input type="text" data-size="shadow" value="0rem" aria-label="Shadow" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <details class="more" id="more-card"><summary>More sizes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div data-field="card-padding-x"><div class="slider"><label for="card-padding-x">Side padding</label><input type="range" id="card-padding-x" name="card-padding-x" min="0" max="96" step="2" value="0"><input type="text" data-size="card-padding-x" value="0rem" aria-label="Side padding" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="border-width"><div class="slider"><label for="border-width">Border thickness</label><input type="range" id="border-width" name="border-width" min="0" max="8" step="1" value="1"><input type="text" data-size="border-width" value="1px" aria-label="Border thickness" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="shadow-y"><div class="slider"><label for="shadow-y">Shadow offset</label><input type="range" id="shadow-y" name="shadow-y" min="0" max="48" step="1" value="0"><input type="text" data-size="shadow-y" value="0rem" aria-label="Shadow offset" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="title-size"><div class="slider"><label for="title-size">Title size</label><input type="range" id="title-size" name="title-size" min="10" max="48" step="1" value="10"><input type="text" data-size="title-size" value="0.625rem" aria-label="Title size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="date-size"><div class="slider"><label for="date-size">Date size</label><input type="range" id="date-size" name="date-size" min="8" max="32" step="1" value="8"><input type="text" data-size="date-size" value="0.5rem" aria-label="Date size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="number-size"><div class="slider"><label for="number-size">Number size</label><input type="range" id="number-size" name="number-size" min="12" max="64" step="2" value="28"><input type="text" data-size="number-size" value="1.75rem" aria-label="Number size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="date-space"><div class="slider"><label for="date-space">From date to title</label><input type="range" id="date-space" name="date-space" min="0" max="48" step="1" value="4"><input type="text" data-size="date-space" value="0.25rem" aria-label="From date to title" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="text-space"><div class="slider"><label for="text-space">From title to text</label><input type="range" id="text-space" name="text-space" min="0" max="48" step="1" value="4"><input type="text" data-size="text-space" value="0.25rem" aria-label="From title to text" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      </details>
-      <p class="note card-note">The colors and the border are shared by all devices. Colors are set for the light and the dark theme.</p>
-      <div class="pair" role="group" aria-label="Background"><span>Background</span><label><input type="color" name="bg-light" value="#ffffff">light</label><label><input type="color" name="bg-dark" value="#1c1c1c">dark</label></div>
-      <div class="pair" role="group" aria-label="Text color"><span>Text color</span><label><input type="color" name="text-light" value="#171717">light</label><label><input type="color" name="text-dark" value="#f5f5f5">dark</label></div>
-      <fieldset class="border"><legend>Border</legend>
-        <div class="seg">
-          <label><input type="radio" name="border" value="plain" checked>Plain</label>
-          <label><input type="radio" name="border" value="gradient">Gradient</label>
-          <label><input type="radio" name="border" value="none">None</label>
-        </div>
-      </fieldset>
-      <div class="unfold" data-border="plain"><div><div class="pair" role="group" aria-label="Border color"><span>Border color</span><label><input type="color" name="edge-light" value="#e0e0e0">light</label><label><input type="color" name="edge-dark" value="#303030">dark</label></div></div></div>
-      <div class="unfold" data-border="gradient"><div><div class="pair" role="group" aria-label="From"><span>From</span><label><input type="color" name="from-light" value="#db2777">light</label><label><input type="color" name="from-dark" value="#ffb0d0">dark</label></div><div class="pair" role="group" aria-label="To"><span>To</span><label><input type="color" name="to-light" value="#7c3aed">light</label><label><input type="color" name="to-dark" value="#8b7cf6">dark</label></div></div></div>
-
-      <h2>Line</h2>
-      <div data-field="line">
-        <fieldset class="tiles"><legend>Connection</legend>
-          <label data-pic="flow"><input type="radio" name="line" value="flow" checked>From below</label>
-          <label data-pic="side"><input type="radio" name="line" value="side">From the side</label>
-          <label data-pic="spine"><input type="radio" name="line" value="spine">Straight</label>
-        </fieldset>
-      </div>
-      <p class="note" id="flow-note">“From below” needs icons.</p>
-      <div data-field="branch"><label class="switch">Line from the icon to the card<input type="checkbox" role="switch" name="branch" checked></label></div>
-      <div data-field="stroke">
-        <fieldset><legend>Stroke</legend>
+        <fieldset class="units" title="You can type a value too: 1.5rem, 24px or just a number. Thin lines are always in px."><legend>Units</legend>
           <div class="seg">
-            <label><input type="radio" name="stroke" value="solid" checked>Solid</label>
-            <label><input type="radio" name="stroke" value="dashed">Dashed</label>
-            <label><input type="radio" name="stroke" value="dotted">Dotted</label>
+            <label><input type="radio" name="unit" value="rem" checked>rem</label>
+            <label><input type="radio" name="unit" value="px">px</label>
           </div>
         </fieldset>
       </div>
-      <div data-field="thickness"><div class="slider"><label for="thickness">Thickness</label><input type="range" id="thickness" name="thickness" min="1" max="8" step="1" value="1"><input type="text" data-size="thickness" value="1px" aria-label="Thickness" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="radius"><div class="slider"><label for="radius">Corners</label><input type="range" id="radius" name="radius" min="0" max="64" step="1" value="14"><input type="text" data-size="radius" value="0.875rem" aria-label="Corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
 
-      <h2>Icons and dots</h2>
-      <div data-field="show-icon"><label class="switch">Icons<input type="checkbox" role="switch" name="show-icon" checked></label></div>
-      <div data-field="icon-size"><div class="slider"><label for="icon-size">Icon size</label><input type="range" id="icon-size" name="icon-size" min="24" max="96" step="4" value="40"><input type="text" data-size="icon-size" value="2.5rem" aria-label="Icon size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <div data-field="shape">
-        <fieldset><legend>Icon shape</legend>
+      <div data-section="style" role="group" aria-label="Style">
+        <div class="seg kinds" role="group" aria-label="Kinds of styles">
+          <label><input type="radio" name="kind" value="all" checked>All</label>
+          <label><input type="radio" name="kind" value="dark">Dark</label>
+          <label><input type="radio" name="kind" value="light">Light</label>
+          <label><input type="radio" name="kind" value="motion">Animated</label>
+          <label><input type="radio" name="kind" value="own">Mine</label>
+        </div>
+        <div class="tiles presets" id="presets"></div>
+        <div class="tiles presets" id="own-styles" role="group" aria-label="My styles" hidden></div>
+        <p class="note" id="own-note">Styles you save will be here.</p>
+        <div class="style-form">
+          <input id="style-name" maxlength="40" placeholder="Name of your style" aria-label="Name of your style">
+          <button type="button" id="style-save">Save the style</button>
+        </div>
+      </div>
+
+      <div data-section="layout" role="group" aria-label="Layout">
+        <div data-field="layout">
+          <fieldset class="tiles"><legend>Cards</legend>
+            <label data-pic="tight"><input type="radio" name="layout" value="tight" checked>Zigzag</label>
+            <label data-pic="sides"><input type="radio" name="layout" value="sides">Both sides</label>
+            <label data-pic="left"><input type="radio" name="layout" value="left">Line on the left</label>
+            <label data-pic="right"><input type="radio" name="layout" value="right">Line on the right</label>
+            <label data-pic="cards"><input type="radio" name="layout" value="cards">Stacked</label>
+          </fieldset>
+        </div>
+        <p class="note" id="layout-note">“Zigzag” and “Both sides” do not fit on a phone.</p>
+        <div data-field="gap"><div class="slider"><label for="gap">Space between steps</label><input type="range" id="gap" name="gap" min="0" max="160" step="4" value="24"><input type="text" data-size="gap" value="1.5rem" aria-label="Space between steps" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="card-space"><div class="slider"><label for="card-space">Extra space to the cards</label><input type="range" id="card-space" name="card-space" min="-96" max="96" step="4" value="0"><input type="text" data-size="card-space" value="0rem" aria-label="Extra space to the cards" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="icon-space"><div class="slider"><label for="icon-space">From icon to card</label><input type="range" id="icon-space" name="icon-space" min="0" max="96" step="2" value="0"><input type="text" data-size="icon-space" value="0rem" aria-label="From icon to card" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="ground-space"><div class="slider"><label for="ground-space">Background padding</label><input type="range" id="ground-space" name="ground-space" min="0" max="96" step="4" value="24"><input type="text" data-size="ground-space" value="1.5rem" aria-label="Background padding" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="ground-radius"><div class="slider"><label for="ground-radius">Background corners</label><input type="range" id="ground-radius" name="ground-radius" min="0" max="48" step="1" value="16"><input type="text" data-size="ground-radius" value="1rem" aria-label="Background corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+      </div>
+
+      <div data-section="card" role="group" aria-label="Card">
+        <div data-field="card-padding"><div class="slider"><label for="card-padding">Top and bottom padding</label><input type="range" id="card-padding" name="card-padding" min="0" max="64" step="2" value="18"><input type="text" data-size="card-padding" value="1.125rem" aria-label="Top and bottom padding" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="card-radius"><div class="slider"><label for="card-radius">Card corners</label><input type="range" id="card-radius" name="card-radius" min="0" max="48" step="1" value="12"><input type="text" data-size="card-radius" value="0.75rem" aria-label="Card corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="text-size"><div class="slider"><label for="text-size">Text size</label><input type="range" id="text-size" name="text-size" min="10" max="24" step="1" value="16"><input type="text" data-size="text-size" value="1rem" aria-label="Text size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="shadow"><div class="slider"><label for="shadow">Shadow</label><input type="range" id="shadow" name="shadow" min="0" max="64" step="4" value="0"><input type="text" data-size="shadow" value="0rem" aria-label="Shadow" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div class="unfold" data-when="shadow"><div>
+          <fieldset class="row"><legend>Shadow type</legend>
+            <div class="seg">
+              <label><input type="radio" name="shadow-kind" value="soft" checked>Soft</label>
+              <label><input type="radio" name="shadow-kind" value="hard">Hard</label>
+            </div>
+          </fieldset>
+        </div></div>
+        <details class="more" id="more-card"><summary>More sizes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div data-field="card-padding-x"><div class="slider"><label for="card-padding-x">Side padding</label><input type="range" id="card-padding-x" name="card-padding-x" min="0" max="96" step="2" value="0"><input type="text" data-size="card-padding-x" value="0rem" aria-label="Side padding" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="border-width"><div class="slider"><label for="border-width">Border thickness</label><input type="range" id="border-width" name="border-width" min="0" max="8" step="1" value="1"><input type="text" data-size="border-width" value="1px" aria-label="Border thickness" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="stripe-size"><div class="slider"><label for="stripe-size">Stripe width</label><input type="range" id="stripe-size" name="stripe-size" min="2" max="24" step="1" value="6"><input type="text" data-size="stripe-size" value="6px" aria-label="Stripe width" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="shadow-y"><div class="slider"><label for="shadow-y">Shadow offset</label><input type="range" id="shadow-y" name="shadow-y" min="0" max="48" step="1" value="0"><input type="text" data-size="shadow-y" value="0rem" aria-label="Shadow offset" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="title-size"><div class="slider"><label for="title-size">Title size</label><input type="range" id="title-size" name="title-size" min="10" max="48" step="1" value="10"><input type="text" data-size="title-size" value="0.625rem" aria-label="Title size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="date-size"><div class="slider"><label for="date-size">Date size</label><input type="range" id="date-size" name="date-size" min="8" max="32" step="1" value="8"><input type="text" data-size="date-size" value="0.5rem" aria-label="Date size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="number-size"><div class="slider"><label for="number-size">Number size</label><input type="range" id="number-size" name="number-size" min="12" max="64" step="2" value="28"><input type="text" data-size="number-size" value="1.75rem" aria-label="Number size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="date-space"><div class="slider"><label for="date-space">From date to title</label><input type="range" id="date-space" name="date-space" min="0" max="48" step="1" value="4"><input type="text" data-size="date-space" value="0.25rem" aria-label="From date to title" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="text-space"><div class="slider"><label for="text-space">From title to text</label><input type="range" id="text-space" name="text-space" min="0" max="48" step="1" value="4"><input type="text" data-size="text-space" value="0.25rem" aria-label="From title to text" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        </details>
+        <p class="note card-note">The colors and the border are shared by all devices. Colors are set for the light and the dark theme.</p>
+        <div class="pair" role="group" aria-label="Background"><span>Background</span><label><input type="color" name="bg-light" value="#ffffff">light</label><label><input type="color" name="bg-dark" value="#1c1c1c">dark</label></div>
+        <div class="pair" role="group" aria-label="Text color"><span>Text color</span><label><input type="color" name="text-light" value="#171717">light</label><label><input type="color" name="text-dark" value="#f5f5f5">dark</label></div>
+        <fieldset><legend>Border</legend>
           <div class="seg">
-            <label><input type="radio" name="shape" value=".75rem" checked>Square</label>
-            <label><input type="radio" name="shape" value="50%">Circle</label>
+            <label><input type="radio" name="border" value="plain" checked>Plain</label>
+            <label><input type="radio" name="border" value="dashed">Dashed</label>
+            <label><input type="radio" name="border" value="gradient">Gradient</label>
+            <label><input type="radio" name="border" value="none">None</label>
+          </div>
+        </fieldset>
+        <div class="unfold" data-border="plain dashed"><div><div class="pair" role="group" aria-label="Border color"><span>Border color</span><label><input type="color" name="edge-light" value="#e0e0e0">light</label><label><input type="color" name="edge-dark" value="#303030">dark</label></div></div></div>
+        <div class="unfold" data-border="gradient"><div><div class="pair" role="group" aria-label="From"><span>From</span><label><input type="color" name="from-light" value="#db2777">light</label><label><input type="color" name="from-dark" value="#ffb0d0">dark</label></div><div class="pair" role="group" aria-label="To"><span>To</span><label><input type="color" name="to-light" value="#7c3aed">light</label><label><input type="color" name="to-dark" value="#8b7cf6">dark</label></div></div></div>
+        <fieldset class="row"><legend>Stripe</legend>
+          <div class="seg">
+            <label><input type="radio" name="stripe" value="none" checked>None</label>
+            <label><input type="radio" name="stripe" value="near">By the line</label>
+            <label><input type="radio" name="stripe" value="far">Far side</label>
+          </div>
+        </fieldset>
+        <details class="more" id="more-text"><summary>Text<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p class="shared">Shared by all devices</p>
+          <fieldset class="row"><legend>Font</legend>
+            <div class="seg">
+              <label><input type="radio" name="font" value="inherit" checked>Same as site</label>
+              <label><input type="radio" name="font" value="serif">Serif</label>
+              <label><input type="radio" name="font" value="mono">Mono</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Alignment</legend>
+            <div class="seg">
+              <label><input type="radio" name="text-align" value="start" checked>Edge</label>
+              <label><input type="radio" name="text-align" value="center">Center</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Title weight</legend>
+            <div class="seg">
+              <label><input type="radio" name="title-weight" value="700" checked>Bold</label>
+              <label><input type="radio" name="title-weight" value="400">Regular</label>
+              <label><input type="radio" name="title-weight" value="900">Black</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Title letters</legend>
+            <div class="seg">
+              <label><input type="radio" name="title-case" value="none" checked>As typed</label>
+              <label><input type="radio" name="title-case" value="upper">Capitals</label>
+            </div>
+          </fieldset>
+          <fieldset class="row"><legend>Date style</legend>
+            <div class="seg">
+              <label><input type="radio" name="date" value="plain" checked>Plain</label>
+              <label><input type="radio" name="date" value="pill">Badge</label>
+              <label><input type="radio" name="date" value="italic">Italic</label>
+            </div>
+          </fieldset>
+        </details>
+      </div>
+
+      <div data-section="line" role="group" aria-label="Line">
+        <div data-field="line">
+          <fieldset class="tiles"><legend>Connection</legend>
+            <label data-pic="flow"><input type="radio" name="line" value="flow" checked>From below</label>
+            <label data-pic="side"><input type="radio" name="line" value="side">From the side</label>
+            <label data-pic="spine"><input type="radio" name="line" value="spine">Straight</label>
+          </fieldset>
+        </div>
+        <p class="note" id="flow-note">“From below” needs icons.</p>
+        <div data-field="branch"><label class="switch">Line from the icon to the card<input type="checkbox" role="switch" name="branch" checked></label></div>
+        <div data-field="stroke">
+          <fieldset class="row"><legend>Stroke</legend>
+            <div class="seg">
+              <label><input type="radio" name="stroke" value="solid" checked>Solid</label>
+              <label><input type="radio" name="stroke" value="dashed">Dashed</label>
+              <label><input type="radio" name="stroke" value="dotted">Dotted</label>
+            </div>
+          </fieldset>
+        </div>
+        <div data-field="thickness"><div class="slider"><label for="thickness">Thickness</label><input type="range" id="thickness" name="thickness" min="1" max="8" step="1" value="1"><input type="text" data-size="thickness" value="1px" aria-label="Thickness" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="radius"><div class="slider"><label for="radius">Corners</label><input type="range" id="radius" name="radius" min="0" max="64" step="1" value="14"><input type="text" data-size="radius" value="0.875rem" aria-label="Corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+      </div>
+
+      <div data-section="icons" role="group" aria-label="Icons">
+        <div data-field="show-icon"><label class="switch">Icons<input type="checkbox" role="switch" name="show-icon" checked></label></div>
+        <div data-field="icon-size"><div class="slider"><label for="icon-size">Icon size</label><input type="range" id="icon-size" name="icon-size" min="24" max="96" step="4" value="40"><input type="text" data-size="icon-size" value="2.5rem" aria-label="Icon size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <div data-field="shape">
+          <fieldset class="row"><legend>Icon shape</legend>
+            <div class="seg">
+              <label><input type="radio" name="shape" value=".75rem" checked>Square</label>
+              <label><input type="radio" name="shape" value="50%">Circle</label>
+            </div>
+          </fieldset>
+        </div>
+        <div data-field="align">
+          <fieldset class="row"><legend>Icon position</legend>
+            <div class="seg">
+              <label><input type="radio" name="align" value="top" checked>By the title</label>
+              <label><input type="radio" name="align" value="center">Card centre</label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="note" id="align-note">In the tight zigzag, centred icons give all cards the same height.</p>
+        <div data-field="show-dot"><label class="switch">Dots on the line<input type="checkbox" role="switch" name="show-dot" checked></label></div>
+        <div data-field="dot-size"><div class="slider"><label for="dot-size">Dot size</label><input type="range" id="dot-size" name="dot-size" min="4" max="24" step="1" value="5"><input type="text" data-size="dot-size" value="0.3125rem" aria-label="Dot size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        <details class="more" id="more-icons"><summary>More sizes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div data-field="glyph-size"><div class="slider"><label for="glyph-size">Drawing size</label><input type="range" id="glyph-size" name="glyph-size" min="8" max="72" step="1" value="8"><input type="text" data-size="glyph-size" value="0.5rem" aria-label="Drawing size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="icon-corner"><div class="slider"><label for="icon-corner">Icon corners</label><input type="range" id="icon-corner" name="icon-corner" min="0" max="48" step="1" value="12"><input type="text" data-size="icon-corner" value="0.75rem" aria-label="Icon corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+          <div data-field="icon-border"><div class="slider"><label for="icon-border">Outline thickness</label><input type="range" id="icon-border" name="icon-border" min="0" max="8" step="0.5" value="1.5"><input type="text" data-size="icon-border" value="1.5px" aria-label="Outline thickness" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+        </details>
+
+        <p class="shared">Shared by all devices</p>
+        <fieldset class="row"><legend>Step numbers</legend>
+          <div class="seg">
+            <label><input type="radio" name="numbers" value="" checked>None</label>
+            <label><input type="radio" name="numbers" value="card">On the card</label>
+            <label><input type="radio" name="numbers" value="icon">In the icon</label>
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Icon fill</legend>
+          <div class="seg">
+            <label><input type="radio" name="icon-fill" value="none" checked>None</label>
+            <label><input type="radio" name="icon-fill" value="started">Reached</label>
+            <label><input type="radio" name="icon-fill" value="all">All</label>
           </div>
         </fieldset>
       </div>
-      <div data-field="align">
-        <fieldset><legend>Icon position</legend>
+
+      <div data-section="color" role="group" aria-label="Color">
+        <p class="shared">Shared by all devices</p>
+        <fieldset class="row"><legend>Roadmap theme</legend>
           <div class="seg">
-            <label><input type="radio" name="align" value="top" checked>By the title</label>
-            <label><input type="radio" name="align" value="center">Card centre</label>
+            <label><input type="radio" name="theme" value="dark" checked>Dark</label>
+            <label><input type="radio" name="theme" value="light">Light</label>
+            <label><input type="radio" name="theme" value="inherit">Same as the site</label>
           </div>
         </fieldset>
+        <fieldset class="row"><legend>Background</legend>
+          <div class="seg">
+            <label><input type="radio" name="ground" value="none" checked>None</label>
+            <label><input type="radio" name="ground" value="plain">Color</label>
+            <label><input type="radio" name="ground" value="gradient">Gradient</label>
+            <label><input type="radio" name="ground" value="grid">Grid</label>
+          </div>
+        </fieldset>
+        <div class="unfold" data-when="ground"><div><div class="pair" role="group" aria-label="Background color"><span>Background color</span><label><input type="color" name="ground-light" value="#eef2ff">light</label><label><input type="color" name="ground-dark" value="#18182b">dark</label></div></div></div>
+        <div class="unfold" data-when="ground2"><div><div class="pair" role="group" aria-label="Second color"><span>Second color</span><label><input type="color" name="ground2-light" value="#dbe4ff">light</label><label><input type="color" name="ground2-dark" value="#2e2450">dark</label></div></div></div>
+        <div class="pair" role="group" aria-label="Line color"><span>Line color</span><label><input type="color" name="line-light" value="#b8b8b8">light</label><label><input type="color" name="line-dark" value="#707070">dark</label></div>
+        <fieldset><legend>Accent</legend>
+          <div class="swatches" id="swatches">
+            <input type="color" id="accent" name="accent" value="#f2c14e" aria-label="Your color">
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Accent on</legend>
+          <div class="seg">
+            <label><input type="radio" name="accented" value="icons" checked>All icons</label>
+            <label><input type="radio" name="accented" value="">By step status</label>
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Highlight</legend>
+          <div class="seg">
+            <label><input type="radio" name="mark" value="border" checked>Border</label>
+            <label><input type="radio" name="mark" value="title">Title</label>
+            <label><input type="radio" name="mark" value="glow">Glow</label>
+          </div>
+        </fieldset>
+        <fieldset class="row"><legend>Step colors</legend>
+          <div class="seg">
+            <label><input type="radio" name="palette" value="one" checked>One</label>
+            <label><input type="radio" name="palette" value="turns">In turn</label>
+          </div>
+        </fieldset>
+        <div class="unfold" data-when="turns"><div><div class="turns" role="group" aria-label="After the accent"><span>After the accent</span><input type="color" name="turn-2" value="#60a5fa" aria-label="Second step" title="Second step"><input type="color" name="turn-3" value="#c084fc" aria-label="Third step" title="Third step"><input type="color" name="turn-4" value="#f472b6" aria-label="Fourth step" title="Fourth step"></div></div></div>
       </div>
-      <p class="note" id="align-note">In the tight zigzag, centred icons give all cards the same height.</p>
-      <div data-field="show-dot"><label class="switch">Dots on the line<input type="checkbox" role="switch" name="show-dot" checked></label></div>
-      <div data-field="dot-size"><div class="slider"><label for="dot-size">Dot size</label><input type="range" id="dot-size" name="dot-size" min="4" max="24" step="1" value="5"><input type="text" data-size="dot-size" value="0.3125rem" aria-label="Dot size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      <details class="more" id="more-icons"><summary>More sizes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <div data-field="glyph-size"><div class="slider"><label for="glyph-size">Drawing size</label><input type="range" id="glyph-size" name="glyph-size" min="8" max="72" step="1" value="8"><input type="text" data-size="glyph-size" value="0.5rem" aria-label="Drawing size" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="icon-corner"><div class="slider"><label for="icon-corner">Icon corners</label><input type="range" id="icon-corner" name="icon-corner" min="0" max="48" step="1" value="12"><input type="text" data-size="icon-corner" value="0.75rem" aria-label="Icon corners" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-        <div data-field="icon-border"><div class="slider"><label for="icon-border">Outline thickness</label><input type="range" id="icon-border" name="icon-border" min="0" max="8" step="0.5" value="1.5"><input type="text" data-size="icon-border" value="1.5px" aria-label="Outline thickness" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
-      </details>
 
-      <p class="shared">Shared by all devices</p>
-      <fieldset><legend>Step numbers</legend>
-        <div class="seg">
-          <label><input type="radio" name="numbers" value="" checked>None</label>
-          <label><input type="radio" name="numbers" value="card">On the card</label>
-          <label><input type="radio" name="numbers" value="icon">In the icon</label>
-        </div>
-      </fieldset>
-      <h2>Color</h2>
-      <fieldset><legend>Roadmap theme</legend>
-        <div class="seg">
-          <label><input type="radio" name="theme" value="dark" checked>Dark</label>
-          <label><input type="radio" name="theme" value="light">Light</label>
-          <label><input type="radio" name="theme" value="inherit">Same as the site</label>
-        </div>
-      </fieldset>
-      <div class="pair" role="group" aria-label="Line color"><span>Line color</span><label><input type="color" name="line-light" value="#b8b8b8">light</label><label><input type="color" name="line-dark" value="#707070">dark</label></div>
-      <fieldset><legend>Accent</legend>
-        <div class="swatches" id="swatches">
-          <input type="color" id="accent" name="accent" value="#f2c14e" aria-label="Your color">
-        </div>
-      </fieldset>
-      <fieldset><legend>Accent on</legend>
-        <div class="seg">
-          <label><input type="radio" name="accented" value="icons" checked>All icons</label>
-          <label><input type="radio" name="accented" value="">By step status</label>
-        </div>
-      </fieldset>
-
-      <h2>Motion</h2>
-      <label class="switch">Animate on scroll<input type="checkbox" role="switch" name="animate"></label>
-      <div class="unfold" id="motion"><div>
-        <p class="note" id="motion-note"></p>
-        <button type="button" id="play">▶ Play</button>
-      </div></div>
+      <div data-section="motion" role="group" aria-label="Motion">
+        <p class="shared">Shared by all devices</p>
+        <fieldset><legend>Animate on scroll</legend>
+          <div class="seg">
+            <label><input type="radio" name="motion" value="" checked>None</label>
+            <label><input type="radio" name="motion" value="steps">Steps appear</label>
+            <label><input type="radio" name="motion" value="path">Point on the line</label>
+          </div>
+        </fieldset>
+        <div class="unfold" id="motion-steps"><div>
+          <label class="switch">In older browsers too<input type="checkbox" role="switch" name="steps-script"></label>
+        </div></div>
+        <div class="unfold" id="motion-path"><div>
+          <label class="switch">The line fills up<input type="checkbox" role="switch" name="path-line" checked></label>
+          <label class="switch">Point with light<input type="checkbox" role="switch" name="path-point" checked></label>
+          <label class="switch">Icons light up<input type="checkbox" role="switch" name="path-icons" checked></label>
+          <div class="unfold sub" id="icons-stay"><div><label class="switch">Passed icons stay lit<input type="checkbox" role="switch" name="path-icons-stay"></label></div></div>
+          <label class="switch">Cards light up<input type="checkbox" role="switch" name="path-cards" checked></label>
+          <div class="unfold sub" id="cards-stay"><div><label class="switch">Passed cards stay lit<input type="checkbox" role="switch" name="path-cards-stay"></label></div></div>
+          <label class="switch">Line and icons appear<input type="checkbox" role="switch" name="path-draw" checked></label>
+          <label class="switch">Cards appear<input type="checkbox" role="switch" name="path-appear" checked></label>
+          <label class="switch">Smooth movement<input type="checkbox" role="switch" name="path-smooth" checked></label>
+          <label class="switch">Stop at the current step<input type="checkbox" role="switch" name="path-now"></label>
+        </div></div>
+        <div class="unfold" id="appear-from"><div>
+          <fieldset><legend>Cards appear from</legend>
+            <div class="seg">
+              <label><input type="radio" name="appear" value="below" checked>Below</label>
+              <label><input type="radio" name="appear" value="above">Above</label>
+              <label><input type="radio" name="appear" value="sides">Sides</label>
+              <label><input type="radio" name="appear" value="still">In place</label>
+            </div>
+          </fieldset>
+        </div></div>
+        <div class="unfold" id="motion"><div>
+          <p class="note" id="motion-note"></p>
+          <div class="motion-buttons"><button type="button" id="play">▶ Play</button><button type="button" id="try">Try with scrolling</button></div>
+        </div></div>
+      </div>
     </section>
   </form>
 
   <main class="stage" id="stage"><div id="preview"></div></main>
 
-  <section class="code" id="code-panel" aria-label="Code" inert>
-    <div class="code-head">
-      <div class="seg" id="formats" role="group" aria-label="Code format">
-        <label><input type="radio" name="format" value="html" autocomplete="off" checked>HTML + CSS</label>
-        <label><input type="radio" name="format" value="react" autocomplete="off">React</label>
-        <label><input type="radio" name="format" value="php" autocomplete="off">PHP</label>
-        <label><input type="radio" name="format" value="css" autocomplete="off">CSS</label>
-        <label><input type="radio" name="format" value="scss" autocomplete="off">SCSS</label>
-        <label><input type="radio" name="format" value="tailwind" autocomplete="off">Tailwind</label>
+  <dialog class="export" id="export" aria-label="Export">
+    <div class="export-head">
+      <div class="seg" id="export-parts" role="group" aria-label="Export">
+        <label><input type="radio" name="export" value="code" autocomplete="off" checked>Code</label>
+        <label><input type="radio" name="export" value="picture" autocomplete="off">Picture</label>
+        <label><input type="radio" name="export" value="video" autocomplete="off">Video</label>
+        <label><input type="radio" name="export" value="share" autocomplete="off">Share</label>
       </div>
-      <label class="class-name">Class <input name="className" form="form" maxlength="40" pattern="[A-Za-z][A-Za-z0-9_\-]*" placeholder="roadmap" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="class-note"><span class="note" id="class-note">Latin letters, digits and hyphens; a letter comes first</span></label>
-      <button type="button" class="primary" id="copy">Copy</button>
-      <div class="pictures" id="pictures" role="group" aria-labelledby="pictures-label">
-        <span id="pictures-label">Picture <output id="picture-width"></output></span>
-        <button type="button" data-picture="png">PNG</button>
-        <button type="button" data-picture="svg">SVG</button>
-        <button type="button" data-picture="pdf">PDF</button>
-      </div>
-      <div class="pictures" role="group" aria-labelledby="files-label">
-        <span id="files-label">Roadmap</span>
-        <button type="button" id="share">Link</button>
-        <button type="button" id="save-file">File</button>
-      </div>
-      <button type="button" id="close-code">Close</button>
+      <button type="button" class="square" id="close-code" aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <textarea id="code" readonly spellcheck="false" aria-label="Code"></textarea>
-  </section>
+    <div class="export-part code" data-export="code">
+      <div class="code-head">
+        <div class="seg" id="formats" role="group" aria-label="Code format">
+          <label><input type="radio" name="format" value="html" autocomplete="off" checked>HTML + CSS</label>
+          <label><input type="radio" name="format" value="react" autocomplete="off">React</label>
+          <label><input type="radio" name="format" value="php" autocomplete="off">PHP</label>
+          <label><input type="radio" name="format" value="css" autocomplete="off">CSS</label>
+          <label><input type="radio" name="format" value="scss" autocomplete="off">SCSS</label>
+          <label><input type="radio" name="format" value="tailwind" autocomplete="off">Tailwind</label>
+          <label id="format-js" hidden><input type="radio" name="format" value="js" autocomplete="off">JS</label>
+        </div>
+        <label class="class-name">Class <input name="className" form="form" maxlength="40" pattern="[A-Za-z][A-Za-z0-9_\-]*" placeholder="roadmap" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="class-note"><span class="note" id="class-note">Latin letters, digits and hyphens; a letter comes first</span></label>
+        <button type="button" class="primary" id="copy">Copy</button>
+      </div>
+      <textarea id="code" readonly spellcheck="false" aria-label="Code"></textarea>
+    </div>
+    <div class="export-part look-at" data-export="picture" hidden>
+      <div class="view"><img id="picture-view" alt="Picture"></div>
+      <div class="choice">
+        <span id="picture-label">Format</span>
+        <div class="seg" id="picture-formats" role="group" aria-labelledby="picture-label">
+          <label><input type="radio" name="picture" value="png" autocomplete="off" checked>PNG</label>
+          <label><input type="radio" name="picture" value="svg" autocomplete="off">SVG</label>
+          <label><input type="radio" name="picture" value="pdf" autocomplete="off">PDF</label>
+        </div>
+        <p>Width <output id="picture-width"></output></p>
+        <p class="note">The same as in the preview: the slider at the top of the page changes it.</p>
+        <button type="button" class="primary" id="save-picture"></button>
+        <div class="unfold" id="pdf-note"><div><p class="note">The print window will open: choose “Save as PDF” there.</p></div></div>
+      </div>
+    </div>
+    <div class="export-part look-at" data-export="video" hidden>
+      <div class="view"><canvas id="video-view" role="img" aria-label="Video"></canvas></div>
+      <div class="choice">
+        <div class="choice" id="video-choice">
+          <span id="video-size-label">Size</span>
+          <div class="seg" role="group" aria-labelledby="video-size-label">
+            <label><input type="radio" name="video-size" value="wide" autocomplete="off" checked>Wide</label>
+            <label><input type="radio" name="video-size" value="tall" autocomplete="off">Vertical</label>
+            <label><input type="radio" name="video-size" value="square" autocomplete="off">Square</label>
+          </div>
+          <span id="video-length-label">Length, seconds</span>
+          <div class="seg" role="group" aria-labelledby="video-length-label">
+            <label><input type="radio" name="video-length" value="5" autocomplete="off">5</label>
+            <label><input type="radio" name="video-length" value="8" autocomplete="off" checked>8</label>
+            <label><input type="radio" name="video-length" value="12" autocomplete="off">12</label>
+            <label><input type="radio" name="video-length" value="20" autocomplete="off">20</label>
+          </div>
+          <button type="button" id="play-video">Play again</button>
+          <button type="button" class="primary" id="make-video">Make the video</button>
+        </div>
+        <div class="unfold" id="video-making"><div><div class="making">
+          <progress id="video-progress" max="1" value="0" aria-label="Making the video"></progress>
+          <p>Making the video <output id="video-part"></output></p>
+          <button type="button" id="stop-video">Cancel</button>
+        </div></div></div>
+        <div class="unfold" id="video-none"><div><p class="note">This browser cannot make videos. Open the generator in Chrome, Edge or Safari.</p></div></div>
+      </div>
+    </div>
+    <div class="export-part share" data-export="share" hidden>
+      <div id="share-link"><p>The link opens a copy of the roadmap in any browser.</p><button type="button" class="primary" id="share">Copy the link</button></div>
+      <div><p>The file can be opened here later or on another device. Your own styles are in it too.</p><button type="button" id="save-file">Save the file</button></div>
+    </div>
+  </dialog>
 
   <input type="file" id="file" accept=".json,application/json" hidden>
   <div class="tw-panel" id="tw-panel" popover role="dialog" aria-labelledby="tw-title">
@@ -299,23 +496,23 @@
   </li>
 </template>
 <article class="about">
-  <p class="lead">Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.</p>
+  <p class="lead">Build a timeline or a roadmap, copy the code for your website or save it as a picture or a video. Free, no sign-up.</p>
 
   <h2>How to use it</h2>
   <ol>
     <li>Add the steps: title, date, description, icon and status. Drag them to change the order.</li>
     <li>Pick a style, or set the layout, the line, the icons and the colors yourself.</li>
     <li>Switch to the tablet or the phone and change what should look different there.</li>
-    <li>Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.</li>
+    <li>Press “Export”: copy the code for your site, or download a PNG, SVG, PDF or a video.</li>
   </ol>
 
   <h2>What you get</h2>
   <ul>
-    <li>Plain HTML and CSS with no JavaScript, even with the scroll animation.</li>
+    <li>Plain HTML and CSS with no JavaScript, even when steps appear on scroll. A small script is added only if you turn on the point that goes along the line or the steps for older browsers.</li>
     <li>The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.</li>
     <li>A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.</li>
     <li>Colors, sizes and spacing in one commented CSS block that is easy to edit later.</li>
-    <li>A PNG, SVG or PDF for a presentation or a document, as wide as the preview.</li>
+    <li>A PNG, SVG or PDF for a presentation or a document, and a video where the steps come one after another: wide, vertical or square.</li>
   </ul>
 
   <h2>Questions</h2>
@@ -324,7 +521,7 @@
   <h3>Which browsers are supported?</h3>
   <p>Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.</p>
   <h3>Does the animation work everywhere?</h3>
-  <p>No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.</p>
+  <p>Steps that appear on scroll need a browser with scroll-driven animation, or the switch for older browsers; the point on the line works in all current ones. Where it is not supported, or the visitor turned motion off, the timeline is simply shown at once.</p>
   <h3>Is my work saved?</h3>
   <p>Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.</p>
   <h3>What is the difference between a timeline and a roadmap?</h3>
@@ -336,6 +533,6 @@
   </footer>
 </article>
 
-<script type="application/json" id="page-data">{"texts":{"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","units":"Units","unitsNote":"You can type a value too: 1.5rem, 24px or just a number. Thin lines are always in px.","iconToCard":"From icon to card","iconToText":"From icon to text","finer":"More sizes","paddingSides":"Side padding","borderWidth":"Border thickness","shadowY":"Shadow offset","titleSize":"Title size","dateSize":"Date size","numberSize":"Number size","dateSpace":"From date to title","textSpace":"From title to text","glyphSize":"Drawing size","iconCorner":"Icon corners","iconBorder":"Outline thickness","lineColor":"Line color","ownValue":"Own value","asAuto":"Automatic","sizeWrong":"Type a size like 1.5rem or 24px","twTitle":"Tailwind theme","twNote":"Add your tailwind.config.js to choose its colors and sizes in the settings. The file stays in your browser.","twOpen":"Open tailwind.config.js","twPaste":"Or paste its text","twRead":"Add the theme","twColors":"Colors","twSpacing":"Spacing","twRadius":"Corners","twText":"Text sizes","twSkipped":"Not understood","twUse":"In the “Look” tab, click a color or a size field to choose from your theme.","twReplace":"Replace","twRemove":"Remove","twBroken":"No colors or sizes found in this config","twAdded":"Theme added","twNotKept":"Theme added until you close the page: the browser cannot save it","twRemoved":"Theme removed","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","card":"Card","cardPadding":"Top and bottom padding","cardRadius":"Card corners","textSize":"Text size","shadow":"Shadow","cardShared":"The colors and the border are shared by all devices. Colors are set for the light and the dark theme.","cardBg":"Background","cardText":"Text color","border":"Border","borderPlain":"Plain","borderGradient":"Gradient","borderNone":"None","borderColor":"Border color","borderFrom":"From","borderTo":"To","onLight":"light","onDark":"dark","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"Line from the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","iconsAndDots":"Icons and dots","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","iconAlign":"Icon position","alignTop":"By the title","alignCenter":"Card centre","alignNote":"In the tight zigzag, centred icons give all cards the same height.","numbers":"Step numbers","numbersOff":"None","numbersCard":"On the card","numbersIcon":"In the icon","gapSize":"Space between steps","cardSpace":"Extra space to the cards","iconSize":"Icon size","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","link":"Link","linkHint":"Start with https://, mailto:, tel: or a path such as /about","className":"Class","classNote":"Latin letters, digits and hyphens; a letter comes first","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Link","styles":"Styles","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"Main settings: the tablet and the phone use them until you change something there.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_rose":"Rose","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG or PDF.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG or PDF.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even with the scroll animation.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"No. Where the browser does not support scroll-driven animation, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, as wide as the preview.","duplicate":"Duplicate","more":"More","preview":"Preview","play":"▶ Play","motionNote":"Steps appear as the page is scrolled.","motionUnsupported":"This browser does not support such animation, so here everything is shown at once.","motionReduced":"Animations are turned off in your system, so here everything is shown at once.","redo":"Redo","saveFile":"File","openFile":"Open a file","open":"Open","openRest":" a file","language":"Language","ownStyles":"My styles","styleName":"Name of your style","styleSave":"Save the style","styleSaved":"The style is saved in this browser","styleUpdated":"The style with this name is updated","styleRemove":"Delete the style","styleRemoved":"The style is deleted","styleFailed":"Could not save the style in this browser.","fileOpened":"The roadmap is opened from the file","fileOpenedStyles":"The roadmap is opened, its styles are added to yours","fileOpenedNoStyles":"The roadmap is opened, but its styles could not be saved","fileBroken":"This is not a roadmap file, or it is damaged.","changedHere":"Changed here","allAsDesktop":"Make everything as on the desktop","allAsTablet":"Make everything as on the tablet","ownRemoved":"Separate changes are removed","icon_bulb":"Idea","icon_users":"People","icon_code":"Code","icon_layers":"Layers","icon_sliders":"Settings","icon_calendar":"Calendar","icon_shield":"Protection","icon_rocket":"Rocket","icon_trend":"Growth","icon_star":"Star","icon_heart":"Heart","icon_message":"Message","icon_globe":"World","ownIcon":"Own icon"},"build":{"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet"],"start":"rose","steps":[{"icon":"search","date":"Q1","title":"Research","text":"Talk to customers and choose what to build first.","state":"done"},{"icon":"edit","date":"Q2","title":"Design","text":"Prototypes, user testing and final screens.","state":"done"},{"icon":"users","date":"Q3","title":"Beta","text":"Open access for the first teams and collect feedback.","state":"now"},{"icon":"rocket","date":"Q4","title":"Launch","text":"Public release, documentation and support.","state":""},{"icon":"trend","date":"Next year","title":"Growth","text":"Integrations, reports and more languages.","state":""}]}}</script>
+<script type="application/json" id="page-data">{"texts":{"previewWidth":"Preview width","desktop":"Desktop","tablet":"Tablet","phone":"Phone","width":"Width","steps":"Steps","look":"Look","addStep":"+ Add a step","units":"Units","unitsNote":"You can type a value too: 1.5rem, 24px or just a number. Thin lines are always in px.","iconToCard":"From icon to card","iconToText":"From icon to text","finer":"More sizes","paddingSides":"Side padding","borderWidth":"Border thickness","shadowY":"Shadow offset","titleSize":"Title size","dateSize":"Date size","numberSize":"Number size","dateSpace":"From date to title","textSpace":"From title to text","glyphSize":"Drawing size","iconCorner":"Icon corners","iconBorder":"Outline thickness","lineColor":"Line color","ownValue":"Own value","asAuto":"Automatic","sizeWrong":"Type a size like 1.5rem or 24px","twTitle":"Tailwind theme","twNote":"Add your tailwind.config.js to choose its colors and sizes in the settings. The file stays in your browser.","twOpen":"Open tailwind.config.js","twPaste":"Or paste its text","twRead":"Add the theme","twColors":"Colors","twSpacing":"Spacing","twRadius":"Corners","twText":"Text sizes","twSkipped":"Not understood","twUse":"In the “Look” tab, click a color or a size field to choose from your theme.","twReplace":"Replace","twRemove":"Remove","twBroken":"No colors or sizes found in this config","twAdded":"Theme added","twNotKept":"Theme added until you close the page: the browser cannot save it","twRemoved":"Theme removed","layout":"Layout","cards":"Cards","tight":"Zigzag","sides":"Both sides","left":"Line on the left","right":"Line on the right","stacked":"Stacked","phoneNote":"“Zigzag” and “Both sides” do not fit on a phone.","card":"Card","cardPadding":"Top and bottom padding","cardRadius":"Card corners","textSize":"Text size","shadow":"Shadow","cardShared":"The colors and the border are shared by all devices. Colors are set for the light and the dark theme.","cardBg":"Background","cardText":"Text color","border":"Border","borderPlain":"Plain","borderGradient":"Gradient","borderNone":"None","borderColor":"Border color","borderFrom":"From","borderTo":"To","kinds":"Kinds of styles","kindAll":"All","kindDark":"Dark","kindLight":"Light","kindMotion":"Animated","kindOwn":"Mine","ownNone":"Styles you save will be here.","groundSpace":"Background padding","groundRadius":"Background corners","shadowKind":"Shadow type","shadowSoft":"Soft","shadowHard":"Hard","stripe":"Stripe","stripeNone":"None","stripeNear":"By the line","stripeFar":"Far side","stripeSize":"Stripe width","borderDashed":"Dashed","textLook":"Text","font":"Font","fontInherit":"Same as site","fontSerif":"Serif","fontMono":"Mono","textAlign":"Alignment","textStart":"Edge","textCenter":"Center","titleWeight":"Title weight","weightBold":"Bold","weightPlain":"Regular","weightBlack":"Black","titleCase":"Title letters","caseNone":"As typed","caseUpper":"Capitals","dateLook":"Date style","datePlain":"Plain","datePill":"Badge","dateItalic":"Italic","mark":"Highlight","markBorder":"Border","markTitle":"Title","markGlow":"Glow","iconFill":"Icon fill","fillNone":"None","fillStarted":"Reached","fillAll":"All","ground":"Background","groundNone":"None","groundPlain":"Color","groundGradient":"Gradient","groundGrid":"Grid","groundColor":"Background color","groundSecond":"Second color","palette":"Step colors","paletteOne":"One","paletteTurns":"In turn","turns":"After the accent","turn2":"Second step","turn3":"Third step","turn4":"Fourth step","onLight":"light","onDark":"dark","line":"Line","connection":"Connection","flow":"From below","side":"From the side","spine":"Straight","flowNote":"“From below” needs icons.","branch":"Line from the icon to the card","stroke":"Stroke","solid":"Solid","dashed":"Dashed","dotted":"Dotted","thickness":"Thickness","radius":"Corners","icons":"Icons","iconShape":"Icon shape","square":"Square","circle":"Circle","iconAlign":"Icon position","alignTop":"By the title","alignCenter":"Card centre","alignNote":"In the tight zigzag, centred icons give all cards the same height.","numbers":"Step numbers","numbersOff":"None","numbersCard":"On the card","numbersIcon":"In the icon","gapSize":"Space between steps","cardSpace":"Extra space to the cards","iconSize":"Icon size","dots":"Dots on the line","dotSize":"Dot size","shared":"Shared by all devices","color":"Color","theme":"Roadmap theme","dark":"Dark","light":"Light","inherit":"Same as the site","accent":"Accent","ownColor":"Your color","accentWhere":"Accent on","allIcons":"All icons","byState":"By step status","motion":"Motion","animate":"Animate on scroll","motionOff":"None","motionSteps":"Steps appear","motionPath":"Point on the line","appearFrom":"Cards appear from","appearBelow":"Below","appearAbove":"Above","appearSides":"Sides","appearStill":"In place","stepsScript":"In older browsers too","pathLine":"The line fills up","pathPoint":"Point with light","pathIcons":"Icons light up","pathIconsStay":"Passed icons stay lit","pathCards":"Cards light up","pathCardsStay":"Passed cards stay lit","pathDraw":"Line and icons appear","pathAppear":"Cards appear","pathSmooth":"Smooth movement","pathNow":"Stop at the current step","tryScroll":"Try with scrolling","pathNote":"A point goes along the line as the page is scrolled. The code gets a small script.","code":"Code","codeFormat":"Code format","copy":"Copy","close":"Close","drag":"Drag to reorder","title":"Title","date":"Date","text":"Description","link":"Link","linkHint":"Start with https://, mailto:, tel: or a path such as /about","className":"Class","classNote":"Latin letters, digits and hyphens; a letter comes first","icon":"Icon","ownSymbol":"Your own symbol","ownSymbolHint":"Your own symbol or emoji","state":"Status","planned":"Planned","now":"In progress","done":"Done","up":"Up","down":"Down","remove":"Delete","name":"CSS Timeline & Roadmap Generator","startOver":"Start over","share":"Copy the link","style":"Style","undo":"Undo","linkOpened":"You opened a roadmap from a link.","linkKeep":"Keep it","linkReplace":"Keep it instead of mine","linkLeave":"Open mine","linkBroken":"The link is broken, so your own roadmap is open.","linkCopied":"Link copied. It holds all texts of the roadmap.","copyFailed":"Could not copy. Select the code and press Ctrl+C.","linkFailed":"Could not copy the link.","linkTooLong":"The roadmap is too big for a link. Send it as a file.","tooManySteps":"A roadmap with more than 100 steps does not open from a link or a file.","stepsLimit":"A roadmap can have up to 100 steps.","linkKept":"The roadmap is saved","linkReplaced":"This roadmap is saved instead of yours","linkLeft":"Your roadmap is open","linkGrown":"The roadmap is now too big for its link. Keep it or save it to a file, or the changes will be gone when you close this tab.","saveFailed":"The browser is not saving your roadmap. Save it to a file so that you do not lose it.","saveToFile":"Save to a file","savedUnread":"Your saved roadmap could not be opened. Its data is still in this browser; you can save it to a file.","tabChanged":"This roadmap was also changed in another tab. Which one do you want to keep?","tabThis":"This one","tabOther":"The other one","tabKept":"This roadmap is saved","tabOpened":"The roadmap from the other tab is open","copied":"Copied","styleApplied":"Style applied","resetDone":"The roadmap is back to the start","stepRemoved":"Step deleted","untitled":"Untitled","noIcon":"No icon","ownSettings":"Has separate settings","desktopText":"The tablet and the phone start from it.","tabletText":"Uses the desktop settings. Changes here apply to the tablet and the phone.","phoneText":"Uses the tablet settings. Changes here apply to the phone only.","asDesktop":"Same as on the desktop","asTablet":"Same as on the tablet","yellow":"Yellow","pink":"Pink","blue":"Blue","green":"Green","purple":"Purple","icon_search":"Search","icon_edit":"Pencil","icon_flag":"Flag","icon_link":"Link","icon_bolt":"Lightning","icon_check":"Check mark","preset_rose":"Rose","preset_indigo":"Indigo","preset_minimal":"Minimal","preset_night":"Night","preset_forest":"Forest","preset_coral":"Coral","preset_violet":"Violet","preset_gradient":"Gradient","preset_business":"Business","preset_blueprint":"Blueprint","preset_paper":"Paper","preset_soft":"Soft","preset_contrast":"Contrast","preset_beam":"Beam","preset_neon":"Neon","preset_aurora":"Aurora","preset_calm":"Calm","preset_tide":"Tide","preset_thread":"Thread","metaTitle":"CSS Timeline & Roadmap Generator: HTML, React and PHP code","metaDescription":"Build a responsive timeline or roadmap in the browser. Copy clean HTML and CSS, SCSS, Tailwind, React or PHP with no JavaScript, or download it as PNG, SVG, PDF or a video.","aboutLead":"Build a timeline or a roadmap, copy the code for your website or save it as a picture or a video. Free, no sign-up.","howTitle":"How to use it","how1":"Add the steps: title, date, description, icon and status. Drag them to change the order.","how2":"Pick a style, or set the layout, the line, the icons and the colors yourself.","how3":"Switch to the tablet or the phone and change what should look different there.","how4":"Press “Export”: copy the code for your site, or download a PNG, SVG, PDF or a video.","getTitle":"What you get","get1":"Plain HTML and CSS with no JavaScript, even when steps appear on scroll. A small script is added only if you turn on the point that goes along the line or the steps for older browsers.","get2":"The same markup for every step, so any loop can print the list. The React and PHP versions come with the loop.","get3":"A layout that follows the width of its own block, not of the screen, so it also works in a narrow column.","get4":"Colors, sizes and spacing in one commented CSS block that is easy to edit later.","faqTitle":"Questions","faq1q":"Can I use the code in commercial projects?","faq1a":"Yes. The generated code is yours, with no limits and no credit needed.","faq2q":"Which browsers are supported?","faq2a":"Current versions of Chrome, Edge, Firefox and Safari. The code uses container queries, subgrid and light-dark(), so it may not work in browsers older than mid-2024.","faq3q":"Does the animation work everywhere?","faq3a":"Steps that appear on scroll need a browser with scroll-driven animation, or the switch for older browsers; the point on the line works in all current ones. Where it is not supported, or the visitor turned motion off, the timeline is simply shown at once.","faq4q":"Is my work saved?","faq4a":"Yes, in this browser, together with your own styles. Your texts are not sent anywhere. To move a roadmap to another device or show it to someone, “Export” has a link and a file.","faq5q":"What is the difference between a timeline and a roadmap?","faq5a":"A timeline shows what has happened, a roadmap shows what is planned. They look the same; the “Done” and “In progress” statuses show where you are now.","feedback":"Report a problem or suggest an idea","madeBy":"Made by Web Revizor together with Claude.","export":"Export","picture":"Picture","video":"Video","sharePart":"Share","fileFormat":"Format","pictureNote":"The same as in the preview: the slider at the top of the page changes it.","savePicture":"Download {type}","savePdf":"Save as PDF","pdfNote":"The print window will open: choose “Save as PDF” there.","videoSize":"Size","videoWide":"Wide","videoTall":"Vertical","videoSquare":"Square","videoLength":"Length, seconds","videoReplay":"Play again","videoMake":"Make the video","videoMaking":"Making the video","videoNone":"This browser cannot make videos. Open the generator in Chrome, Edge or Safari.","videoFailed":"Could not make the video.","cancel":"Cancel","shareLink":"The link opens a copy of the roadmap in any browser.","shareFile":"The file can be opened here later or on another device. Your own styles are in it too.","pictureFailed":"Could not make the picture.","get5":"A PNG, SVG or PDF for a presentation or a document, and a video where the steps come one after another: wide, vertical or square.","duplicate":"Duplicate","more":"More","preview":"Preview","play":"▶ Play","motionNote":"Steps appear as the page is scrolled.","motionScript":"The code gets a small script.","motionUnsupported":"This browser does not support such animation, so here everything is shown at once.","motionReduced":"Animations are turned off in your system, so here everything is shown at once.","redo":"Redo","saveFile":"Save the file","openFile":"Open a file","open":"Open","openRest":" a file","language":"Language","ownStyles":"My styles","styleName":"Name of your style","styleSave":"Save the style","styleSaved":"The style is saved in this browser","styleUpdated":"The style with this name is updated","styleRemove":"Delete the style","styleRemoved":"The style is deleted","styleFailed":"Could not save the style in this browser.","fileOpened":"The roadmap is opened from the file","fileOpenedStyles":"The roadmap is opened, its styles are added to yours","fileOpenedNoStyles":"The roadmap is opened, but its styles could not be saved","fileBroken":"This is not a roadmap file, or it is damaged.","changedHere":"Changed here","allAsDesktop":"Make everything as on the desktop","allAsTablet":"Make everything as on the tablet","ownRemoved":"Separate changes are removed","icon_bulb":"Idea","icon_users":"People","icon_code":"Code","icon_layers":"Layers","icon_sliders":"Settings","icon_calendar":"Calendar","icon_shield":"Protection","icon_rocket":"Rocket","icon_trend":"Growth","icon_star":"Star","icon_heart":"Heart","icon_message":"Message","icon_globe":"World","ownIcon":"Own icon"},"build":{"local":false,"presets":["rose","indigo","minimal","night","forest","coral","violet","gradient","business","blueprint","paper","soft","contrast","beam","neon","aurora","calm","tide","thread"],"start":"rose","steps":[{"icon":"search","date":"Q1","title":"Research","text":"Talk to customers and choose what to build first.","state":"done"},{"icon":"edit","date":"Q2","title":"Design","text":"Prototypes, user testing and final screens.","state":"done"},{"icon":"users","date":"Q3","title":"Beta","text":"Open access for the first teams and collect feedback.","state":"now"},{"icon":"rocket","date":"Q4","title":"Launch","text":"Public release, documentation and support.","state":""},{"icon":"trend","date":"Next year","title":"Growth","text":"Integrations, reports and more languages.","state":""}]}}</script>
 </body>
 </html>
