@@ -1,0 +1,155 @@
+# CSS Timeline & Roadmap Generator
+
+> Makes a responsive timeline or roadmap for a website: HTML and CSS, React, PHP, SCSS or Tailwind code, pictures and videos. Free, no sign-up; everything happens in the browser and nothing is sent anywhere.
+
+An agent describes a roadmap as one JSON object, the request below, and gives it to the page in one of two ways.
+
+## A link: works in every browser
+
+https://web-revizor.github.io/css-timeline-generator/#make=<the request as JSON, percent-encoded with encodeURIComponent>
+
+The link opens the roadmap for viewing and editing. Give it to the person, or open it yourself. The whole part after `#` can have up to 50000 characters. When something in the request is wrong, the page leaves it out and names it in a message. For the page in Ukrainian write `https://web-revizor.github.io/css-timeline-generator/uk/#make=`.
+
+Example: https://web-revizor.github.io/css-timeline-generator/#make=%7B%22style%22%3A%22indigo%22%2C%22steps%22%3A%5B%7B%22title%22%3A%22Research%22%2C%22date%22%3A%22Q1%22%2C%22text%22%3A%22Talk%20to%20customers.%22%2C%22state%22%3A%22done%22%2C%22icon%22%3A%22search%22%7D%2C%7B%22title%22%3A%22Beta%22%2C%22date%22%3A%22Q2%22%2C%22text%22%3A%22Open%20access%20for%20the%20first%20teams.%22%2C%22state%22%3A%22now%22%2C%22icon%22%3A%22users%22%7D%2C%7B%22title%22%3A%22Launch%22%2C%22date%22%3A%22Q3%22%2C%22text%22%3A%22Public%20release.%22%2C%22icon%22%3A%22rocket%22%7D%5D%2C%22settings%22%3A%7B%22layout%22%3A%22left%22%2C%22card-radius%22%3A20%2C%22accent%22%3A%22%230f766e%22%7D%2C%22phone%22%3A%7B%22layout%22%3A%22cards%22%7D%7D
+
+To take the code from the page: press "Export" (`#open-code`), choose a format (`[name="format"]`) and read the field `#code`.
+
+## WebMCP: in browsers that have it
+
+The page offers two tools through `document.modelContext`:
+
+- `create_roadmap`: takes the request and one more field, `format`: `html` (the usual one, everything together), `css`, `scss`, `tailwind`, `markup`, `js`, `react` or `php`. Returns `code` and `link`, or `error` with what to correct.
+- `read_roadmap`: returns the roadmap now on the page as a request with its link, and its code when `format` is given.
+
+## The request
+
+```json
+{
+  "style": "indigo",
+  "steps": [
+    {
+      "title": "Research",
+      "date": "Q1",
+      "text": "Talk to customers.",
+      "state": "done",
+      "icon": "search"
+    },
+    {
+      "title": "Beta",
+      "date": "Q2",
+      "text": "Open access for the first teams.",
+      "state": "now",
+      "icon": "users"
+    },
+    {
+      "title": "Launch",
+      "date": "Q3",
+      "text": "Public release.",
+      "icon": "rocket"
+    }
+  ],
+  "settings": {
+    "layout": "left",
+    "card-radius": 20,
+    "accent": "#0f766e"
+  },
+  "phone": {
+    "layout": "cards"
+  }
+}
+```
+
+- `steps` (needed): 1 to 100 steps. `title` is needed; `text`, `date`, `state` (`"done"`, `"now"` for the current one, or `""`), `icon` and `link` are not. All of them are strings.
+- `icon`: search, edit, bulb, users, code, layers, sliders, calendar, shield, rocket, flag, trend, star, heart, message, globe, link, bolt, check; or an emoji. Any other text up to 16 characters is shown as it is, not as a drawing.
+- `style`: a ready-made look, rose, indigo, minimal, night, forest, coral, violet, gradient, business, blueprint, paper, soft, contrast, beam, neon, aurora, calm, tide, thread. Without it: rose.
+- `settings`: changes of the look, from both lists below. Start from a style and change only what the person asked for.
+- `tablet`, `phone`: what differs when the roadmap is narrower than 960 px and 600 px, only from the first list. A style may already have its own values there.
+
+### Settings a tablet and a phone can have of their own
+
+- `layout`: `"tight"` (Zigzag), `"sides"` (Both sides), `"left"` (Line on the left), `"right"` (Line on the right), `"cards"` (Stacked)
+- `line`: `"flow"` (From below), `"side"` (From the side), `"spine"` (Straight)
+- `branch`: `true` or `false` (Line from the icon to the card)
+- `stroke`: `"solid"` (Solid), `"dashed"` (Dashed), `"dotted"` (Dotted)
+- `show-icon`: `true` or `false` (Icons)
+- `shape`: `".75rem"` (Square), `"50%"` (Circle)
+- `align`: `"top"` (By the title), `"center"` (Card centre)
+- `show-dot`: `true` or `false` (Dots on the line)
+- `gap`: 0 to 160 px (Space between steps)
+- `card-space`: -96 to 96 px (Extra space to the cards)
+- `thickness`: 1 to 8 px (Thickness)
+- `radius`: 0 to 64 px (Corners)
+- `icon-size`: 24 to 96 px (Icon size)
+- `dot-size`: 4 to 24 px (Dot size)
+- `card-radius`: 0 to 48 px (Card corners)
+- `card-padding`: 0 to 64 px (Top and bottom padding)
+- `text-size`: 10 to 24 px (Text size)
+- `shadow`: 0 to 64 px (Shadow)
+- `border-width`: 0 to 8 px (Border thickness)
+- `stripe-size`: 2 to 24 px (Stripe width)
+- `ground-radius`: 0 to 48 px (Background corners)
+- `ground-space`: 0 to 96 px (Background padding)
+- `icon-border`: 0 to 8 px (Outline thickness)
+- `icon-corner`: 0 to 48 px (Icon corners)
+- `number-size`: 12 to 64 px (Number size)
+- `date-space`: 0 to 48 px (From date to title)
+- `text-space`: 0 to 48 px (From title to text)
+- `icon-space`: 0 to 96 px (From icon to card)
+- `card-padding-x`: 0 to 96 px (Side padding)
+- `title-size`: 10 to 48 px (Title size)
+- `date-size`: 8 to 32 px (Date size)
+- `shadow-y`: 0 to 48 px (Shadow offset)
+- `glyph-size`: 8 to 72 px (Drawing size)
+
+### Settings that are the same everywhere
+
+- `unit`: `"rem"`, `"px"`
+- `shadow-kind`: `"soft"` (Soft), `"hard"` (Hard)
+- `border`: `"plain"` (Plain), `"dashed"` (Dashed), `"gradient"` (Gradient), `"none"` (None)
+- `stripe`: `"none"` (None), `"near"` (By the line), `"far"` (Far side)
+- `font`: `"inherit"` (Same as site), `"serif"` (Serif), `"mono"` (Mono)
+- `text-align`: `"start"` (Edge), `"center"` (Center)
+- `title-weight`: `"700"` (Bold), `"400"` (Regular), `"900"` (Black)
+- `title-case`: `"none"` (As typed), `"upper"` (Capitals)
+- `date`: `"plain"` (Plain), `"pill"` (Badge), `"italic"` (Italic)
+- `numbers`: `""` (None), `"card"` (On the card), `"icon"` (In the icon)
+- `icon-fill`: `"none"` (None), `"started"` (Reached), `"all"` (All)
+- `theme`: `"dark"` (Dark), `"light"` (Light), `"inherit"` (Same as the site)
+- `ground`: `"none"` (None), `"plain"` (Color), `"gradient"` (Gradient), `"grid"` (Grid)
+- `accented`: `"icons"` (All icons), `""` (By step status)
+- `mark`: `"border"` (Border), `"title"` (Title), `"glow"` (Glow)
+- `palette`: `"one"` (One), `"turns"` (In turn)
+- `motion`: `""` (None), `"steps"` (Steps appear), `"path"` (Point on the line)
+- `appear`: `"below"` (Below), `"above"` (Above), `"sides"` (Sides), `"still"` (In place)
+- `steps-script`: `true` or `false` (In older browsers too)
+- `path-line`: `true` or `false` (The line fills up)
+- `path-point`: `true` or `false` (Point with light)
+- `path-icons`: `true` or `false` (Icons light up)
+- `path-icons-stay`: `true` or `false` (Passed icons stay lit)
+- `path-cards`: `true` or `false` (Cards light up)
+- `path-cards-stay`: `true` or `false` (Passed cards stay lit)
+- `path-draw`: `true` or `false` (Line and icons appear)
+- `path-appear`: `true` or `false` (Cards appear)
+- `path-smooth`: `true` or `false` (Smooth movement)
+- `path-now`: `true` or `false` (Stop at the current step)
+- `bg-light`: color, `"#rrggbb"`
+- `bg-dark`: color, `"#rrggbb"`
+- `text-light`: color, `"#rrggbb"`
+- `text-dark`: color, `"#rrggbb"`
+- `edge-light`: color, `"#rrggbb"`
+- `edge-dark`: color, `"#rrggbb"`
+- `from-light`: color, `"#rrggbb"`
+- `from-dark`: color, `"#rrggbb"`
+- `to-light`: color, `"#rrggbb"`
+- `to-dark`: color, `"#rrggbb"`
+- `ground-light`: color, `"#rrggbb"`
+- `ground-dark`: color, `"#rrggbb"`
+- `ground2-light`: color, `"#rrggbb"`
+- `ground2-dark`: color, `"#rrggbb"`
+- `line-light`: color, `"#rrggbb"`
+- `line-dark`: color, `"#rrggbb"`
+- `accent`: color, `"#rrggbb"`
+- `turn-2`: color, `"#rrggbb"`
+- `turn-3`: color, `"#rrggbb"`
+- `turn-4`: color, `"#rrggbb"`
+- `className`: class of the block instead of `roadmap`: a letter, then letters, digits, `-` or `_`, up to 40
