@@ -18,20 +18,23 @@
 
 [![The generator: steps on the left, the roadmap on the right](readme/generator-en.png)](https://web-revizor.github.io/css-timeline-generator/)
 
+## Who it is for
+
+A roadmap looks simple until it has to work on a phone: the line must meet every dot, cards differ in height, and a wide row has to become a column. Here you set that up by eye and take the result.
+
+- **Developers** get code to paste into a site, a React app or a PHP template, with no library to add.
+- **Designers and site owners** set the look without writing CSS and hand over the code or a link.
+- **Product and marketing teams** save the same roadmap as a picture, PDF or video for slides and posts.
+
 ## What it does
 
-- Copies HTML + CSS, React, PHP, CSS only, SCSS with the settings as variables or CSS for Tailwind 3 and 4, and saves PNG, SVG or PDF pictures.
-- Makes a video where the steps come one after another: wide, vertical or square, 5 to 20 seconds. It is made in your browser (Chrome, Edge, Safari 26 or desktop Firefox) with [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0).
-- Has separate settings for desktop, tablet and phone. The layout follows the width of its own block, so it also works in a narrow column.
-- Offers five layouts of the cards and three ways to connect them, with your own line, corners, icons, dots, sizes and colors. Icons sit by the title or in the middle of a card; steps can carry numbers, and their titles can be links.
-- Sets every distance and size: between the steps, from the icon to the card, inside the card and more. Move a slider or type a value in rem or px; the code comes in the unit you choose.
-- Reads your `tailwind.config.js` (the “Tailwind” button at the top): choose its colors and sizes, and the Tailwind code takes them from your theme with `theme()`. The file is only read, never run, and stays in your browser.
-- Sets the card too: padding, corners, text size, shadow, a plain or gradient border, and colors for the light and the dark theme.
-- Takes your own class name, so several roadmaps can stand on one page.
-- Works with AI agents: an agent can write a link that opens a finished roadmap, or use the page's WebMCP tools and get the code. Rules for agents: [llms.txt](https://web-revizor.github.io/css-timeline-generator/llms.txt).
-- Undoes and redoes every change.
-- Keeps your work in your browser. A link or a file moves a roadmap to another device or person; drop the file on the page to open it.
-- Free, no sign-up, in English and Ukrainian.
+- **Code:** HTML + CSS, React, PHP, CSS only, SCSS or CSS for Tailwind 3 and 4.
+- **Pictures and video:** PNG, SVG, PDF, and a video where the steps come one after another.
+- **Every screen:** separate settings for desktop, tablet and phone.
+- **Your look:** 19 ready styles, five layouts of the cards, and your own line, corners, icons, dots, sizes and colors.
+- **Your work stays with you:** it is kept in your browser, and every change can be undone. A link or a file moves a roadmap to another device or person; drop the file on the page to open it.
+- **AI agents:** an agent can write a link that opens a finished roadmap, or use the page's WebMCP tools and get the code. Rules for agents: [llms.txt](https://web-revizor.github.io/css-timeline-generator/llms.txt).
+- **Free**, no sign-up, in English and Ukrainian.
 
 ![One roadmap on a desktop, a tablet and a phone](readme/sizes.png)
 
@@ -40,6 +43,16 @@
 Start from one of 19 styles: light, dark, still or moving. Change it and save your own under a name.
 
 ![The ready-made styles, each on a small roadmap](readme/styles.png)
+
+## Settings in detail
+
+- **Layout.** Five layouts of the cards and three ways to connect them. The layout follows the width of its own block, so it also works in a narrow column.
+- **Steps.** Icons sit by the title or in the middle of a card. Steps can carry numbers, and their titles can be links.
+- **Distances and sizes.** Between the steps, from the icon to the card, inside the card and more. Move a slider or type a value in rem or px; the code comes in the unit you choose.
+- **Card.** Padding, corners, text size, shadow, a plain or gradient border, and colors for the light and the dark theme.
+- **Tailwind.** The “Tailwind” button at the top reads your `tailwind.config.js`: choose its colors and sizes, and the Tailwind code takes them from your theme with `theme()`. The file is only read, never run, and stays in your browser.
+- **SCSS and class name.** SCSS comes with the settings as variables. The class name can be your own, so several roadmaps can stand on one page.
+- **Video.** Wide, vertical or square, 5 to 20 seconds. It is made in your browser (Chrome, Edge, Safari 26 or desktop Firefox) with [Mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0).
 
 ## The code you get
 
